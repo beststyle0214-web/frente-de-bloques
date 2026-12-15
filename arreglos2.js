@@ -192,7 +192,7 @@ useAnim=function(dt){o(dt);if(!MK)return;const u=typeof use!=='undefined'&&use&&
 // ---------- fondo del menú: base militar + solo el soldado elegido ----------
 (function(){
 const f=document.createElement('div');f.id='fondoMenu';f.style.cssText="position:fixed;inset:0;z-index:0;background:#0a0f14 url(/fotos/fondo_menu.jpg) center/cover no-repeat;display:none";document.body.prepend(f);
-ren.domElement.style.position='relative';ren.domElement.style.zIndex=1;
+ren.domElement.style.position='relative';ren.domElement.style.zIndex=0;
 const st=document.createElement('style');st.textContent='#fondoMenu{pointer-events:none}';document.head.appendChild(st);
 const rr=ren.render.bind(ren);
 ren.render=function(sc,ca){
@@ -207,7 +207,7 @@ ren.render=function(sc,ca){
 
 // ---------- EDITOR de equipo y de agarre de armas ----------
 (function(){
-const og=gunModel;gunModel=function(i,a,h){{const kk=window.GRIPK!==undefined?GRIPK:(phase==='juego'?cls:next);ARMADJ=h&&S.grip&&S.grip[kk]?S.grip[kk][i]||null:null}try{return og(i,a,h)}finally{ARMADJ=null}};
+const og=gunModel;gunModel=function(i,a,h){{const kk=window.GRIPK!==undefined?window.GRIPK:(phase==='juego'?cls:next);ARMADJ=h&&S.grip&&S.grip[kk]?S.grip[kk][i]||null:null}try{return og(i,a,h)}finally{ARMADJ=null}};
 const st=document.createElement('style');st.textContent=`
 #edi{position:fixed;inset:0;z-index:12;display:none;background:radial-gradient(120% 90% at 40% 0,#1d2a36,#0a0f14 75%);color:#fff;font-family:var(--tit);text-align:left}
 #edi *{box-sizing:border-box}
@@ -226,7 +226,7 @@ const st=document.createElement('style');st.textContent=`
 #edi select{height:32px;background:#141c24;color:#fff;border:1px solid var(--lin);border-radius:3px;max-width:100%}
 `;document.head.appendChild(st);
 const el=document.createElement('div');el.id='edi';document.body.appendChild(el);
-var GRIPK;let sk=0,rd=null,raf=0,mode='gear',sc,cam2,obj,rot=.5,pitch=.05,dist=3,piece='head',wi=0,drag=null,fpv=0;
+let sk=0,rd=null,raf=0,mode='gear',sc,cam2,obj,rot=.5,pitch=.05,dist=3,piece='head',wi=0,drag=null,fpv=0;
 const PIECES=[['head','Casco y gafas'],['chest','Chaleco'],['back','Mochila'],['hips','Cintura']];
 function R(){if(!rd){rd=new T.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(1)}return rd}
 function stop(){cancelAnimationFrame(raf);raf=0}

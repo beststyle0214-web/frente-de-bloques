@@ -672,3 +672,12 @@ ENTREGA 75 - FUEGO + PREPARACION PARA APK (SIN TERMUX, SIN INTERNET)
 - Termux/navegador siguen funcionando igual que antes.
 - PROBADO (PC): sala con 3 clientes (reenvio, anfitrion, salidas), flujo crear/unirse con 2 navegadores,
   partida en el juego minimizado, fuego dano al jugador. NO PROBADO: compilar la APK y usarla en telefono real.
+
+=====================================================================
+ENTREGA 76 - ARREGLOS DE LA PRIMERA PRUEBA EN LA APK
+=====================================================================
+- Botones en pantalla: el lienzo del juego los tapaba (por el fondo del menu). Corregido.
+- Editor de armas: mano, codo, dedos y muneca ya mueven el brazo en la vista previa y en el juego.
+- Voz por ordenes: ahora la IA de voz corre en un hilo aparte (voz/worker.js) para que no baje los FPS
+  ni congele el juego. Si en el telefono todavia se cierra, avisame (puede ser falta de memoria).
+- Boton de opciones del menu principal movido arriba a la derecha, junto al regalo.

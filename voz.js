@@ -37,11 +37,12 @@ function parse(text){const T0=norm(text).split(' ').filter(Boolean);if(!T0.lengt
 window.VOZ={parse,norm};
 // ---------- RECONOCIMIENTO ----------
 let asr=null,loading=null,busy=false;
-async function loadAsr(){if(asr)return asr;if(loading)return loading;
- loading=(async()=>{say('Cargando la voz…');const M=await import('/voz/transformers.min.js');const env=M.env;env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath='/voz/models/';env.useBrowserCache=false;env.backends.onnx.wasm.wasmPaths='/voz/';env.backends.onnx.wasm.numThreads=1;
-  asr=await M.pipeline('automatic-speech-recognition','Xenova/whisper-tiny',{quantized:true});return asr})();
- try{return await loading}catch(e){loading=null;throw e}}
-async function recognize(a){const p=await loadAsr();const o=await p(a,{language:'spanish',task:'transcribe'});return(o&&o.text||'').trim()}
+let wk=null,wid=0;const wp=new Map();
+// el reconocimiento corre en un Worker (hilo aparte): así no baja los FPS ni cierra el juego
+function worker(){if(wk)return wk;wk=new Worker('/voz/worker.js',{type:'module'});wk.onmessage=e=>{const m=e.data,p=wp.get(m.id);if(!p)return;wp.delete(m.id);m.ok?p.res(m):p.rej(new Error(m.error))};wk.onerror=e=>{for(const p of wp.values())p.rej(new Error('voz'));wp.clear();try{wk.terminate()}catch(_){}wk=null;loading=null};return wk}
+function llama(msg,tr){return new Promise((res,rej)=>{const id=++wid;wp.set(id,{res,rej});try{worker().postMessage({...msg,id},tr||[])}catch(e){wp.delete(id);rej(e)}})}
+async function loadAsr(){if(loading)return loading;loading=(async()=>{say('Cargando la voz…');await llama({t:'cargar'});return true})();try{return await loading}catch(e){loading=null;throw e}}
+async function recognize(a){await loadAsr();const o=await llama({t:'oir',audio:a},[a.buffer]);return o.text||''}
 function resample(d,from,to){if(from===to)return d;const r=from/to,n=Math.floor(d.length/r),o=new Float32Array(n);for(let i=0;i<n;i++){const x=i*r,i0=Math.floor(x),f=x-i0;o[i]=d[i0]*(1-f)+(d[Math.min(i0+1,d.length-1)])*f}return o}
 async function capture(onLevel){const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1,autoGainControl:true}});
  const C=window.AudioContext||window.webkitAudioContext;let ctx;try{ctx=new C({sampleRate:16000})}catch(e){ctx=new C()}

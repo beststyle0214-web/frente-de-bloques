@@ -1,0 +1,674 @@
+FRENTE DE BLOQUES - COMO JUGAR EN ANDROID
+
+PREPARAR (solo el telefono que crea la partida, una vez, con internet)
+1. Instala la app Termux desde F-Droid (f-droid.org).
+2. Abre Termux, escribe esto y pulsa Enter:   pkg install nodejs
+   Si pregunta algo, escribe y y pulsa Enter.
+3. Escribe:   termux-setup-storage     y acepta el permiso.
+4. En tu app de Archivos, descomprime FrenteBloques.zip dentro de Descargas.
+
+JUGAR
+5. En Termux escribe:   cd storage/downloads/FrenteBloques
+6. Escribe:   node servidor.js
+7. Abre Chrome y entra en:   http://localhost:8080
+8. Tus amigos, en el mismo wifi (o tu punto de acceso), abren en Chrome la
+   direccion "Para tus amigos" que muestra Termux. Ellos no instalan nada.
+   Si no aparece, mira la IP del telefono en los ajustes de wifi y anade :8080
+
+CONTROLES
+Circulo izquierdo: moverte. Deslizar en la pantalla: mirar.
+FUEGO, RECARGA, SALTO, ARMA.
+APUNTAR, AGACHAR y CORRER: toca una vez para activar y otra para quitar.
+
+CLASES (etapa 3)
+- Elige clase antes de jugar. Puedes cambiarla cuando caigas herido.
+- VENDA: te curas. ACCION junto a un herido (mantener): lo reanimas.
+- Medico: cura y reanima rapido. Apoyo: caja de municion.
+- Ingeniero: barricada. Lider: reaparecen a su lado. Asalto: mas balas.
+- ARMA: cambia entre tu arma principal y la pistola.
+
+NOTAS
+- JUGAR POR WIFI: entra en una sala; quien dirige pulsa EMPEZAR. Los bots llenan los huecos (5 por equipo).
+- PRACTICAR CON BOTS: juegas solo contra la maquina.
+- Si Android cierra la partida, no cierres Termux y quita su ahorro de bateria.
+
+ZONAS (etapa 4)
+- Quedate dentro de un circulo (A, B, C) para capturarlo. Gana el primero en llegar a 200 puntos.
+- Dirige la partida el primero que entra. Debe mantener el juego abierto en pantalla.
+
+DESTRUCCION (etapa 5)
+- GRANADA: apunta un poco hacia arriba y toca. Rompe paredes y barricadas.
+- Cuidado: tambien te hace dano. El muro exterior y los arboles no se rompen.
+
+NOVEDADES
+- Lobby con Perfil, Armeria, Inventario, Opciones y Editar HUD.
+- Editar HUD: arrastra los botones, cambia su tamano y pulsa Guardar.
+- Puertas: acercate y toca el boton verde.
+- Algunos botones solo aparecen cuando sirven (se cambia en Opciones).
+- El engranaje arriba a la derecha abre las opciones durante la partida.
+
+MAPA Y MOVIMIENTO
+- Pueblo del desierto: se puede entrar en las casas y subir a los techos por las escaleras exteriores.
+- CORRER (o empuja la palanca a fondo). Mientras corres, AGACHAR o el boton de deslizarse te desliza.
+- Cancelar deslizamiento: toca SALTO o AGACHAR durante el deslizamiento.
+- Cuerpo a tierra: boton de la persona tumbada.
+- Trepar: mira un muro bajo, caja o ventana y toca SALTO.
+- Editar HUD esta dentro de Opciones.
+- Armeria: 3 clases de armas por soldado, hasta 5 aditamentos por arma.
+- Calidad ALTA activa sombras (si va lento, usa Media o Baja).
+
+SOLDADOS NUEVOS
+- Cada clase tiene su propio aspecto (gorra, casco, capucha, mochila, gafas, barba).
+- Equipo azul: uniforme color arena. Equipo rojo: uniforme oscuro.
+- Caminan, se agachan con la rodilla en el suelo y se tumban.
+- En el lobby ves al soldado de la clase y el equipo que elijas.
+
+NOVEDADES DE ESTA ENTREGA
+- Pantalla de carga y lobby nuevo.
+- Modos: Conquista, Todos contra todos y Zombis. Puedes elegir con bots o sin bots.
+- Sala wifi: tus amigos aparecen contigo, con chat escrito y de voz.
+- 3 armas: larga, corta y cuerpo a cuerpo (botón de las flechas para cambiar).
+- Experiencia, monedas Mole, Tienda (armas cuerpo a cuerpo, guantes, relojes, pulseras, mangas).
+- Minimapa y podio de los 3 mejores.
+
+CHAT DE VOZ (solo la primera vez, en Termux, con internet)
+  pkg install openssl-tool
+Después arranca igual:  node servidor.js
+- Tú (quien crea la partida) entra en:  http://localhost:8080
+- Tus amigos entran en la dirección "CON VOZ" que empieza por https://
+  Chrome mostrará un aviso de seguridad: tocar "Configuración avanzada" y luego "Acceder".
+  El aviso sale porque el certificado lo crea tu propio teléfono.
+- En la sala, cada uno toca "Activar voz" y acepta el permiso del micrófono.
+
+COMBATE
+- Chaleco de placas (3 niveles; el 2 y el 3 se compran en la Tienda). Barra azul = placa.
+- Botón del escudo: poner placa nueva. Botón del maletín: botiquín (cura todo; no dispares mientras).
+- En la Armería eliges granada (fragmentación, impacto, proximidad, flash) y explosivo (mina o C4).
+- C4: colócalo, aléjate y pulsa el botón del rayo. Si rompes bastantes muros de abajo, la casa se derrumba.
+
+VEHÍCULOS
+- Acércate y toca el botón del volante para subir. El mismo botón (puerta) sirve para bajar.
+- Conductor: palanca arriba/abajo para avanzar o retroceder, izquierda/derecha para girar.
+- El botón de las flechas cambia de asiento.
+- Tanque: el conductor dispara el cañón; el segundo asiento usa la ametralladora.
+- Todoterreno: el segundo asiento es la ametralladora.
+- En Conquista, los bots aliados cercanos se suben contigo cuando el vehículo está parado.
+
+VEHÍCULOS AÉREOS (en Conquista y Todos contra todos, cerca de las bases)
+- Piloto: botón de flechas hacia arriba = subir, hacia abajo = bajar. Palanca = avanzar y girar.
+- Helicóptero: el piloto dispara cohetes; el segundo asiento usa la ametralladora.
+- Avión caza: despega en vertical. Disparar = ametralladoras; botón de bomba = soltar bombas.
+- Si te bajas en el aire, se abre el paracaídas.
+
+MAPA VIVO
+- En el botón del modo eliges Día, Noche o Al azar (de noche tienes linterna) y si hay tormentas.
+- Tormentas de arena, polvo, remolinos, plantas rodadoras, pájaros y banderas.
+- Física: barriles rojos que explotan al dispararles, cajas y balones que se empujan, escombros.
+- Trincheras: baja por los escalones de las puntas, o sal trepando.
+- Túneles: tienen escaleras en las dos entradas y luces dentro.
+
+NUEVO: HUD, MOVIMIENTO Y MENÚS
+- HUD nuevo: Opciones > Modificaciones > Editar HUD. Puedes mover y cambiar el tamaño de botones y paneles (minimapa, vida, armas, lista del equipo). Hay 3 preestablecidos.
+- Personajes con piernas y brazos animados (caminar, agachado, cuerpo a tierra, zombis).
+- Inclinarse: botones a la izquierda abajo (o teclas Q y E).
+- Arrastra el dedo sobre el botón de disparo para mover la cámara.
+- Las zonas A, B y C solo salen en Conquista.
+- Armería, tienda y opciones con menú lateral.
+
+==== ENTREGA A (rendimiento, combate y sonido) ====
+- Más fluidez: las colisiones y disparos ahora usan una rejilla (mucho menos cálculo). Resolución automática: si el juego baja de 26 FPS, baja sola la resolución y la vuelve a subir.
+- Opciones > Pantalla: resolución, sombras sí/no, distancia de dibujo, cantidad de partículas, sangre sí/no, límite de FPS, resolución automática.
+- Retroceso controlable: baja el dedo mientras disparas para compensarlo; al soltar, el arma vuelve sola parte del camino.
+- Sangre al herir, explosiones con bola de fuego, humo y columna de humo que sigue ardiendo.
+- Animación de recarga: la mano saca el cargador, cae, mete otro y monta el arma.
+- La C4 se queda pegada donde la lanzas (techos, paredes).
+- Minimapa local: muestra solo la zona cercana y gira contigo. Se puede ocultar en el editor de HUD.
+- Editor de HUD: botón "Ocultar / mostrar" para cualquier botón o panel.
+- Modo de juego: duración, puntos/bajas para ganar (Zombis solo tiempo), cantidad de bots y balance de bots entre equipos.
+- Sonido 3D: cada tipo de arma y cada explosión tienen su sonido propio (sintetizado, con eco, retraso por distancia y posición en el espacio). Usa audífonos para notar el 3D.
+
+==================== ENTREGA B ====================
+- Mapa nuevo: isla desertica 3x mas grande, sin muros, rodeada de mar y playa (se ve desde lejos).
+- Ciudad con calles y callejones, mezquita, oasis, depositos, zonas militares, edificios destruidos con escombros.
+- Muchas palmeras, arbustos, rocas, cactus y hierba.
+- Trincheras y tunales conectados con ramales (ya no son rectos).
+- Armas nuevas: RPG y lanzacohetes, MP5, escopetas, francotiradores de cerrojo, Barrett .50, pistolas, etc.
+- Vehiculos nuevos: humvee, blindado de 8 ruedas, cisterna, camion medico (cura), camion de cohetes.
+- Props: cajas, barriles, radar, tiendas, contenedores, camas, barreras, alambre, redes, pozo, puestos, escaleras...
+- Codigo del mapa separado en mapa.js y motor.js. Catalogo ASSETS listo para el editor "Crea tu mapa".
+Nota: probado en navegador de PC, no en un Android real. Sonidos sintetizados. Los bots no manejan vehiculos.
+
+==================== ENTREGA 1 y 2 (optimizacion y arreglos) ====================
+- Al abrir el juego por primera vez en un telefono flojo (poca RAM / pocos nucleos) se activa solo el modo ahorro.
+  En Opciones > Graficos hay un boton nuevo "Ahorro maximo (telefonos gama baja)".
+- Hierba, arbustos y piedritas lejanas se ocultan solas (mas cerca en calidad Baja). Palmeras con menos poligonos.
+- El arma ya no atraviesa las paredes: se levanta y retrocede cuando hay una pared cerca.
+- Vehiculos: comprobado que ninguno nace dentro de estructuras ni encima de otro.
+- Boton de disparo: ya no se queda trabado al morir; la pantalla roja no bloquea los controles.
+- Botones: todos tienen funcion. Si alguno te sobra, ocultalo en Editar HUD (boton Ocultar).
+
+==================== ENTREGA 3 (animaciones) ====================
+- Bots y zombis cambian de caminar a correr segun su velocidad (los lejanos caminan, los que persiguen corren).
+- Zombis: 1 de cada 3 es corredor (rapido, inclinado, brazos al frente); los demas caminan lento arrastrando.
+- Nueva pose de deslizarse (recostado con una pierna estirada), visible tambien para otros jugadores.
+- Nueva pose al saltar ventanas/barricadas (cuerpo inclinado y piernas recogidas).
+- Primera persona: al curarte o cambiar placa, el arma baja y salen las manos con el botiquin o la placa.
+
+==================== ENTREGA 4 (combate) ====================
+- Casquillos dorados que salen del arma al disparar, caen y rebotan en el suelo (menos con "partículas" bajas).
+- Balas trazadoras visibles al disparar tu y los demas (bots y jugadores).
+- Armas del suelo: al caer un soldado suelta su arma; acercate y pulsa el boton ACCION para recogerla (reemplaza tu arma principal, con cargador lleno). Duran 40 s.
+- Bots conductores (modo conquista): suben a un vehiculo de su base y lo llevan por la carretera a las zonas A o C. Pueden atascarse en la base. No pilotan helicopteros ni aviones. Los zombis nunca conducen.
+
+==================== ENTREGA 5 (menus) ====================
+- Rueda de emotes (boton de gesto): 12 emotes en paginas de 8, con flechas para cambiar de pagina. Para agregar mas, se anaden a la lista EMOTES en hud.js. La camara pasa a tercera persona mientras haces el gesto.
+- Selector de mapas con nombre y descripcion (Modo de juego > Mapa). Mapa actual: Isla Dorada. "Crea tu mapa" aparece como proximamente.
+- Pantallas de carga distintas: inicio, entrar a partida (muestra mapa y modo), reaparecer, entrar a la sala, volver al lobby.
+- Cuenta de 15 s al entrar a una partida (no en zombis): elegir clase (las que tiene alguien de tu equipo salen bloqueadas) y comprar botiquin, placa, granadas y cargadores con moles.
+
+==================== ENTREGA 6 (armeria) ====================
+- Armeria con iconos: pestanas de aditamentos con icono (solo la activa muestra el nombre), tarjetas con icono grande, muestras de color para pinturas y flechas verdes/rojas (mejora/empeora) en lugar de texto.
+- Barras de estadisticas con icono. Chaleco, granada, explosivo y cuerpo a cuerpo se eligen con fichas con icono en vez de menus desplegables.
+
+==================== ENTREGA 7 (CREA TU MAPA) ====================
+Como entrar: Modo de juego > Mapa > "Crea tu mapa".
+Herramientas (barra de arriba):
+- Mapas: mapa nuevo (pequeno 144 m, mediano 192 m, grande 240 m), abrir, jugar, borrar, y cargar el "Valle de prueba" de ejemplo.
+- Formas: colina, cono, meseta, duna, cresta (2 toques), crater, lago, valle. Radio y altura ajustables.
+- Pincel: subir, bajar, aplanar, suavizar arrastrando el dedo.
+- Suelo: pintar con pincel redondo o cuadrado, o cubo de relleno (arena, hierba, tierra, nieve, roca, asfalto, camino, cauce, arcilla, bosque).
+- Rio: marca puntos con curvas, ancho y profundidad; agrega agua.
+- Camino: marca puntos, ancho, superficie y nivelar.
+- Objetos: los 37 objetos del catalogo; poner uno, pincel de vegetacion con cantidad y radio, borrar.
+- Casas: casas accesibles con 1 o 2 pisos, escalera a la derecha o izquierda, tamano y tono; nivela el terreno bajo ellas.
+- Marcas: zonas A, B y C, puntos de aparicion de cada equipo y de los supervivientes.
+- Vehiculos: todos los vehiculos, equipo y giro.
+- Ajustes: nombre, borde (mar o tierra), momento del dia, tormentas, agua y su nivel, terreno aleatorio, hacer caminable, rellenar, borrar todo.
+- Deshacer (30 pasos), guardar, jugar.
+Zoom: dos dedos (pellizcar) o botones + y -. Mover el mapa: arrastrar con un dedo en herramientas de toque o con dos dedos.
+Los mapas se guardan en el telefono y en la carpeta "mapas" del servidor. Si el anfitrion juega en un mapa distinto, a los amigos les sale un aviso para cambiar a ese mapa.
+Una celda mide 2 m y las alturas van de medio en medio metro; un escalon de 0.5 m se camina, mas alto es acantilado.
+
+=== ENTREGA 8 ===
+- Tanques rojos (barriles) y tanques de combustible: ahora explotan al dispararles, con cadena de explosiones.
+- Línea amarilla del arma: el trazador ahora sale más adelante y más corto.
+- Marcas de bala que se quedan en paredes, suelo y estructuras.
+- Trincheras: si corres sobre ellas ahora caes dentro.
+- Botón de disparo: se corrige si quedaba oculto por un estado de vehículo.
+- Velocidad estilo Call of Duty: caminar, correr y bots más rápidos.
+- Bicicleta: ruedas y pedales giran al avanzar.
+- Cielo con degradado y nubes.
+- Estructuras: se quitan objetos que quedaban dentro de casas y se separan contenedores y alambradas del campamento.
+- Iconos propios dibujados que sustituyen a los emojis en todo el juego (rueda de gestos, armería, menús, editor).
+- Optimización: los edificios y objetos se agrupan por zonas pequeñas para que se dibujen menos cosas fuera de vista.
+
+=== ENTREGA 9: MAPA SECTOR 7B (APOCALIPSIS) ===
+- Mapa nuevo "Sector 7B (Apocalipsis)" basado en tu plano: zona segura con vallas, tiendas y fogatas en el centro,
+  iglesia (aparición de zombis), bloque de apartamentos, comisaría, gasolinera, puente barricadeado sobre una zanja,
+  plaza de mercado (zona de horda), entrada al metro (zona de peligro) y calles con vehículos destruidos.
+- Sale en el selector de mapas como "Mapa guardado en el servidor". En modo Zombis los humanos aparecen en la zona segura
+  y los zombis en la iglesia, el mercado y el noroeste.
+- Objetos nuevos (también en "Crea tu mapa"): iglesia, comisaría, apartamentos, gasolinera, coche destruido, patrulla,
+  camioneta, autobús, banco, valla de madera, barricada de tablones, barrera de concreto, generador, fogata,
+  torre de vigilancia, cabina de control, contenedor de basura, escudos antidisturbios, estantería, mesa y silla,
+  botiquín, caja militar, acceso al metro.
+
+=== ENTREGA 10 ===
+- Los zombis ya no golpean a través de paredes, puertas ni ventanas cerradas (necesitan línea directa).
+- Los trazadores de bala (balas luminosas) son más gruesos y se ven mejor de frente.
+
+=== ENTREGA 11 ===
+- En la cuenta previa de 15 s ahora puedes elegir entre tus 3 equipos guardados de la clase (arma y accesorios ya modificados en la Armería).
+
+=== ENTREGA 12: MISIONES DIARIAS Y CAJAS DE BOTÍN ===
+- Botón "Misiones" en el menú principal (se ilumina cuando hay una misión lista para cobrar).
+- Cada día salen 3 misiones nuevas (bajas, tiros a la cabeza, partidas, victorias, cuerpo a cuerpo, revivir).
+- Al cobrar una misión recibes Moles y 1 caja de botín. Ganar una partida también da una caja.
+- Las cajas dan Moles, XP o objetos de la tienda que aún no tienes (común, rara, épica, legendaria).
+
+=== ENTREGA 13: EDITOR 3D + SONIDOS ===
+- EDITOR 3D (como Unity): en el editor de mapas toca "🧊 Editar en 3D". Vuelas por el mapa: arrastra el dedo para mirar, flechas ▲▼◀▶ para moverte, "Subir/Bajar" para altura, pellizcar para acercarte.
+- "📦 Objetos" abre el catálogo (casas y todos los objetos). Con "📍 Colocar" tocas el suelo y se pone. Con "👆 Seleccionar" tocas un objeto y puedes moverlo (⬆⬅⬇➡), girarlo, copiarlo o borrarlo. "↩️ Deshacer" vuelve atrás.
+- "💾 Guardar", "▶️ Jugar" y "🗺️ Editor 2D" (el editor 2D de siempre sigue igual).
+- Editor 2D: nuevas herramientas Mover, Copiar y Girar en Objetos.
+- SONIDOS: tus archivos de audio ya están en el juego (disparos, granada, pasos). Se pueden reasignar en el botón "Sonidos" del menú.
+
+=== ENTREGA 14: CUERPO Y BOTS CONDUCTORES ===
+- El cuerpo ahora se separa un poco más de las paredes (radio 0.40 en vez de 0.34), así brazos y arma ya no se meten dentro del muro.
+- Bots conductores: la ruta se adapta al tamaño del mapa, retroceden más tiempo cada vez que se atascan y, si se atascan 5 veces, bajan del vehículo.
+
+=== ENTREGA 15: MODOS NUEVOS ===
+- "Rey de la colina": solo cuenta la zona central B; el equipo que la domina suma puntos (límite por defecto 100).
+- "Francotiradores": todos contra todos, solo con rifles de francotirador (tú y los bots). Gana quien llegue a 15 bajas.
+- Se eligen en Modo (menú, botón de modos). "Conquista" ya es el modo de Dominación (zonas A, B y C).
+- Capturar la bandera queda pendiente.
+
+=== ENTREGA 16: CAPTURAR LA BANDERA ===
+- Modo "Capturar la bandera" (menú de Modo). Cada base tiene su bandera con un rayo de luz de su color.
+- Acércate a la bandera enemiga (2 m) para llevártela. Llévala a tu base: solo se captura si TU bandera está en casa.
+- Si el que la lleva cae, la bandera queda en el suelo: un compañero la devuelve tocándola o vuelve sola a los 20 s.
+- Gana quien llegue primero a 3 capturas (se cambia en Ajustes de la partida) o tenga más al acabar el tiempo.
+- Los bots atacan, defienden, escoltan y persiguen al que lleva tu bandera.
+
+=== ENTREGA 17: ANIMACIONES DE RECARGAR Y CURARSE ===
+- Cuando otro jugador recarga se ve cómo baja la cabeza, inclina el arma y la gira para cambiar el cargador.
+- Cuando se cura con un botiquín se agacha un poco, baja el arma y se ve ocupado.
+- Se ven en los demás jugadores (wifi) y también en ti con la vista en tercera persona (botón FPP/TPP).
+- Solo se animan de pie; agachado o tumbado no cambia la pose.
+
+=== ENTREGA 18: 3 MAPAS NUEVOS ===
+- "Paso Helado (Nieve)": nieve, lago helado, cordillera, cabañas, pinos nevados y bases militares.
+- "Bosque Espesura": bosque denso, lago poco profundo, caminos de tierra, cabañas y bases.
+- "Centro Urbano": ciudad con calles, rascacielos, apartamentos, comisaría, gasolinera, coches y semáforos.
+- Salen en Mapas (menú) como "Mapa guardado en el servidor". Todos funcionan con Conquista, Rey de la colina, Capturar la bandera, Zombis, etc.
+- Objetos nuevos que ya están en "Crea tu mapa": pino, pino nevado, roble, tronco caído, roca nevada, muñeco de nieve, rascacielos, semáforo, cabaña de troncos.
+- Pendiente: nieve cayendo; el agua del bosque es poco profunda y no se nada.
+
+=== ENTREGA 19: MÁS EDITOR ===
+- Herramienta "⛏️ Trinchera" (editor 2D): marca puntos, pulsa Aplicar y se cava una zanja (con sacos de arena opcionales).
+- Casas: 5 modelos rápidos (pequeña, grande, bloque 3 pisos, almacén largo, torre 4 pisos), hasta 20 m y 4 pisos. También en el editor 3D.
+- Objeto nuevo "Puente de madera": sube por rampas, se camina encima y no se puede cruzar por debajo.
+- Ajustes del mapa: Clima (despejado, nieve cayendo, lluvia), Niebla (normal, blanca, gris, verde) y Vehículos sí/no.
+- Los mapas Nieve ya pueden usar la nieve cayendo: en Editar > Ajustes > Clima > Nieve.
+- Pendiente: túneles con techo, agua en la que se pueda nadar.
+
+=== ENTREGA 20: TÚNELES Y AGUA NADABLE ===
+- Agua nadable: en mapas con agua (Bosque Espesura y los tuyos), donde el agua es profunda (más de 0.9 m) el soldado nada: va más lento, no corre, no salta ni se tumba, y sale por la orilla. Los bots también flotan.
+- El lago del Bosque Espesura ahora es profundo (unos 4 m en el centro).
+- Túneles: herramienta Trinchera > "Túnel con techo". Cava una zanja de 4 m de ancho (mínimo 2.5 m de hondo) y la tapa con techos de tierra, dejando los extremos abiertos. Se camina por dentro. Nuevo objeto "Techo de túnel" también en Objetos.
+- La trinchera borra los árboles y objetos que estén en su camino.
+- Aviso: en un mapa con agua, una trinchera o túnel por debajo del nivel del agua se inunda. Ponlos lejos de lagos o quita el agua en Ajustes.
+
+=== ENTREGA 21: APOYO AÉREO Y ARTILLERÍA ===
+- Mochila > sección "Apoyo". Apunta con la mira al lugar y toca la opción (al menos 22 m de distancia):
+  * Artillería: marca con humo y a los ~4 s caen 7 obuses en 14 m a la redonda.
+  * Ataque aéreo: un caza cruza el mapa y suelta 5 bombas en línea desde tu posición hacia el objetivo.
+  * Cortina de humo: 3 columnas de humo durante 25 s (solo visual; los bots ven a través).
+- Se recargan: artillería 110 s, aéreo 170 s, humo 55 s (la primera vez esperas 25/50/10 s).
+- Dañan a enemigos y también a ti y a tus compañeros si están en la zona.
+- No funciona en el bando zombi.
+
+=== ENTREGA 22: RANKING ===
+- Toca tu perfil (nombre y nivel, arriba a la izquierda del menú) para abrir el Ranking.
+- Rangos por nivel: Recluta, Soldado (5), Cabo (10), Sargento (15), Teniente (20), Capitán (30), Mayor (40), Coronel (50), General (70).
+- Tu tarjeta: XP que falta, bajas, muertes, K/D, partidas, victorias y cabezazos.
+- Tabla de la sala por Nivel, Bajas, Victorias y Cabezazos. La guarda el teléfono que hace de servidor, en el archivo frente_ranking.json de su carpeta personal (no se borra al actualizar el juego). Tus amigos se suman a la tabla cuando entran por tu dirección.
+- Tus datos se envían al abrir el ranking y al terminar cada partida.
+- Limitación: no hay protección contra trampas (cada jugador envía sus propios números).
+
+=== ENTREGA 23: AVISOS EN EL EDITOR 3D ===
+- Al abrir el editor 3D aparece una pantalla "Cargando el editor 3D…". Si algo falla, escribe el error en esa pantalla.
+- El botón "Editar en 3D" recarga la página: el servidor de Termux debe seguir encendido ("node servidor.js").
+
+
+ENTREGA 24 - BIBLIOTECA DE SONIDOS DE ARMAS
+- Se integraron unos 198 sonidos de manejo de armas (carpeta sonidos/lib y archivo sonidos/lib.json).
+- Recargar: suena sacar cargador, meter cargador y montar el arma (palanca o cerrojo en francotiradores).
+- Sin balas: clic seco. Cambiar modo de tiro: seguro. Cambiar arma: correa. Inspeccionar: manipular / revisar recamara.
+- Francotirador: cerrojo despues de cada disparo.
+- Cerrar un panel o menu: sonido de "atras".
+- Aun sin usar: gatillo_reset.
+- Faltan: disparos por arma, impactos por material, pasos por superficie, vehiculos, puertas, zombis, ambiente, voces y musica.
+
+ENTREGA 25 - MENU NUEVO, INVENTARIO 3D Y SELECTOR DE MAPAS
+- Boton directo de Apoyo en pantalla (artilleria, avion, humo).
+- Menu principal limpio: Armeria, Misiones, Inventario, Tienda, tarjeta del mapa, Sala wifi, Batalla.
+- Historial, eleccion de soldado, Sonidos y Misiones tambien estan en Opciones > Cuenta / Sonidos y mas.
+- Mapas: toca la tarjeta del mapa. Pantalla con foto grande, lista de mapas y "Crea tu mapa" dentro. "Modo y ajustes" abre el modo de juego.
+- Fotos de los mapas en la carpeta fotos/. Mapas que crees tu usan una imagen pintada con tu terreno.
+- Inventario: tu soldado en 3D al centro. Toca un arma, chaleco, guantes, reloj, pulsera o manga y se lo ves puesto. Comprar se hace ahi mismo.
+
+ENTREGA 26 - OPTIMIZACION (optimiza.js)
+- Streaming del mundo: el mapa esta dividido en zonas de 24 m. Las zonas mas lejos que la niebla no se dibujan y, si pasan mas de 9 s lejos, se libera su memoria grafica (se recargan al volver, 3 por vez).
+- Oclusion: las zonas y los soldados tapados por paredes o colinas no se dibujan (se comprueba con rayos desde tu camara, por turnos).
+- Niveles de detalle (LOD): los soldados a mas de 48 m usan un modelo muy simple y se animan 1 de cada 4 veces.
+- Se puede apagar en Opciones > Graficos > "Dibujar solo lo que se ve".
+- Medido en PC (navegador de pruebas): Isla Dorada de 255 mil a 135 mil triangulos por cuadro; Centro Urbano de 85 mil a 41 mil.
+
+ENTREGA 27 - SECTOR 7B: EDIFICIOS ALTOS Y DECORACION
+- 4 torres de oficinas (4 pisos para entrar + parte alta solida con antena), 1 hotel en ruinas de 4 pisos.
+- 3 gruas de obra, 2 torres de agua, 2 chimeneas de fabrica.
+- 5 vallas publicitarias, 6 paradas de autobus, 5 quioscos, 6 carteles luminosos, 14 hidrantes.
+- Todas estas piezas tambien aparecen en "Crea tu mapa" (Objetos) para usarlas en tus mapas.
+
+ENTREGA 28 - PANTALLAS DE CARGA E ICONOS DE EQUIPO
+- 3 pantallas de carga (desierto con helicoptero, base nocturna, ciudad en ruinas) en fotos/carga1-3.jpg; sale una al azar y no se repite seguida.
+- Nueva barra de carga estilo de las fotos: CARGANDO..., porcentaje, barra naranja y linea TIP. Reemplaza a la anterior.
+- Los 16 iconos de equipo estan en fotos/eq_*.jpg y se ven en la Tienda y en el Inventario.
+- Nuevos articulos (Tienda e Inventario): Cabeza (casco, pasamontanas, visor NVG), Rostro (gafas, auriculares), Pantalones (tan, camuflado), Botas (combate, asalto), Mochila, Cinturon y Rodilleras. Se ven puestos en tu soldado del lobby e inventario (no dentro de la partida todavia).
+- Los textos de las imagenes dicen "POLY GUN CoDD"; si quieres otro nombre hay que cambiar las imagenes.
+
+ENTREGA 29 - EQUIPO EN PARTIDA Y BORRAR MAPAS
+- El equipo nuevo (casco, mochila, botas, pantalones, etc.) ahora tambien se ve en tu soldado dentro de la partida (cuando te ves en vehiculos/tercera persona) y en los jugadores de la sala wifi.
+- Mapas: en Mapas aparece el boton "Borrar mapa" en cada mapa que creaste (tambien lo borra del servidor). Los mapas oficiales no se pueden borrar. En Crea tu mapa > Mapas el boton Borrar tambien lo quita del servidor.
+
+ENTREGA 30 - TEXTURAS REALES (pack Screaming Brain Studios, CC0)
+- El mundo ahora usa 8 texturas del pack: pasto, tierra, ladrillo rojo, ladrillo claro, ladrillo gris, madera, techo de tejas y piedra oscura (fotos/texturas.jpg).
+- Se eligen solas segun el color y la direccion de cada superficie (suelo verde = pasto, paredes = ladrillo, techos inclinados = tejas) y se mezclan con el color de cada mapa, asi que todos los mapas y tus mapas creados las usan.
+- Soldados, armas y vehiculos no cambian.
+- Se puede apagar en Opciones > Graficos > "Texturas realistas" si el celular va lento.
+- Licencia: CC0 (dominio publico), ver fotos/LICENCIA_texturas.txt.
+- Pendiente: elegir mejores texturas por tipo de objeto (pisos de tile en interiores, madera en puertas, etc.).
+
+ENTREGA 31 - CORREGIDO: CASAS CON PAREDES INVISIBLES
+- Causa: al arrancar el mapa, la limpieza de objetos dentro de las casas borraba por error paredes de las propias casas (sobre todo del lado de la escalera), pero su choque seguia ahi. Por eso se veian casas sin pared y no se podia pasar.
+- Ya no se borran paredes de casas. Revisado en Isla Dorada, Sector 7B, Ciudad, Bosque y Nieve: 0 paredes perdidas (antes eran unas 1000 solo en Isla Dorada).
+
+ENTREGA 32 - PACK DE SONIDOS 2
+- Impactos: bala contra paredes/suelo (impacto_bala), contra vehiculos (metal) y explosion grande nueva.
+- Voces: gritos de soldados (cargar, avanzar, mantener la linea, resistir, "por aqui"), grito de medico al caer, voz al elegir soldado en el menu.
+- Zombis: gruñidos cerca de ti, ataque, grito y muerte (modo Zombis).
+- Pasos segun el suelo: madera dentro de las casas, tierra/grava afuera.
+- Motores con sonido propio y en 3D: moto, helicoptero, avion, auto/jeep/humvee/camion/blindado/tanque y bici/rueda; el tono sube con la velocidad.
+- Musica: lobby/sala/final (drill), partida (gladiador epico), modo Zombis (terror). Sonido de inicio de partida. Lluvia suave durante las tormentas.
+- Opciones > Sonidos y mas: volumen de musica, voces de soldados y zombis, radio de combate (mensajes sueltos, apagado por defecto).
+- Los sonidos estan en sonidos/lib (se recortaron y comprimieron: 1.7 MB en total).
+
+ENTREGA 33 - IMPACTOS Y PASOS POR MATERIAL
+- El juego ahora detecta el material: madera, piedra/concreto, asfalto, metal, tela/sacos, arena, tierra, pasto, nieve y agua (segun el mapa y el objeto).
+- Impactos de bala distintos por material (madera, piedra, metal, tierra/arena, pasto, nieve, agua, tela). Madera y piedra y metal usan las muestras reales cuando hay; el resto se sintetiza.
+- Pasos distintos por suelo: madera y tierra con muestras reales; los demas (pasto, nieve, piedra, metal, agua, arena) son sonidos sintetizados provisionales. Se pueden reemplazar enviando muestras reales.
+- Ahora tambien se oyen los pasos de bots y otros jugadores cercanos (hasta 32 m).
+- Pendiente: muestras reales para pasto, nieve, concreto, metal, arena, agua, vidrio y carne.
+
+ENTREGA 34 - MAS TEXTURAS
+- 8 texturas nuevas generadas por codigo (no vienen del pack): asfalto, arena, nieve, roca, concreto, chapa oxidada, lona y musgo oscuro. Total: 16 texturas (fotos/texturas.jpg).
+- Se eligen solas por color y superficie: calles oscuras = asfalto, suelo gris claro = roca, suelo de arena = arena, blanco = nieve, paredes grises = concreto, paredes verde oscuro (contenedores) = chapa, pasto muy oscuro = musgo.
+- Se puede apagar en Opciones > Graficos > Texturas realistas.
+
+ENTREGA 35 - ARREGLO: OBJETOS SIN TEXTURA DE LADRILLO
+- Los carros, carretas, arboles, cajas y demas objetos del mapa ya no reciben textura de ladrillo. Las texturas solo se aplican al suelo y a las paredes, pisos y escaleras de los edificios.
+
+ENTREGA 36 - PREPARADO PARA MODELOS 3D (GLB)
+- Se agrego el cargador de modelos 3D (gltf.js) y la carpeta modelos/armas/ para colocar armas reales en formato .glb.
+- Todavia no hay modelos puestos: las armas siguen siendo las armadas por codigo (50 modelos).
+
+=== ENTREGA 37: ARMAS CON MODELOS REALES ===
+- Las 50 armas (fusiles, subfusiles, bullpup, francotiradores, pistolas, revolveres, escopetas) usan ahora modelos 3D de poco poligonos del "Ultimate Gun Pack" de Quaternius (licencia CC0, ver modelos/armas/LICENCIA_Quaternius.txt).
+- Los lanzagranadas/cohetes siguen con el modelo antiguo.
+- Las manos y brazos siguen siendo del juego.
+- Con un modelo nuevo, algunos accesorios (laser, empuñadura, culata, cargador) no se dibujan; si se mantiene silenciador/boca y mira.
+- Archivos nuevos: armas3d.js, modelos/armas/*.bin y armas.json.
+- Probado solo en PC (Chromium), no en el telefono.
+
+=== ENTREGA 38: ORDENES A LOS BOTS + ZOMBIS CON SENTIDOS ===
+- Boton 📢 (a la izquierda, o tecla G en PC): panel de ordenes para los bots de TU equipo.
+  Elige a quien: Todos, Demoledor, Francotirador, Medico o Asalto. Cada bot tiene un rol fijo.
+  Ordenes: Siguenos, Cubreme, Quedate aqui, Ve alli (donde miras), Libre, Atacar/Defender zona A/B/C, Poner bomba donde miro (la pone el demoledor, se aleja y explota a los 6 s, derriba la pared).
+  Si un bot va en un vehiculo, se baja para obedecer. Si hay enemigos a la vista, pelea igual.
+  Por ahora solo el anfitrion da ordenes.
+- Zombis con sentidos (Opciones > Sonidos y mas): ya no saben donde estas. Te ven (hasta 30 m), te huelen (7 m, 3.5 si vas agachado) u oyen ruido: disparos, explosiones, correr y el microfono. Si no, deambulan. Se avisan entre ellos.
+- Microfono como sensor (Opciones > Sonidos y mas, apagado por defecto): tu voz y los gritos atraen zombis cercanos. Hay sensibilidad y un indicador 🎤. Necesita la direccion https://.
+- Archivo nuevo: ordenes.js. Sin internet.
+- Pendiente: ordenes por voz (necesita un modelo de voz sin internet).
+
+=== ENTREGA 39: ORDENES POR VOZ SIN INTERNET ===
+- Boton 🎤 (debajo del 📢, o tecla V en PC): pulsalo, habla y se detiene solo al callarte (maximo 7 s). Tambien puedes pulsarlo otra vez para parar.
+- El reconocimiento usa Whisper tiny que va DENTRO del juego (carpeta voz/, unos 50 MB). No usa internet. La primera vez tarda unos segundos en cargar.
+- Ejemplos: "Demoledor, pon una bomba en esa casa" - "Francotirador, cubreme" - "Todos, ataquen la zona B" - "Defiendan la zona A" - "Sigueme" - "Quedense quietos" - "Vayan alli" - "Libre".
+  Roles: demoledor, francotirador, medico, asalto, o "todos/equipo". "Alli", "esa casa", "la pared" = donde miras con la mira.
+- Entiende palabras parecidas (si Whisper se equivoca por una letra). Si no entiende, lo dice en pantalla con lo que oyo.
+- Opcion: Opciones > Sonidos y mas > "Los bots responden hablando" (usa la voz del telefono; sin internet solo si tiene voz en español instalada).
+- Hay que entrar por la direccion https:// para que el microfono funcione.
+- Archivos nuevos: voz.js, carpeta voz/ (modelo, transformers.js y onnx runtime; licencias Apache-2.0 / MIT).
+
+=== ENTREGA 40: BOTS QUE HABLAN ===
+- Los bots de tu equipo avisan en pantalla (burbujas abajo a la izquierda): "¡Contacto a tu derecha, arriba!", "¡Hombre caído!", "Uno menos", "¡Granada!", "¡La zona B es nuestra!", "Estoy herido". En zombis avisan "¡Zombis al frente!".
+- Opciones > Sonidos y mas > "Charla de bots": Apagada / Solo lo importante / Todo (con charla suelta entre ellos cuando todo esta tranquilo).
+- Si activas "Los bots responden hablando", ademas los oyes con la voz del telefono (mas fuerte si estan cerca).
+- Puedes hablarles con el boton 🎤: "Reporte" / "Como estan" (cuantos quedan, zonas, tu vida), "Ves algo?" / "Donde estan los enemigos" (direccion y metros), "Medico, ayudame" (el medico viene y te cura una vez), "Hola" / "Buen trabajo", "Que pueden hacer" (lista de ordenes).
+- Wifi local: solo el anfitrion calcula lo que dicen los bots; a los demas jugadores les llega un mensaje muy pequeño (maximo 1 cada 1.5 s y 18 por minuto), sin texto, solo un codigo. Cada telefono lo muestra y lo habla por su cuenta.
+- Archivo nuevo: hablar.js.
+
+=== ENTREGA 41: TODOS LOS JUGADORES DAN ORDENES Y HABLAN CON SUS BOTS ===
+- Cada jugador (anfitrion o invitado), desde su propio telefono, puede usar el boton 📢 y el 🎤 con los bots de SU equipo: ordenes, bomba, "Reporte", "Ves algo?", "Medico, ayudame", saludos.
+- El invitado manda un mensaje pequeño al anfitrion (quien calcula a los bots); el anfitrion ejecuta la orden con tu posicion y a donde miras, y te responde solo a ti.
+- "Sigueme"/"Cubreme": cada bot sigue al jugador que se lo pidio. El medico cura a quien lo llamo.
+- Los avisos de los bots (contacto, caidos, zonas) se envian a todos los jugadores del equipo; cada telefono calcula la direccion "a tu derecha / a tu espalda" segun hacia donde mira ese jugador.
+- Cada equipo tiene su propio limite de mensajes (1 cada 1.5 s, 18 por minuto).
+- Esta pensado asi para la futura APK: cada telefono es igual y el anfitrion es quien decide.
+
+=== ENTREGA 42: IA DE BOTS MEJORADA ===
+- Cobertura real: los bots se esconden, se asoman a disparar y vuelven a esconderse ("asomar"). Algunos rodean al enemigo por un costado ("flanco").
+- Fuego concentrado: si un companero ya esta disparando a un enemigo, los demas prefieren ese mismo objetivo.
+- Oido y memoria: oyen disparos y explosiones del otro equipo y van a investigar (revisan el lugar unos segundos). Si pierden de vista a un enemigo, van a su ultima posicion conocida.
+- Dificultad: Opciones > Sonidos y mas > "Dificultad de los bots" (Facil / Normal / Dificil). Cambia reaccion, alcance de vista y punteria. La decide el anfitrion y vale igual para los dos equipos.
+- Ahorro: los bots lejos de todo jugador (70 m / 120 m) miran con menos frecuencia, y el calculo de rutas hacia ruidos tiene un limite por segundo.
+- Cambios en ia.js y ordenes.js. Todo corre en el telefono del anfitrion; los demas jugadores no reciben datos extra.
+
+=== ENTREGA 43: ARREGLOS ===
+- Audio: se reactiva solo si el telefono lo corta (al volver a la app, tocar la pantalla, o si se queda congelado) y el volumen general no puede quedar en 0.
+- Francotiradores (Precision), tiradores designados, pistolas lentas, lanzacohetes y escopetas de bombeo: ahora disparan tiro a tiro (hay que soltar y volver a pulsar). El Tirador designado ya no suena a francotirador (cerrojo solo en francotiradores). Los sonidos de disparo estaban asignados a la categoria equivocada (subfusil sonaba como tirador, ametralladora como escopeta...). Corregido.
+- Voces de soldados: ya no hablan al azar; ahora solo cuando pasa algo (enemigo, caido, zona ganada/perdida) y solo si la charla de bots esta activada.
+- Edificios con durabilidad: las granadas ya no los derriban de golpe (hacen falta C4, bomba, cohetes u obuses; los muros de madera aguantan menos). Un edificio cae cuando se destruye ~65 % de su base (antes 40 %). Los vehiculos solo rompen muros si van rapido y necesitan varios golpes.
+- Limite del mapa: pared invisible en el borde (jugador, bots, granadas) y aviso "Limite del mapa".
+- Miras: la lente de francotirador es mas pequeña y deja ver mas; el zoom baja (4x ahora ~ fov 20, 3x ~ fov 32, francotirador fov 24); el cuerpo de las miras de punto rojo/holografica se oculta al apuntar para no tapar la pantalla.
+- Bots: hacen mas daño (11 -> 15) y aciertan un poco mas.
+- Mole: se gana bastante menos por partida (antes 40 + 6/baja + 120 victoria; ahora 15 + 2/baja + 45 victoria).
+- Apoyo aereo/artilleria/humo: ahora se desbloquean por rachas de bajas en una misma vida: humo con 3, artilleria con 5, ataque aereo con 7. Al morir pierdes los puntos. Pedirlos gasta esos puntos.
+- Archivo nuevo: arreglos.js.
+
+=== ENTREGA 44: ICONOS Y RAREZAS ===
+- Las miniaturas de armas ahora son fotos ya hechas (carpeta fotos/arma_N.png): se ven siempre en tienda e inventario.
+- Todos los emojis del juego se cambian por iconos propios (los que no tienen uno especifico usan un icono generico).
+- La tienda marca la rareza con color: Comun (gris), Poco comun (verde), Extrano (azul), Epico (morado), Legendario (naranja), segun el precio.
+
+=== ENTREGA 45: DISEÑO NUEVO (segun tus capturas) ===
+- Fuentes propias sin Internet (carpeta fuentes/): Rajdhani y Barlow Condensed.
+- Menu principal nuevo (ui2.js): perfil, pestanas, tarjeta de modo y mapa, atajos de modos, escuadra wifi, BATALLA, reto del dia, botones Carga/Inventario/Misiones/Tienda.
+- Tienda / Comercio nueva (ui2.js): Para ti, Armas y skins, Operadores, Equipo tactico, Lotes/Cajas, con colores por rareza.
+- Armeria / Equipamiento y Carga / Mejora de armas nuevas (ui3.js).
+- Sala personalizada con IP manual y configuracion (nombre, bots, dificultad, momento del dia, municion infinita, multiplicador de dano) y pantalla de Victoria/Derrota (ui4.js).
+- HUD nuevo (ui5.js): un solo boton para granadas y explosivos y otro para botiquin/placa/venda (toca para usar, manten pulsado para elegir). El HUD se reinicia una vez a la nueva distribucion; botones secundarios (mochila, invitar, mirar arma, modo de tiro, camara, mirar alrededor, gesto, tirar arma) quedan ocultos y se pueden volver a mostrar en Editar HUD.
+- Pendiente: recompensas diarias de 7 dias, fichas/monedas premium, mas objetos en la tienda, vehiculos en armeria.
+
+=== ENTREGA 46: RECOMPENSAS Y SKINS ===
+- Recompensas diarias de 7 dias (ui6.js): boton de regalo en el menu principal; se abre sola una vez al dia. Tras el dia 7 empiezan recompensas distintas (alternan 2 rondas diferentes). Dan moles, XP, cajas y objetos de la tienda.
+- Skins de armas (ui7.js): 8 pinturas nuevas en la tienda (Armas y skins). Se compran una vez y se eligen en Carga > Pintura para cualquier arma. Ahora la pintura tambien se ve en los modelos nuevos.
+- En la Armeria el soldado queda a la izquierda.
+
+=== ENTREGA 47: MISIONES, CLASES Y HUD ===
+- Misiones diarias nuevas (ui8.js): actividad diaria con 5 premios por puntos, 4 misiones con boton IR/RECLAMAR, reclamar todo, cuenta atras de reinicio. Pestana Calendario diario abre las recompensas de 7 dias.
+- Seleccion de clase antes de la partida nueva (ui8.js): 6 clases con iconos, equipos, compras rapidas, boton EMPEZAR YA.
+- HUD: bloque de perfil arriba a la izquierda (nivel, nombre, clase, vida y placas), titulo del modo arriba al centro, brujula oculta, barra de vida/chaleco abajo. Tu HUD se reinicia una vez mas.
+
+=== ENTREGA 48: HUD IDENTICO A LA CAPTURA (ui9.js) ===
+- Perfil con escudo dorado, vida y escudos; minimapa con N/E/S/O que gira; panel superior con modo, marcador, barra de 3 colores y reloj; FPS y ping; botones planos en las posiciones de tu captura; killfeed abajo del minimapa; barra inferior con 3 rachas (avion, misil, torreta), arma actual con municion, pistola y 2 barras (municion y chaleco); mira con corchetes.
+- Granadas/explosivos y curas siguen en un boton cada uno (manten pulsado para elegir).
+
+ENTREGA 49 - LISTA DE BAJAS GLOBAL
+- La lista de bajas (abajo del minimapa) ahora muestra TODAS las bajas: tuyas, de otros jugadores, de bots y de zombis, con el arma entre corchetes.
+- Azul = tu equipo, rojo = enemigos. Funciona también en partida con amigos (el anfitrión avisa a todos).
+
+ENTREGA 50 - COCHES DEL KIT KENNEY
+- Todoterreno, Humvee, camión de convoy, camión cisterna, camión sanitario y camión lanzacohetes ahora usan los modelos y la textura del kit de coches (carpeta modelos/coches).
+- Se tiñen ligeramente con el color del equipo para distinguirlos. Si el modelo no carga, el juego usa el vehículo anterior.
+- Siguen igual: bici, moto, tanque, blindado, helicóptero y avión (el kit no tiene esos).
+
+ENTREGA 51 - SOLDADOS NUEVOS Y PATRULLA
+- 3 clases usan ahora los soldados nuevos con esqueleto: Asalto (soldado 1, el que ya traía esqueleto), Apoyo (soldado 2) y Explorador (soldado 3, del archivo .blend). Caminan, corren, se agachan, se tiran al suelo y sostienen el arma con las dos manos. El equipo azul/rojo se distingue por el color de la ropa y un brazalete.
+- Los golpes a la cabeza y al cuerpo funcionan igual que antes.
+- Nuevo vehículo: Patrulla (del kit de coches). Sale en cada base y aparece en "Crea tu mapa" > Vehículos.
+- Modelos en modelos/soldados y modelos/coches. Si un modelo no carga, se usa el soldado anterior.
+
+ENTREGA 52 - VEHICULOS MILITARES (STEELFRONT)
+- Tanque: ahora es un tanque medio real (torreta que gira, cañón largo, orugas, ruedas, cúpula con ametralladora).
+- Helicóptero: helicóptero explorador con patines, aspas que giran, rotor de cola y vainas de armas.
+- Todoterreno y Humvee: vehículo militar 4x4 de 4 puertas con torreta MG remota encima (reemplaza la torre rara anterior).
+- El color del equipo (azul/rojo) se pinta en las zonas marcadas del modelo.
+- Archivos en modelos/militar. Licencia Steelfront: uso libre dentro del juego; no se pueden revender ni repartir los modelos sueltos.
+- Pendiente de estos paquetes: Puesto militar, nido de ametralladora, barracas, cajas de munición, barreras, bidones y palés, y el pack de Smokey (armas, granadas, cuchillos).
+
+ENTREGA 53 - DECORADO MILITAR CON MODELOS 3D
+- 15 objetos nuevos (carpeta modelos/decor): nido de ametralladora, caja de munición grande, barracas, torre de vigía, puesto avanzado, garaje militar, valla militar, barril metálico, caja de herramientas, farola, transformador, depósito de combustible, bidón con boquilla, palés grandes y barrera de carretera.
+- Todos aparecen en "Crea tu mapa" > Objetos y vegetación (y en el editor 3D) y tienen colisión.
+- En el mapa por defecto cada base lleva nidos, barreras, torres, barracas, garaje, depósito, bidones, barriles, cajas y farolas.
+- Los modelos se descargan al aparecer (pueden tardar un instante en verse al empezar).
+
+ENTREGA 54 - PACK DE SMOKEY (granadas, armas blancas, cajas)
+- Granadas lanzadas y explosivos plantados ahora son modelos 3D reales (granada, humo/flash, incendiaria, mina, dinamita) en vez de cajitas.
+- Armas cuerpo a cuerpo: Cuchillo, Machete (espada), Hacha y Llave inglesa (palanca) usan los modelos de Smokey, con las manos del soldado.
+- En "Crea tu mapa" hay 11 objetos nuevos: barril explosivo, barril destruido, bidón de gasolina, 3 cajas de armas, 3 cajas de munición, dinamita y mina.
+- Archivos nuevos: smokey.js y modelos/smokey.json (hay que copiar los dos).
+
+ENTREGA 55 - ANIMACIONES NUEVAS (Universal Animation Library, dominio público)
+- Los 3 soldados con esqueleto (Asalto, Apoyo, Explorador) y los zombis (ahora con cuerpo con esqueleto, piel verde y brazos al frente) usan animaciones reales de captura de movimiento:
+  caminar, trotar y correr (los pasos siguen la velocidad), quieto, agachado quieto/caminando, sentado en vehículos, bailar (gesto 1) y caer derribado (el cuerpo cae y queda tendido).
+- Los brazos siguen sosteniendo el arma; tumbado/deslizarse/saltar obstáculos siguen con el movimiento anterior.
+- Archivo nuevo: modelos/anim.json (copiar junto con soldados.js).
+- Pendiente de esta librería: salto, rodar, golpes recibidos, puñetazos, espada, pistola, nadar (ya convertidos, falta conectarlos).
+
+ENTREGA 56 - CUERPO UNIVERSAL PARA TODOS LOS SOLDADOS (Quaternius Universal Base Characters)
+- Todos los soldados (las 6 clases, de los dos equipos) y los zombis usan ahora el mismo cuerpo con esqueleto: hombre o mujer. Las animaciones de la Entrega 55 les sirven a todos.
+- La ropa y el equipo se arman por clase y equipo: camisa, pantalón, botas, guantes, casco / gorra / capucha, gafas, mascarilla, chaleco con bolsas, radio, mochila, cinturón con bolsas, pelo y barba, brazalete del equipo.
+- Zombis: piel verde, ropa rota oscura, ojos pálidos, brazos al frente.
+- Archivos nuevos: modelos/cuerpo/m.json, f.json y pelo.json (copiar con soldados.js).
+- Licencia del pack: Quaternius (dominio público CC0).
+- Pendiente: equipo con modelos descargados (cascos, chalecos, mochilas), más peinados, más tonos de piel y ropa camuflada con texturas.
+
+ENTREGA 57 - MÁS ANIMACIONES CONECTADAS
+- Saltar: los soldados y zombis en el aire usan animación de salto y al caer una de aterrizaje.
+- Nadar: dentro del agua nadan (moviéndose o flotando quietos).
+- Zombis: al atacar dan un golpe con la animación de puñetazo.
+- Archivo actualizado: modelos/anim.json (copiar con soldados.js).
+- Quedan sin conectar: golpe recibido, rodar, espada/puñetazo de soldados y animaciones de pistola (el juego aún no avisa esos momentos).
+
+ENTREGA 58 - AVISOS DE COMBATE A LAS ANIMACIONES
+- Golpe recibido: al herir a un bot, zombi o jugador, el cuerpo se sacude (distinta animación si es tiro a la cabeza).
+- Armas cuerpo a cuerpo: cuando un soldado ataca con cuchillo hace una puñalada, y con machete, hacha o llave hace un tajo.
+- Archivos cambiados: soldados.js.
+- Sin conectar todavía: pistola con las dos manos y rodar (el juego no tiene ese movimiento).
+
+ENTREGA 59 - MANOS POR ARMA (AJUSTE FINO)
+- La mano izquierda ahora busca el borde de abajo del guardamanos de cada arma, ignorando salientes finos como el bípode.
+- Francotiradores con bípode (DT Jaguar, LP Albatros, LP Gigante): la mano ya no cuelga del bípode, sujeta el arma.
+- Fusiles tipo AK (Jabalí, Roble, Zorro, Mangosta, Coyote, Ocelote, Cobra, AK Corto, Vaquero): la mano ya no agarra el cargador, se coloca en el guardamanos.
+- Archivo cambiado: armas3d.js.
+- Pendiente: pistola con la mano de apoyo debajo de la empuñadura (se ve aceptable, pero se puede afinar).
+
+ENTREGA 60 - ACCESORIOS CON MODELOS 3D (Ultimate Gun Pack, Quaternius CC0)
+- Antes, con los modelos 3D de armas, casi todos los accesorios no se veían. Ahora sí:
+  * Boca: 4 silenciadores/frenos distintos al final del cañón.
+  * Mira 4x y 8x: miras telescópicas reales sobre el arma.
+  * Bajo el cañón: empuñadura vertical, empuñadura inclinada y bípode.
+  * Láser: linterna/láser en el lado del arma y el punto de luz sale de ella.
+  * Cargador: extendido, tambor y doble cargador.
+  * Culata pesada: culata extra (se nota poco en algunas armas).
+- Se ven también en la vista de la armería.
+- Archivos: modelos/armas/accesorios.json (nuevo) y armas3d.js.
+- Pendiente: culata ligera/sin culata, cañón largo/corto y color de empuñadura no cambian el modelo 3D.
+
+ENTREGA 61 - ACCESORIOS RESTANTES
+- Cañón largo: se alarga con un tubo extra delante. Cañón pesado: manguito grueso en la punta. Cañón corto: se recorta el cañón hasta el guardamanos (en armas que ya son cortas no cambia).
+- Culata ligera: culata más delgada. Sin culata: se quita la culata. (En armas bullpup, la culata no cambia.)
+- Agarre: la empuñadura de pistola toma el color elegido (marrón o azul acero).
+- Archivo cambiado: armas3d.js.
+
+=== ENTREGA 62 - EQUIPO DEL SOLDADO (chaleco, casco, mochila, cinturón) ===
+- Las piezas ahora salen del modelo "Explorador" que tú enviaste (modelos/cuerpo/equipo.json): chaleco con bolsillos, casco con correa y gafas, mochila, cinturón y bolsas de la cadera.
+- Se QUITÓ todo el equipo que yo había inventado (cascos, gorras, capuchas, máscaras, radio, mochilas de cajas).
+- Los zombis siguen sin equipo.
+
+=== ENTREGA 63 - LOTE DE ARREGLOS ===
+- Explosivos: si te da directo (menos de 1.4 m) mueres; las granadas se mantienen pulsadas (cuentan 3.4 s la frag y 2.6 s la flash), cuanto más sostienes más lejos va. Si llega a 0 explota en tu mano (la flash solo ciega). Botón pequeño ⇄ junto al de granadas para elegir.
+- Máximo 2 tipos de granada equipados (Armería > Lanzables).
+- Fuego amigo (Modo de juego > Fuego amigo) y modo nuevo "Combate por equipos".
+- Las órdenes (texto y voz) no funcionan en Todos contra todos ni Francotiradores.
+- Voz: micrófono más sensible, el modelo se carga antes de grabar y se libera después (menos memoria).
+- Mira roja al apuntar a un enemigo. Cámara 1ª/3ª persona elegible en Modo de juego.
+- Arma cuerpo a cuerpo en el HUD (toca para sacarla) y corres más rápido con ella. Con arma de fuego, al correr se levanta con una mano.
+- Salto: no se puede saltar en el aire, gravedad más fuerte.
+- Zonas A/B/C se llenan en el panel superior.
+- Recompensas diarias: ahora sí se guardan (una vez al día).
+- Vehículos: conductor con animación de manejar, botones Asiento y Torreta.
+- Quitadas las zanjas abiertas del mapa (parecían piscinas) y los modelos antiguos de soldados.
+- (Entrega 63) En primera persona, al correr con arma de fuego se levanta con una mano y el brazo izquierdo se esconde.
+
+=== ENTREGA 64 - LOBBY MÁS SIMPLE E ICONOS NUEVOS ===
+- Menú principal: pestañas arriba (Multijugador, Zombis, Carga, Soldado, Inventario, Tienda). Quitados los botones repetidos de abajo, la fila de modos y "Cambiar modo"; para cambiar de modo se toca la tarjeta del modo. Las misiones se abren tocando "Reto actual".
+- La pestaña Multijugador ahora vuelve de Zombis al último modo usado.
+- El soldado del menú ya sale con el modelo nuevo.
+- Retratos de los soldados nuevos en el perfil, inventario, selección de clase, escuadra y podio. Iconos de cuerpo a cuerpo actualizados.
+
+ENTREGA 65
+- Texto "LEVEL" en lugar de "NIVEL" (HUD y menú).
+- Ahorro automático en teléfonos de 4 GB o menos (calidad baja) y menos cálculo de soldados lejanos.
+- Menú principal: 3 soldados nuevos y un helicóptero de fondo.
+- Emotes ahora usan animaciones reales (Interact, Talking, Punch, Sword, Walk).
+- Inventario: nueva categoría "Vehículos" con miniaturas.
+- Tarjetas de XP: ganas una al terminar cada partida; úsalas en Armas (+400 XP al arma).
+- Pestaña EVENTOS en el menú: evento semanal (60 bajas), Temporada 1 (20 niveles, 500 XP por nivel) y Clan (nombre y etiqueta).
+- Más sinónimos de órdenes por voz (apoyo, pégate...).
+- NO incluido (no se pudo hacer aquí): APK (no hay Android SDK), fichas premium, pista de avión, modos extra, mapas extra.
+
+ENTREGA 66
+- Casco y gafas de los soldados recolocados (estaban corridos hacia atrás).
+- Botiquín 3D real (paquete PSX Medkit) al curarte en primera persona. Archivos: modelos/objetos/botiquin.json y botiquin.png (también incluye la venda convertida, aún sin usar).
+
+ENTREGA 67
+- Fondo del menú e inventario: base militar (fotos/fondo_menu.jpg); solo se ve ese fondo y tu soldado elegido (sin soldados extra ni helicóptero).
+- Curarte y poner blindaje en primera persona: manos una sobre otra, pegadas al cuerpo.
+- Inventario > Editor: "Editor de equipo" (casco/gafas, chaleco, mochila, cintura: mover, tamaño, girar, inclinar) y "Editor de agarre" (mano y codo de cada brazo, y cerrar dedos, por arma). Se guarda solo.
+
+ENTREGA 68
+- Editor de agarre: ahora también giro y flexión de muñeca, giro del brazo (lado y altura), cada dedo por separado (índice, medio, anular, meñique, pulgar) y todos a la vez. Los ajustes de mano y codo también se ven en tercera persona.
+- Editor de equipo: sección "Estirar hacia un lado" (adelante, atrás, derecha, izquierda, arriba, abajo) para casco, chaleco, mochila y cintura.
+
+ENTREGA 69
+- Los dos editores (equipo y agarre) ahora son por soldado: arriba eliges Líder, Asalto, Médico, etc. y los ajustes solo afectan a ese soldado. Los ajustes hechos antes de esta entrega se borraron al cambiar el formato.
+
+ENTREGA 70
+- Tienda > PREMIUM · FICHAS: paquetes de fichas que se compran por Transfermóvil, paracaídas de colores, pack de 5 cajas, 3 tarjetas de XP y 1000 moles (todo con fichas).
+- Compra: el jugador transfiere, escribe su código en el concepto y te manda un WhatsApp; tú le respondes con un código de activación (se crea con admin_fichas.html, archivo aparte SOLO para ti). El código solo sirve para esa compra, en ese teléfono, una vez.
+- Datos del vendedor y precios: modelos/pagos.json (tarjeta, whatsapp, paquetes).
+
+ENTREGA 71
+- Voltereta: toca AGACHAR dos veces seguidas mientras caminas (sin correr) y das una voltereta hacia donde mueves el joystick (unos 6 m, espera de 2 s). La cámara da la vuelta. Si corres, AGACHAR sigue siendo deslizarse.
+
+ENTREGA 72 (IA de bots, parte 2; archivo arreglos3.js)
+- Fuego de supresión: los bots disparan hacia donde vieron al enemigo por última vez (el de Apoyo más), y si caen cerca de ti la cámara se sacude un poco. Más bots flanquean cuando varios atacan al mismo objetivo.
+- Personalidad por clase: Asalto avanza, Explorador y Apoyo se asoman a disparar, Médico se cubre antes, Ingeniero lanza más granadas.
+- Golpe cuerpo a cuerpo a quemarropa (menos de 2,4 m).
+- Esquivan con un salto lateral rápido cuando los hieren.
+- El Médico lanza humo antes de levantar a un compañero caído (el humo lo ve quien aloja la partida).
+- Ya existían: dificultad (Fácil/Normal/Difícil), oído y memoria, frases por radio, bots en vehículos y órdenes.
+
+ENTREGA 73 (IA de bots, parte 3; arreglos3.js)
+- Las 4 mejoras pendientes: granada "limpia-cuarto" cuando hay un enemigo oculto y un compañero cerca, minas del Ingeniero, recoger armas tiradas (sacan munición y una granada), recargar de verdad (se agachan y buscan cobertura).
+- Moral, miedo y lealtad por bot; la lealtad se guarda por nombre. Suben si los reanimas; bajan con fuego amigo.
+- Rechazo de órdenes suicidas, "espera, termino de plantar", y a veces no te oyen bien.
+- Pizarra compartida del equipo (último enemigo visto), Apoyo comparte munición, Médico lanza humo.
+- Mala puntería ocasional (más con moral baja).
+- Director de IA: calma/tensión/alivio/sorpresa y ajuste según tus bajas y muertes; si acampas te lanzan granadas y te rodean.
+- Bot de reemplazo si un amigo sale de la partida (solo anfitrión).
+- Herido: cojera, temblor y vista nublada. Armas que se atascan de vez en cuando.
+- Toca un bot de tu equipo para darle una orden en silencio.
+- Modo depuración (Opciones > pestaña de bots) y barra de ruido/alerta en zombis.
+- Radio de supervivientes con historia y rumores (algunos son trampa); bromas de los bots al terminar.
+- AITEST() en la consola devuelve contadores para pruebas. Criterios de prueba: confirmación de orden < 1 s (medida: ordMs), err = 0.
+
+ENTREGA 74 (mundo vivo; arreglos4.js)
+- Hordas errantes en zombis (cada 40 s un grupo se mueve hacia un punto del mapa) y las explosiones se oyen a lo lejos y atraen.
+- Las voces de tus amigos por WiFi también las oyen los zombis (según el volumen).
+- Fuego tras explosiones: se expande unas veces y quema a bots y zombis. Sangre al caer y huellas del jugador que se desvanecen.
+- Puertas: agáchate junto a una puerta cerrada y úsala para barricadearla 30 s; al usarla de pie la rompes.
+- Linterna con batería (de noche se gasta, parpadea al final) y sombras falsas en zombis de noche.
+- Voz de los bots con tono según la situación (asustado si estás herido, más rápido en tensión) y chasquido de radio.
+- Refugio: opción en Opciones > bots; los enemigos defienden la zona B con 4 minas, y rotan los centinelas cada 40 s.
+- Los bots aprenden por qué lado flanqueas y un compañero te cubre ese lado.
+- Si el FPS baja de 22 unos segundos, la IA pasa a modo ahorro. AITEST() muestra fps, memoria y contadores.
+
+=====================================================================
+ENTREGA 75 - FUEGO + PREPARACION PARA APK (SIN TERMUX, SIN INTERNET)
+=====================================================================
+- El fuego ahora tambien quema al jugador (5 de dano cada medio segundo si estas dentro, 1,6 m).
+- Nueva carpeta apk/ con todo lo necesario para fabricar la APK (ver apk/GUIA_APK.txt):
+  * apk.js: solo actua dentro de la app. Pantalla "Crear sala / Unirme a la sala". Mapas y ranking locales.
+  * apk/java/Relay.java: la sala multijugador dentro del telefono (reemplaza a servidor.js/Termux).
+  * Proyecto Android (Capacitor): horizontal, pantalla completa, microfono, sin apagar pantalla.
+  * construir_www.js: copia el juego a la app y minimiza los .js de forma segura.
+  * .github/workflows/apk.yml: fabrica la APK gratis en GitHub; construir_apk.sh para computadora.
+- Icono de la app y pantalla de carga con el logo POLY GUN. Datos de pago (tarjeta y WhatsApp) puestos en modelos/pagos.json.
+- Termux/navegador siguen funcionando igual que antes.
+- PROBADO (PC): sala con 3 clientes (reenvio, anfitrion, salidas), flujo crear/unirse con 2 navegadores,
+  partida en el juego minimizado, fuego dano al jugador. NO PROBADO: compilar la APK y usarla en telefono real.

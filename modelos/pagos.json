@@ -1,0 +1,30 @@
+{
+ "_ayuda": "Cambia estos datos: tarjeta o número de Transfermóvil donde recibes el pago, tu WhatsApp (con 53 delante) y los precios en CUP.",
+ "tarjeta": "9238 1299 7686 3854",
+ "whatsapp": "5353463594",
+ "moneda": "CUP",
+ "paquetes": [
+  {
+   "f": 50,
+   "p": 250
+  },
+  {
+   "f": 120,
+   "p": 550
+  },
+  {
+   "f": 300,
+   "p": 1300
+  },
+  {
+   "f": 700,
+   "p": 2800
+  }
+ ],
+ "pub": {
+  "kty": "EC",
+  "x": "rcurb2XPWoSFWmYnZ3pbwGeye4UDnnrwqoofh8qvahs",
+  "y": "ahAPWLjN3olAuaTNp9nl9mlloREyHmlkiwb_fRMQ4bI",
+  "crv": "P-256"
+ }
+}

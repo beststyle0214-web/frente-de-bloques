@@ -1,0 +1,11 @@
+*.pem
+ranking.json
+node_modules/
+apk/www/
+apk/android/app/src/main/assets/public/
+apk/android/app/src/main/assets/capacitor.config.json
+apk/android/app/src/main/assets/capacitor.plugins.json
+apk/android/app/build/
+apk/android/build/
+apk/android/.gradle/
+apk/android/local.properties

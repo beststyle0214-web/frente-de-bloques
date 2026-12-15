@@ -1,0 +1,7 @@
+{
+  "appId": "com.frentebloques.juego",
+  "appName": "Frente de Bloques",
+  "webDir": "www",
+  "server": { "androidScheme": "http", "cleartext": true },
+  "android": { "allowMixedContent": true }
+}

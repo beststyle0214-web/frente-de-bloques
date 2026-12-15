@@ -1,0 +1,40 @@
+FRENTE DE BLOQUES - COMO CONVERTIR EL JUEGO EN APK (guia simple)
+================================================================
+IMPORTANTE (honestidad): en el lugar donde trabajo NO se puede instalar el kit de Android, asi que
+la APK todavia NO la he compilado ni abierto en un telefono real. Lo que SI esta probado:
+  - la sala multijugador (Java) con 3 jugadores simulados,
+  - el juego "minimizado" que va dentro de la APK (se juega, multijugador, fuego, etc.),
+  - el flujo Crear sala / Unirme.
+Lo que falta por probar es la compilacion y el uso en un telefono real. Si algo falla, mandame el
+error y lo arreglo.
+
+QUE CAMBIA EN LA APK
+- No hace falta Termux ni internet. Todo va dentro de la app (juego, mapas, sonidos, modelos, voz).
+- Multijugador: un telefono toca JUGAR -> CREAR SALA. La app le muestra una direccion (ej. 192.168.1.20).
+  Los demas tocan JUGAR -> escriben esa direccion -> UNIRME A LA SALA.
+  Todos en el mismo wifi, o conectados al "punto de acceso" (hotspot) del telefono del anfitrion.
+- Mapas y ranking se guardan en cada telefono (el ranking de la APK es solo del telefono).
+
+OPCION A (la mas facil si tienes un amigo con computadora): GitHub
+ 1. Crea una cuenta gratis en github.com y un repositorio nuevo (privado esta bien).
+ 2. Sube TODO el contenido de la carpeta FrenteBloques (incluida la carpeta oculta .github).
+    - Desde computadora: arrastra los archivos a la pagina del repositorio.
+    - Desde el telefono con Termux:  pkg install git ; git init ; git add . ; git commit -m juego ;
+      git branch -M main ; git remote add origin https://github.com/TU_USUARIO/TU_REPO.git ; git push -u origin main
+      (te pedira usuario y un "token" que se crea en GitHub -> Settings -> Developer settings -> Tokens)
+ 3. En GitHub entra a la pestana "Actions" -> "Fabricar APK" -> "Run workflow". Espera ~10 minutos.
+ 4. Entra a la ejecucion terminada y baja "FrenteDeBloques-APK" (es un zip con app-debug.apk).
+ 5. Pasa el app-debug.apk a los telefonos e instalalo (Android pedira permitir "instalar apps desconocidas").
+
+OPCION B (computadora con Android Studio instalado): abre una terminal en la carpeta apk y ejecuta
+   sh construir_apk.sh
+ La APK queda en apk/android/app/build/outputs/apk/debug/app-debug.apk
+
+PARA PROBAR SOLO LA SALA EN UNA COMPUTADORA: sh probar_sala.sh   (necesita Java)
+
+NOTAS
+- Si cambias el juego (archivos .js, modelos...), vuelve a fabricar la APK (se regenera sola).
+- La APK de prueba (debug) es normal para repartir entre amigos; no es para Play Store.
+- Chat de voz y comandos de voz dentro de la APK: usan el microfono; Android pedira permiso la primera vez.
+  Es lo mas incierto de probar (depende de la version de WebView del telefono).
+- El archivo apk/java/Relay.java y apk/android/app/src/main/java/.../Relay.java deben ser iguales.

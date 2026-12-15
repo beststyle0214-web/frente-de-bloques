@@ -1,0 +1,2 @@
+{"name":"frente-de-bloques-apk","version":"1.0.0","private":true,"scripts":{"www":"node construir_www.js","sync":"node construir_www.js && npx cap sync android"},
+"dependencies":{"@capacitor/android":"^6.2.0","@capacitor/core":"^6.2.0"},"devDependencies":{"@capacitor/cli":"^6.2.0","terser":"^5.31.0"}}

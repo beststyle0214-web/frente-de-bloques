@@ -80,3 +80,27 @@ let fc=0,lw=0,t0=now();const tick=()=>{fc++;requestAnimationFrame(tick)};tick();
 setInterval(()=>{const f=fc/((now()-t0)/1000);fc=0;t0=now();window.__fps=f;if(live()){if(f<22){if(++lw>=8&&!window.AILITE){window.AILITE=1;AIW.lite++;try{say('Rendimiento bajo: IA en modo ahorro')}catch(e){}}}else{lw=Math.max(0,lw-1);if(f>40&&window.AILITE&&lw===0)window.AILITE=0}}},1000);
 const oAT=window.AITEST;window.AITEST=function(){const r=oAT?oAT():{};r.mundo={...AIW};r.fps=+(window.__fps||0).toFixed(1);r.memoriaMB=performance.memory?Math.round(performance.memory.usedJSHeapSize/1048576):null;r.modoAhorro=!!window.AILITE;return r};
 })();
+
+// ===== zombis y bots ya no se amontonan ni se quedan pegados =====
+;(function(){
+ if(typeof updateBots!=='function')return;
+ const ou=updateBots;let fr=0;
+ updateBots=function(dt){ou.apply(this,arguments);
+  try{fr++;if(fr%2)return;const L=bots.filter(b=>!b.veh&&!b.down&&b.m.visible);const n=L.length;if(n<2)return;
+   for(let i=0;i<n;i++){const a=L[i],pa=a.m.position;
+    for(let j=i+1;j<n;j++){const b=L[j],pb=b.m.position;
+     const R=(isZ(a.t)&&isZ(b.t))?1.05:.8;let dx=pa.x-pb.x,dz=pa.z-pb.z;const d2=dx*dx+dz*dz;if(d2>=R*R||Math.abs(pa.y-pb.y)>1.2)continue;
+     let d=Math.sqrt(d2);if(d<.02){const q=Math.random()*6.283;dx=Math.cos(q)*.02;dz=Math.sin(q)*.02;d=.02}
+     const push=(R-d)*.5,nx=dx/d,nz=dz/d,tx=-nz*push*.5*((a.id<b.id)?1:-1)*(1),tz=nx*push*.5*((a.id<b.id)?1:-1);   // empujón + deslizamiento lateral para que no se traben
+     const k=Math.min(1,dt*30);   // suavizado
+     move(pa,(nx*push+tx)*k,(nz*push+tz)*k,pa.y,1.5);move(pb,(-nx*push-tx)*k,(-nz*push-tz)*k,pb.y,1.5)}}
+  }catch(e){}};
+})();
+
+// ===== la barra de ruido y la batería de la linterna ya no tapan el minimapa: van a su derecha =====
+;(function(){
+ setInterval(()=>{try{const m=document.getElementById('mapa');if(!m)return;const r=m.getBoundingClientRect();if(!r.width)return;
+  const a=document.getElementById('alerta');if(a){a.style.left=(r.right+6)+'px';a.style.top=(r.top+r.height*.35)+'px';a.style.width='110px'}
+  for(const e of document.body.children){if(e.tagName==='DIV'&&e.style&&e.style.cssText.indexOf('color: rgb(255, 233, 168)')>=0){e.style.left=(r.right+6)+'px';e.style.top=(r.top+r.height*.12)+'px'}}
+ }catch(e){}},700);
+})();

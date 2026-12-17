@@ -1,13 +1,13 @@
 // Modos de juego, puntuación, experiencia, monedas Mole, zombis, minimapa y podio
 const MODES={conquista:{n:'Conquista',d:'Dos equipos pelean por las zonas A, B y C.',time:720},dm:{n:'Todos contra todos',d:'Sin equipos. Gana quien llegue a 20 bajas.',time:480},colina:{n:'Rey de la colina',d:'Solo cuenta la zona central B: el equipo que la domina suma puntos.',time:600},franco:{n:'Francotiradores',d:'Todos contra todos, solo con rifles de francotirador. Gana quien llegue a 15 bajas.',time:480},equipos:{n:'Combate por equipos',d:'Dos equipos, sin zonas. Gana el equipo que llegue primero a las bajas indicadas.',time:600},bandera:{n:'Capturar la bandera',d:'Roba la bandera enemiga y llévala a tu base. Tu bandera debe estar en casa para capturar.',time:600},zombis:{n:'Zombis',d:'Sobrevive hasta que se acabe el tiempo. Si un zombi te derriba, te conviertes.',time:240}};
 const BOTNAMES=['Lince','Roca','Búho','Trueno','Zorro','Puma','Halcón','Toro','Cobra','Nube','Jaguar','Faro','Rayo','Lobo'];
-const CQ=()=>mode==='conquista'||mode==='colina'||mode==='bandera'||mode==='equipos',ffOn=()=>!!(S.opt&&S.opt.ff)&&mode!=='zombis'&&!DM(),DM=()=>mode==='dm'||mode==='franco';
+const CQ=()=>mode==='conquista'||mode==='colina'||mode==='bandera'||mode==='equipos',ffOn=()=>!!(S.opt&&S.opt.ff)&&mode!=='zombis'&&!DM(),DM=()=>mode==='dm'||mode==='franco'||mode==='royale'||mode==='royaled'||mode==='royalec';
 let mode=MODES[S.mode]?S.mode:'conquista',fillOn=S.fill!==false,tleft=0,infected=false,board=new Map(),result=null,streak=0,match={k:0,hs:0,xp:0},lastReward=null;
 // ajustes de la partida (los manda quien dirige)
 const DEFPTS={equipos:40,conquista:200,colina:100,bandera:3,dm:20,franco:15},remote={pl:null};
 const matchTime=m=>(S.mo.time[m]||MODES[m].time/60)*60,ptsLim=()=>isHost||remote.pl==null?(S.mo.pts[mode]||DEFPTS[mode]||0):remote.pl,botCount=()=>Math.max(0,Math.min(32,S.mo.bots??12));
 const teamBots=t=>{const n=botCount(),share=.5+(t===0?1:-1)*S.mo.bal*.15;return Math.round(n*share)};
-const enemy=(t,i,u,j)=>DM()?i!==j:t!==u;
+const enemy=(t,i,u,j)=>(window.ROYALE&&window.ROYALE.isD())?window.ROYALE.sq(i)!==window.ROYALE.sq(j):DM()?i!==j:t!==u;
 const isZ=t=>mode==='zombis'&&t===1;
 const make=(t,w,a,k,v)=>isZ(t)?zombie(v|0):soldier(t===1?1:0,guns[w]?w:0,a||{},k,v|0);
 function entry(pid){let e=board.get(pid);if(!e){e={id:pid,n:'',k:0,d:0,hs:0,pts:0,t:0,cls:1,w:0,v:0};board.set(pid,e)}
@@ -46,7 +46,7 @@ function finish(){if(!playing||!isHost)return;const all=everyone();for(const a o
  const list=[...board.values()].sort((a,b)=>b.pts-a.pts||b.k-a.k||a.d-b.d);
  let w;if(CQ())w=score[0]>=score[1]?0:1;else if(mode==='zombis')w=all.some(a=>a.t===0)?0:1;else w=[...list].sort((a,b)=>b.k-a.k||b.pts-a.pts)[0]?.id;
  result={w,top:list.slice(0,3).map(e=>({...e})),all:list.map(e=>e.id),name:list.find(e=>e.id===w)?.n||''};winner=w;setPhase('fin');send(world())}
-function reward(){if(lastReward||!result)return;S.cards=(S.cards||0)+1;const won=DM()?result.w===id:result.w===team,rank=result.top.findIndex(e=>e.id===id);
+function reward(){if(lastReward||!result)return;S.cards=(S.cards||0)+1;const won=DM()?((window.ROYALE&&window.ROYALE.isD())?window.ROYALE.sq(result.w)===window.ROYALE.sq(id):result.w===id):result.w===team,rank=result.top.findIndex(e=>e.id===id);
  const mole=15+match.k*2+(won?45:10)+(rank>=0&&result.top[rank].pts>0?[50,35,20][rank]:0),xp=won?300:150;S.coins+=mole;S.stats.matches++;if(won)S.stats.wins++;gain(xp);
  lastReward={mole,xp:match.xp,won};S.history.unshift({f:new Date().toLocaleDateString('es'),m:mode,k:match.k,hs:match.hs,xp:match.xp,mole,g:won?1:0});S.history.length=Math.min(30,S.history.length);save()}
 // ---------- zombis: civiles de pocos polígonos, cada uno distinto ----------

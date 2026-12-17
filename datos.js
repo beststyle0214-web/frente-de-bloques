@@ -196,4 +196,4 @@ const ICON={
  slide:P('<circle class="f" cx="14" cy="13" r="5"/><path d="M16 20l8 10 18 4M22 28l-10 8M4 43h28M36 42h8"/>'),
  cuerpo:P('<circle class="f" cx="38" cy="25" r="5"/><path d="M31 29l-14 4-11 6M25 31l6 8h10M4 43h40"/>'),
  hud:P('<rect x="4" y="9" width="40" height="30" rx="5"/><circle cx="14" cy="29" r="5"/><circle class="f" cx="35" cy="30" r="4"/><circle class="f" cx="34" cy="18" r="3"/>')};
-const botW=b=>mode==='franco'?4:ALLOWED[b.cls]?.[0];
+const botW=b=>mode==='franco'?4:b.lw!==undefined?b.lw:ALLOWED[b.cls]?.[0];

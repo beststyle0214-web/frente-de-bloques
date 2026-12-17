@@ -681,3 +681,51 @@ ENTREGA 76 - ARREGLOS DE LA PRIMERA PRUEBA EN LA APK
 - Voz por ordenes: ahora la IA de voz corre en un hilo aparte (voz/worker.js) para que no baje los FPS
   ni congele el juego. Si en el telefono todavia se cierra, avisame (puede ser falta de memoria).
 - Boton de opciones del menu principal movido arriba a la derecha, junto al regalo.
+
+=====================================================================
+ENTREGA 77 - ARREGLOS DE LA SEGUNDA PRUEBA (DERRIBADO, ZOMBIS, PELO)
+=====================================================================
+- Derribado (solo modos por equipos): caes al suelo, te arrastras despacio, sacas la pistola sola y puedes disparar.
+  La barra blanca dura 20 s y baja mas rapido si te siguen disparando; si un companero te reanima te levantas con
+  50 de vida; si se acaba, reapareces. Pantalla roja mas ligera y botones de reaparecer mas abajo.
+- Zombis y demas modos: ya no hay "reanimar"; mueres y reapareces en pocos segundos (mensaje "Reapareciendo en N s").
+- Arreglo de seguridad: si algo falla al reaparecer, ya no se queda la pantalla roja trabada.
+- Zombis y bots ya no se amontonan ni se quedan pegados (se separan al chocar).
+- Pelo y ojos flotando sobre zombis/bots: estaban colocados con el doble de altura. Corregido.
+- Barra de ruido y bateria de la linterna: ahora a la derecha del minimapa, sin taparlo.
+
+ENTREGA 78 - BATTLE ROYALE (paso 1: zona + botín)
+- Nuevo modo "Battle Royale" en la lista de modos (todos contra todos, gana el último en pie).
+- Empiezas solo con pistola. Por la isla hay ~70 objetos (armas con colores de rareza, botiquines, placas, munición, granadas).
+  Armas: botón de ACCIÓN cerca de ellas. Lo demás se recoge solo al pasar.
+- La zona azul se cierra en 5 fases; fuera de ella pierdes vida (1.5 -> 12 por segundo). Se ve en el mapa y como pared azul.
+- Si te eliminan no reapareces: sale "Eliminado · puesto #N". Los bots tampoco reaparecen.
+- Por wifi, el anfitrión manda la zona y el botín sale igual en todos los teléfonos.
+- Falta (siguientes pasos): salto en paracaídas desde helicóptero, mapa Alcatraz, equipos/revivir, botín sincronizado al recogerlo.
+
+ENTREGA 79 - BATTLE ROYALE (paso 2: helicóptero y paracaídas)
+- Al empezar subes a un helicóptero que cruza la isla. SALTAR = te lanzas; SALTAR otra vez = abres el paracaídas (se abre solo cerca del suelo).
+- En el aire te diriges con el joystick. No recibes daño hasta aterrizar.
+- Los bots esperan 40 s en tierra; la primera zona tarda 85 s en empezar a cerrarse para dar tiempo a caer y buscar armas.
+
+ENTREGA 80 - MAPA "ISLA PEÑÓN" (prisión en una isla) - paso 3 del Battle Royale
+- Mapa nuevo (Elige mapa -> Isla Peñón): isla rocosa con mar alrededor, meseta con bloque de celdas de 3 pisos, administración, casa del director, cuartel, taller, enfermería, 4 torres de vigilancia, faro, vallas, muelles con cajas y botes, y un camino del muelle a la prisión.
+- Costa suave al sureste (playa y muelles) y acantilados al noroeste. Se puede nadar.
+- Piezas nuevas que también salen en "Crea tu mapa": Faro, Reja de celdas, Bote de remos.
+- Battle Royale funciona en este mapa: la zona, el botín y el salto se ajustan al tamaño de la isla; si caes al mar, nadas.
+
+ENTREGA 81 - BATTLE ROYALE (paso 4: dúos, revivir, bots más listos)
+- Modo nuevo "Battle Royale · Dúos": equipos de 2, gana el último dúo en pie. Tu compañero lleva una flecha verde encima. Si juegas solo, un bot es tu compañero.
+- Si te derriban y tu compañero sigue vivo, caes al suelo 20 s (te arrastras con la pistola); si llega y mantiene ACCIÓN te reanima. Si no, quedas eliminado. Con compañero bot, el bot viene a reanimarte.
+- Bots: empiezan con pistola, buscan armas (mejores armas = más daño), botiquines y placas; se adelantan a la zona que se cierra; en dúos siguen a su compañero.
+- Lo que se recoge del suelo desaparece en todos los teléfonos; el arma que sueltas al cambiar queda para los demás.
+
+ENTREGA 82 - BATTLE ROYALE (mejoras generales)
+- Nuevo modo "Battle Royale · Escuadras" (equipos de 4; los bots completan tu escuadra).
+- Cajas de suministro: cada vez que la zona empieza a cerrarse cae una caja (rayo rojo, cuadro amarillo en el mapa) con 2 armas fuertes, chaleco, botiquín y placa.
+- Nuevo objeto: chaleco (se equipa solo al pasar).
+- Si te eliminan, sigues a tu compañero (o a otro jugador); botón "Siguiente jugador".
+- Se ve la cúpula del paracaídas de los demás mientras caen.
+- Sonidos: alarma de zona, sirena al empezar a cerrarse, aviso de caja. Borde azul en pantalla cuando estás fuera de la zona.
+- Bots: ahora se curan con los botiquines que recogen y toman chalecos.
+- Se cuentan tus victorias de Battle Royale en tus estadísticas.

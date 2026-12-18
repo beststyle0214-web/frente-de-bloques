@@ -117,8 +117,10 @@ const price=(t,i)=>{const s=SHOP.find(x=>x[0]===t&&x[1]===i);return s?s[3]:0};
 const own=(t,i)=>!price(t,i)||S.owned[t+i];
 function openInv(){if(!inv){inv=document.createElement('div');inv.id='inv';document.body.append(inv)}$('menu').style.visibility='hidden';inv.style.display='block';iSub=WEAPONS[loadout(next).w].cat;drawInv()}
 function closeInv(){$('menu').style.visibility='';if(inv)inv.style.display='none'}
-function drawInv(){const y=inv.querySelector('.der')?inv.querySelector('.der').scrollTop:0;inv.textContent='';const top=el('div','mtop',undefined,inv);el('button','vol','‹ Volver',top).onclick=closeInv;el('h2','','Inventario',top);el('span','','M '+S.coins+' Mole',top);
+const SY={izq:0,der:{}};
+function drawInv(){inv.textContent='';const top=el('div','mtop',undefined,inv);el('button','vol','‹ Volver',top).onclick=closeInv;el('h2','','Inventario',top);el('span','','M '+S.coins+' Mole',top);
  const iz=el('div','izq',undefined,inv);for(const[k,n]of CATI){const b=el('button',k===iCat?'on':'',n,iz);b.onclick=()=>{iCat=k;drawInv()}}
+ iz.scrollTop=SY.izq;iz.onscroll=()=>{SY.izq=iz.scrollTop};
  const dr=el('div','der',undefined,inv),ci=next,data=classSets(ci),set=data.sets[data.sel],lo=loadout(ci);
  const item=(g,img,svg,name,sub,state,fn)=>{const k=el('div','it'+(state==='lock'?' lock':'')+(state==='on'?' on':''),undefined,g);if(img)el('img','',undefined,k).src=img;else{const s=el('div','sw',undefined,k);s.innerHTML=svg||''}el('b','',name,k);if(sub)el('small','',sub,k);if(state==='on')el('span','bt','Equipado',k);else if(state&&state.startsWith('buy'))el('span','bt c','Comprar '+state.slice(3),k);else if(state==='lock')el('span','bt x','Bloqueado',k);else el('span','bt x','Equipar',k);k.onclick=()=>{if(state==='lock')return;fn()}};
  const save2=()=>{save();drawInv()};
@@ -133,6 +135,6 @@ function drawInv(){const y=inv.querySelector('.der')?inv.querySelector('.der').s
  else if(iCat==='melee'){const g=el('div','rej',undefined,dr);MELEE.forEach((x,i)=>std(g,'melee',i,x.n,'Daño '+x.dmg,thumb(100+i)))}
  else if(iCat==='lanz'){el('h3','','Granadas',dr);let g=el('div','rej',undefined,dr);NADES.forEach((n,i)=>item(g,null,ICON.granada,n.n,'',eqNades().includes(i)?'on':'',()=>{equipNade(i);save2()}));el('h3','','Explosivos',dr);g=el('div','rej',undefined,dr);BOOMS.forEach((n,i)=>item(g,null,ICON.explosivo,n.n,'',S.cos.boom===i?'on':'',()=>{S.cos.boom=i;save2()}))}
  else{const g=el('div','rej',undefined,dr),col={glove:['⬛','🟫','🟥','🖐️'],watch:['—','⌚','🟡'],band:['—','🧵','🔴'],sleeve:['👕','💪','🌿']};for(const[t,i,n]of SHOP.filter(s=>s[0]===iCat))std(g,t,i,n,'',null,'<span>'+((col[iCat]||[])[i]||'•')+'</span>')}
- dr.scrollTop=y}
+ dr.scrollTop=SY.der[iCat]||0;dr.onscroll=()=>{SY.der[iCat]=dr.scrollTop}}
 $('binventario').onclick=openInv;window.openInv=openInv;window.dress=dress;
 })();

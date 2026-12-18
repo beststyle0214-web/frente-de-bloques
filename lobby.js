@@ -140,7 +140,13 @@ let last0=0,capT=0,dynT=0,dynN=0,dynSum=0;function frame(t){if(S.opt.cap&&t-capT
  updateAmbient(dt);
  if(phase!=='juego')return;hud();vehicleHud();mapT-=dt;if(mapT<=0){mapT=.12;drawMap()}ren.render(scene,cam)}
 loading('Cargando Frente de Bloques',[()=>{if(!S.opt.tuned){S.opt.tuned=1;if(lowEnd())applyLow();else save()}applyOpt();applyHud();decorCull(0,1)},()=>{pick(classes[S.cls]?S.cls:1);respawn()},()=>buildFields(),()=>{wallet();modeLabel();soldierButton()},()=>{}],null);
-ren.setAnimationLoop(frame);
+// Si por un error raro un fotograma falla, el juego NO debe quedarse congelado: se captura el error, se sigue dibujando y se muestra un aviso pequeño.
+let frErr=0,frMsg=null;
+ren.setAnimationLoop(t=>{try{frame(t);frErr=0}catch(e){frErr++;console.error('frame',e);window.__lastErr=e&&e.stack||String(e);
+  try{ren.render(scene,cam)}catch(e2){}
+  if(frErr===1||frErr%120===0){if(!frMsg){frMsg=document.createElement('div');frMsg.style.cssText='position:fixed;left:6px;bottom:6px;z-index:9999;max-width:70vw;font:11px monospace;color:#fff;background:#a00c;padding:3px 6px;border-radius:5px;pointer-events:none';document.body.appendChild(frMsg)}
+   frMsg.textContent='Error: '+String(e&&e.message||e).slice(0,110)+' ('+String((e&&e.stack||'').split('\n')[1]||'').trim().slice(-60)+')';frMsg.style.display='block';setTimeout(()=>{if(frMsg)frMsg.style.display='none'},7000)}
+  if(frErr===20){try{if(window.ROYALE&&ROYALE.air){ROYALE.air=null;ROYALE.chute=false}}catch(e3){}}}});
 
 // ----- cuenta previa de 15 s: elegir clase (las tomadas por tu equipo salen bloqueadas) y comprar equipo -----
 let preT=0,preBuy=null,preSet=false;

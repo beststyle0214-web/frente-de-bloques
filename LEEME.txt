@@ -729,3 +729,41 @@ ENTREGA 82 - BATTLE ROYALE (mejoras generales)
 - Sonidos: alarma de zona, sirena al empezar a cerrarse, aviso de caja. Borde azul en pantalla cuando estás fuera de la zona.
 - Bots: ahora se curan con los botiquines que recogen y toman chalecos.
 - Se cuentan tus victorias de Battle Royale en tus estadísticas.
+
+ENTREGA 83 - BATTLE ROYALE (salida del helicóptero tipo Warzone)
+- Todos (tú y los bots) empiezan dentro de un helicóptero grande de dos rotores que cruza el mapa. Los bots están activos desde el inicio: saltan en momentos distintos y caen con paracaídas hacia el botín.
+- Botón grande SALTAR DEL HELICÓPTERO (y luego ABRIR PARACAÍDAS). El botón de salto del HUD también funciona ahora (antes no).
+- Vista desde arriba: la cámara va detrás del helicóptero mirando el mapa, con más distancia de visión y nombres de zonas en 3D flotando (Isla Peñón trae los suyos; Isla Dorada los saca de sus grupos de edificios).
+- Mientras estás en el aire no hay pared de zona ni arma en pantalla; al aterrizar todo vuelve a la normalidad.
+
+ENTREGA 84 - TUS ASSETS 3D, COFRES, CAJA DEL CIELO, MOCHILAS, MINI ROYALE
+- El helicóptero del Battle Royale ahora es el modelo Steelfront (Scout) de tus assets, con rotor y cola girando. (Si aún no cargó, se ve uno sencillo un momento.)
+- Paracaídas: se usa tu modelo "parachute low poly" en los bots (se abre al bajar), en los demás jugadores y en la caja de suministros.
+- Caja del cielo (air drop): tu modelo "air drop pubg" baja con paracaídas durante 18 s, aparece en el minimapa (cuadro amarillo) y al tocar el suelo suelta el botín (armas épicas, chaleco, botiquín, placa y una mochila grande).
+- Cofres tipo Warzone: 14 cofres repartidos por el mapa (mismo sitio para todos). Acércate y pulsa ACCIÓN para abrirlo (se ve la tapa abierta): da un arma, un objeto y a veces una mochila. Los bots también abren los que encuentran y algunos bajan en paracaídas hacia ellos.
+- Mochilas (modelos de tus assets): nivel 1 (verde militar) y nivel 2 (grande). Sin mochila llevas 3 botiquines/placas/granadas; nivel 1 = 5; nivel 2 = 7. Hay 9 repartidas por el mapa.
+- Botiquín del suelo con el modelo PSX real.
+- Nuevo mapa "Mini Royale (pueblo)" hecho con las estructuras y texturas del asset mini battle royale (edificios con colisión).
+- En "Crea tu mapa" hay objetos nuevos: Pueblo Mini Royale, Cofre cerrado/abierto, Caja de suministros, Mochila militar, Mochila grande, Paracaídas, Ropa táctica.
+- No se usó: tactical holster pack (al reducirlo se desarmaba; muy pesado). La ropa solo como objeto decorativo.
+- Arreglo "el juego se queda quieto pero los botones funcionan": si un fotograma daba un error, el juego dejaba de dibujar para siempre. Ahora el error se captura, el juego sigue y sale un aviso rojo pequeño abajo a la izquierda (si te sale, mándame captura). Además: vigilante que termina el salto si se atasca y menos distancia de visión si el teléfono va lento.
+- Menús: al volver atrás en el inventario y otros paneles, se queda donde estabas (no sube al inicio).
+
+ENTREGA 85 - BATTLE ROYALE (mapa grande, marcas, vehiculos, botin especial, misiones, rangos)
+- Mapa grande: toca el minimapa. Muestra la isla, la zona azul y la siguiente (blanca), la ruta del helicoptero, nombres, cajas y estrellas de botin especial.
+- Marcas: con el mapa grande abierto, toca un sitio y se pone una marca roja (en el mundo y en el minimapa). En Duos/Escuadras tu equipo la ve tambien. Dura 60 s.
+- Chat rapido: ya existia (boton de chat).
+- Zonas de botin especial (celdas, faro, casas...): 2 por partida, marcadas con una estrella dorada. Dejan 2 armas epicas, chaleco, mochila grande, botiquin y placa.
+- Vehiculos: jeeps y motos repartidos por el mapa (en la isla grande se quitan los tanques y camiones).
+- Misiones diarias nuevas: abrir cofres y saltar en paracaidas. Rangos de BR por victorias: Novato, Superviviente, Veterano, Elite, Leyenda.
+- Si el anfitrion se va, el siguiente jugador pasa a dirigir y reenvia la zona (no probado con varios telefonos).
+- Telefonos modestos: en calidad Baja los cofres y el botin se cargan mas cerca.
+- NO hecho: bote, tipos de municion, skins y emotes.
+
+ENTREGA 86 - BATTLE ROYALE (zona y helicoptero al azar, caida libre tipo Warzone)
+- Cada partida: el primer circulo ya no esta siempre en el centro y cada circulo nuevo cae en tierra firme (nunca en el mar). Lo decide el anfitrion con una semilla al azar.
+- La ruta del helicoptero tiene rumbo al azar y pasa mas a un lado o al otro. Vuela mas alto (230 m).
+- Caida libre dinamica: mirar hacia abajo = picada (hasta ~290 km/h); mirar al frente = planeo (avanzas mas, caes menos). Al saltar conservas el impulso del helicoptero. El joystick inclina a los lados con giro de camara.
+- Efectos: el campo de vision se abre con la velocidad, lineas de velocidad, temblor, viento, aviso a 130 m y paracaidas automatico a 55 m. Con paracaidas bajas suave y mantienes el impulso antes de frenar; al aterrizar la camara se agacha.
+- Pantalla: altura sobre el suelo y velocidad en km/h.
+- Pendiente: brazos/cuerpo visibles en caida libre, cortar el paracaidas, aterrizaje con rodada.

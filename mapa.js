@@ -264,4 +264,25 @@ function cleanHouses(){let n=0;const owned=new Set();for(const h of houses){if(h
   for(let i=walls.length-1;i>=0;i--){const w=walls[i];if(w.house||w.h<.5||w.h>4.2||w.w*2>14||w.d*2>14)continue;if(w.x+w.w>a+.05&&w.x-w.w<b-.05&&w.z+w.d>c+.05&&w.z-w.d<d-.05){scene.remove(w.m);walls.splice(i,1);n++}}
   for(const m of scene.children.slice()){if(!m.isMesh||m.material!==MAT||owned.has(m)||m.userData.veh)continue;if(m.position.x>a+.3&&m.position.x<b-.3&&m.position.z>c+.3&&m.position.z<d-.3&&(m.position.x||m.position.z)){scene.remove(m);n++}}}
  return n}
+{
+// ===== Objetos de mapa con modelos 3D (aparecen en "Crea tu mapa") =====
+// El modelo se coloca al instante como un grupo vacío y se rellena cuando el .json termina de cargar (así funciona aunque el mapa se arme antes).
+// hitF(x,z,r,dy,g) crea las colisiones (dy = altura a la que se levantó el objeto).
+function glbAsset(k,label,nombre,opc,hitF){defAsset(k,label,(x,z,r=0)=>{const g=new T.Group();g.position.set(x,0,z);scene.add(g);
+ let hecho=false;const poner=(dy)=>{if(hecho)return true;const G=window.GLBM,m=G&&G.make(nombre,opc);if(!m)return false;hecho=true;if(opc.dy)m.position.y+=opc.dy(nombre);m.rotation.y=r?Math.PI/2:0;g.add(m);if(hitF)hitF(x,z,r,dy,g);return true};
+ if(!poner(0)){let n=0;const t=setInterval(()=>{if(poner(g.position.y)||++n>200)clearInterval(t)},300)}return g})}
+const caja=(x,z,w,h,d,y0,dy)=>{try{wall(x,z,w,h+dy,d,0,undefined,'nada',y0+dy)}catch(e){}};
+// pueblo del mini battle royale: edificios con colisión (cajas simplificadas calculadas al convertir el modelo)
+const RMS=1.5;
+glbAsset('rm_pueblo','Pueblo Mini Royale (estructuras)','royale_mini',{s:RMS,dy:n=>{const b=GLBM.bb(n);return -.3-(.2-b[1])*RMS}},(x,z,r,dy)=>{const b=GLBM.bb('royale_mini'),cs=GLBM.col('royale_mini');if(!cs)return;const cxm=(b[0]+b[3])/2,czm=(b[2]+b[5])/2,sh=-.3-(.2-b[1])*RMS;
+ for(const[cx,cz,w,top,d,mn]of cs){let px=(cx-cxm)*RMS,pz=(cz-czm)*RMS,ww=w*RMS,dd=d*RMS;if(r){[px,pz,ww,dd]=[pz,-px,dd,ww]}
+  const t=(top-b[1])*RMS+sh,y0=mn>1.2?(mn-b[1])*RMS+sh:0;caja(x+px,z+pz,ww,Math.max(t,1),dd,Math.max(0,y0),dy)}});
+glbAsset('cofre_botin','Cofre de botín (cerrado)','cofre',{only:['polySurface1_','polySurface19'],h:.9},(x,z,r,dy)=>caja(x,z,r?.7:1.1,.9,r?1.1:.7,0,dy));
+glbAsset('cofre_abierto','Cofre de botín (abierto)','cofre',{only:['polySurface20','polySurface21'],h:1.3},(x,z,r,dy)=>caja(x,z,r?.7:1.1,.9,r?1.1:.7,0,dy));
+glbAsset('caja_suministro','Caja de suministros (lanzada del cielo)','airdrop',{h:1.8},(x,z,r,dy)=>caja(x,z,1.8,1.7,1.8,0,dy));
+glbAsset('mochila_militar','Mochila militar (nivel 1)','mochila1',{h:.6},null);
+glbAsset('mochila_nivel2','Mochila grande (nivel 2)','mochila2',{h:.8},null);
+glbAsset('paracaidas_deco','Paracaídas','paracaidas',{w:6},null);
+glbAsset('ropa_tactica','Ropa táctica (percha)','ropa',{h:1.7},null);
+}
 if(CM)buildCustom();else{island();cleanHouses()}

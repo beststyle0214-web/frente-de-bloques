@@ -9,7 +9,10 @@ function applyOpt(){const o=S.opt;const base=o.quality==='baja'?.7:o.quality==='
 function refreshProfile(){if(!$('pnombre'))return;$('pnombre').textContent=S.name;$('pnivel').textContent='Nivel '+level();$('avatar').style.background=S.avatar;const l=level(),a=300*(l-1)**2,b=300*l*l;$('xp').style.width=(S.stats.xp-a)/(b-a)*100+'%'}
 let preview=null;
 function closePanel(){$('panel').style.display='none';if(preview){preview.stop=true;preview.r.dispose();preview.r.forceContextLoss();preview=null}save();refreshProfile();pick(next);if(typeof soldierButton==='function'){soldierButton();wallet()}}
-function openPanel(title){closePanel();$('panel').style.display='block';$('ptitulo').textContent=title;const c=$('pcuerpo');c.textContent='';c.scrollTop=0;return c}
+// recuerda por dónde ibas: al volver atrás desde un apartado no salta arriba del todo
+let PSY={t:'',y:0,at:0};
+function openPanel(title){closePanel();$('panel').style.display='block';$('ptitulo').textContent=title;const c=$('pcuerpo');c.textContent='';c.onscroll=null;const y0=PSY.t===title&&performance.now()-PSY.at<25000?PSY.y:0;c.scrollTop=0;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{if(y0)c.scrollTop=y0;setTimeout(()=>{c.onscroll=()=>{PSY={t:title,y:c.scrollTop,at:performance.now()}}},80)}));return c}
 $('cerrar').onclick=closePanel;
 function row(c,label){const r=el('div','fila',undefined,c);el('span','',label,r);return r}
 function choices(c,label,list,value,on){const r=row(c,label),g=el('div','grupo',undefined,r);list.forEach(([v,t,lock])=>{const b=el('button','chip'+(v===value?' on':'')+(lock?' lock':''),lock?`${t} · nivel ${lock}`:t,g);b.onclick=()=>{if(lock)return;[...g.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');on(v)}})}

@@ -236,7 +236,8 @@ defAsset('cartel_neon','Cartel luminoso',(x,z,r=0)=>{const L=[['b',.25,9,.25,0,4
 const GPAL=[0xdcb06a,0x6f9444,0x8a6a48,0xeef2f6,0x8c8f94,0x4a4d52,0xc2ae84,0x5f8aa6,0xb8603a,0x3f6a34];
 const NAVSTART=[0,0,8];
 function cmHeight(x,z){if(!CM)return 0;const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return 0;return(CM.h[j*N+i]||0)*.5}
-function lifted(dy,fn){const c0=scene.children.length,w0=walls.length;fn();if(!dy)return;const kids=scene.children;for(let i=c0;i<kids.length;i++)kids[i].position.y+=dy;for(let i=w0;i<walls.length;i++){walls[i].y0+=dy;walls[i].h+=dy}}
+function lifted(dy,fn){const c0=scene.children.length,w0=walls.length,d0=doors.length;fn();if(!dy)return;for(let i=d0;i<doors.length;i++)doors[i].y+=dy;   // las puertas también suben con el edificio (si no, no se podían abrir)
+ const kids=scene.children;for(let i=c0;i<kids.length;i++)kids[i].position.y+=dy;for(let i=w0;i<walls.length;i++){walls[i].y0+=dy;walls[i].h+=dy}}
 function buildCustom(){
  const N=CM.half*2,C=2,W=WH,H=CM.h,G=CM.g,e=CM.e||{};
  // suelo: tramos de celdas iguales por filas, agrupados en bloques de 24 m para dibujar solo lo cercano

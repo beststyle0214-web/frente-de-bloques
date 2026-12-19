@@ -64,7 +64,7 @@ function soldier(team,w=0,a={},k=1,variant=0){const g=new T.Group();g.rotation.o
  const legs=[-1,1].map(s=>{const knee=[s*.15,-.43,-.015],L=leg(s,[s*.12,0,0],knee,[s*.16,-.82,.01],[s*.16,-.87,-.05]),thigh=[L[0],L[1],L[8]],shin=[...L.slice(2,8),L[9]];if(s===1)thigh.push(['b',.09,.19,.13,.255,-.2,0,black],['b',.05,.09,.07,.265,-.07,.01,0x25272b,.2]);return{x:s*.12,knee,thigh:merged(thigh),shin:merged(shin)}});
  const gun=gunModel(w,a);gun.position.set(.1,1.21,-.34);gun.name='arma';
  g.userData={w:w+JSON.stringify(a),team,k,v:variant,gunMesh:gun,gunZ:-.34};skeleton(g,{body,head,gun,legs});shadowOne(g);scene.add(g);return g}
-function rearm(m,w,a){if(m.userData.w===w+JSON.stringify(a))return;const old=m.getObjectByName('arma'),holder=old.parent;holder.remove(old);old.geometry.dispose();const g=gunModel(w,a);g.position.copy(old.position);g.rotation.copy(old.rotation);g.name='arma';holder.add(g);m.userData.gunMesh=g;shadowOne(m);m.userData.w=w+JSON.stringify(a)}
+function rearm(m,w,a){if(m.userData.w===w+JSON.stringify(a))return;const old=m.getObjectByName('arma'),holder=old.parent;holder.remove(old);old.geometry&&old.geometry.dispose();const g=gunModel(w,a);g.position.copy(old.position);g.rotation.copy(old.rotation);g.name='arma';holder.add(g);m.userData.gunMesh=g;shadowOne(m);m.userData.w=w+JSON.stringify(a)}
 function dropSoldier(m){scene.remove(m);m.traverse(c=>c.geometry?.dispose())}
 const guns=WEAPONS.map((w,i)=>gunStats(i));
 MELEE.forEach((m,i)=>guns[100+i]={...m,melee:true,quiet:true,mag:1,mob:1.12,ads:.2,zoom:70,hip:0,spread:0,kick:0,prone:1,rl:0});
@@ -79,7 +79,7 @@ const sun=new T.DirectionalLight(0xffe2b8,.65);sun.position.set(45,60,25);scene.
 scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:240});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;
 function sunFollow(){if(!ren.shadowMap.enabled)return;const x=Math.round(pos.x/8)*8,z=Math.round(pos.z/8)*8;sun.target.position.set(x,0,z);sun.position.set(x+45,60,z+25);sun.target.updateMatrixWorld()}
 function shadows(on){ren.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.isMesh&&o.material===MAT){o.castShadow=o.receiveShadow=on}});MAT.needsUpdate=true}
-function setViewGun(){if(view){gunMesh.remove(view);view.geometry.dispose()}view=gunModel(gi,gi===mainW?myLoad:{},true);gunMesh.add(view);flash.position.set(0,.018,view.userData.muzzle-.04);gunMesh.rotation.set(0,0,0)}
+function setViewGun(){if(view){gunMesh.remove(view);view.geometry&&view.geometry.dispose()}view=gunModel(gi,gi===mainW?myLoad:{},true);gunMesh.add(view);flash.position.set(0,.018,view.userData.muzzle-.04);gunMesh.rotation.set(0,0,0)}
 let id=0,team=0,online=false,hp=100,gi=0,ammo=30,cool=0,reload=0,yaw=0,pitch=0,vy=0,py=0,playing=false,firing=false;
 const pos=new T.Vector3(),score=[0,0],others=new Map(),bots=[];
 let turning=false;
@@ -224,7 +224,7 @@ function swing(){const g=guns[gi];cool=g.rate;slash=1;sound(.16,900,.3);if(isZ(t
  const f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion);let best=null,bd=g.range;
  for(const o of foesOfMine()){const t=o.m.position.clone().setY(o.m.position.y+1.2),v=t.clone().sub(cam.position),dist=v.length();if(dist<bd&&v.normalize().dot(f)>.55&&sees(cam.position,t)){best=o;bd=dist}}
  if(!best)return;const i=info(best,bd,false);spark(best.m.position.clone().setY(best.m.position.y+1.3),0xb02020,10);sound(.1,1200,.6);hitMark();strike(best,Math.round(g.dmg*(i.st?2.5:1)),i)}
-function damageBot(b,d,by,i={}){if(b.down||!playing||(!i.force&&d<900&&armored(b.id)))return;if(b.plate>0){const a=Math.min(b.plate,d*(i.hs?.35:.65));b.plate-=a;d=Math.round(d-a)}b.hp-=d;if(d>0)bloodFx(b.m.position.clone().setY(b.m.position.y+1.2),null,6);if(b.hp>0){if(typeof by!=='undefined'&&b.seen==null)b.look=0;return}
+function damageBot(b,d,by,i={}){if(b.down||!playing||(!i.force&&d<900&&armored(b.id)))return;if(b.plate>0){const a=Math.min(b.plate,d*(i.hs?.35:.65)*(i.ap?.35:i.hh?1.35:1));b.plate-=a;d=Math.round(d-a)}else if(i.hh)d=Math.round(d*1.2);b.hp-=d;if(d>0)bloodFx(b.m.position.clone().setY(b.m.position.y+1.2),null,6);if(b.hp>0){if(typeof by!=='undefined'&&b.seen==null)b.look=0;return}
  record(by,b.id,i);if(by===id)kill(i);else if(typeof by==='number')send({t:'caido',by,i});
  b.down=CQ()||((window.ROYALE&&window.ROYALE.isD())&&window.ROYALE.mateAlive(b.id))?15:DM()?4:isZ(b.t)?6:3;b.help=0;b.m.position.y+=.25;pose(b.m,true)}
 function upBot(b){b.down=0;b.hp=60;b.help=0;b.m.position.y=floor(b.m.position.x,b.m.position.z,b.m.position.y);pose(b.m,false)}

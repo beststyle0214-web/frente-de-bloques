@@ -12,7 +12,7 @@ const BLAST={frag:{R:6,dmg:135,rompe:2},impacto:{R:4.5,dmg:105,rompe:1.6},proxim
 let plate=0,spare=2,kits=1,booms=2,use=null,gadget=0,mapDirty=false;const devices=new Map();
 const vest=()=>isZ(team)?VESTS[1]:VESTS[S.cos.vest]||VESTS[1],nadeType=()=>NADES[S.cos.nade]?.k||'frag',boomType=()=>BOOMS[S.cos.boom]?.k||'c4';
 function gearUp(){plate=isZ(team)?0:vest().hp;spare=2;kits=cls===2?3:1;booms=cls===4?3:2;use=null}
-function armor(d,i={}){if(plate<=0)return d;const a=Math.min(plate,d*(i.hs?.35:.7));plate-=a;if(plate<=0){plate=0;say('¡Placa rota!')}return Math.round(d-a)}
+function armor(d,i={}){if(plate<=0)return i.hh?Math.round(d*1.2):d;const a=Math.min(plate,d*(i.hs?.35:.7)*(i.ap?.35:i.hh?1.35:1));plate-=a;if(plate<=0){plate=0;say('¡Placa rota!')}return Math.round(d-a)}
 function botArmor(b){b.plate=isZ(b.t)?0:[0,35,35,65,100][Math.random()*5|0];b.nades=1}
 function startUse(type){if(down||!playing||use||isZ(team))return;if(type==='kit'){if(hp>=100){say('Ya estás sano');return}if(kits<1){say('Sin botiquines');return}use={type,t:0,need:cls===2?2:3.5}}else{if(!vest().hp)return;if(plate>=vest().hp){say('La placa está entera');return}if(spare<1){say('Sin placas de repuesto');return}use={type,t:0,need:1.6}}}
 // ----- lanzamientos y artefactos -----

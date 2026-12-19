@@ -805,3 +805,26 @@ Probado en PC. Falta: compilar la APK (Fabricar APK) y probar con 2 teléfonos r
 - Menos texto en el aire: los avisos sueltos no salen encima del cartel de caída libre; la ayuda de controles solo se ve 6 s.
 - Arreglado: el botón SALTAR DEL HELICÓPTERO no se mostraba por un error en la condición.
 Probado en PC. Los brazos no se ven abiertos (queda la pose normal del muñeco boca abajo).
+
+==================== ENTREGA 91 ====================
+- ENTRAR A CASAS: (1) Alcatraz y mapas con terreno elevado: las puertas no se podían abrir porque la altura de la puerta no subía con el edificio;
+  arreglado (mapa.js, lifted). (2) Mini Battle Royale: los hangares y casas eran cajas macizas; ahora la colisión sigue las paredes reales
+  del modelo (con sus puertas y huecos). Ya no se puede caminar sobre esos techos.
+- ARMA DESAPARECÍA al cambiar varias veces (cuchillo/pistola/arma): fallaba al soltar el modelo del cuchillo (motor.js). Arreglado.
+- APUNTADO: mira de hierro estilo referencia: el arma baja y se aleja un poco, se ve por encima de la mira trasera con la delantera al centro.
+- APARICIÓN: nuevo aparicion.js. Modos individuales: 12-18 puntos repartidos por todo el mapa, se elige uno lejos de los enemigos y distinto a los últimos.
+  Modos de equipos: cada equipo sigue en su lado pero con varios puntos. En Mini Royale todos aparecían en el centro (0,0): arreglado.
+Probado en PC (Isla, Alcatraz, Mini Royale; conquista, dm, royale, zombis) sin errores. Falta probar en teléfono.
+
+==================== ENTREGA 92 ====================
+- TIPOS DE MUNICIÓN (municion.js): toca el ICONO DEL ARMA en la barra de abajo para cambiar: Normal -> Perforante (PERF) -> Trazadora (TRAZ)
+  -> Incendiaria (INCE) -> Punta hueca (HUECA). (El resto de ese botón sigue cambiando auto/semi.) Se ve la etiqueta junto al arma.
+  * Perforante: casi ignora las placas de armadura (pero hace un poco menos de daño base). NO atraviesa paredes.
+  * Trazadora: la estela de la bala es más gruesa y larga (daño normal).
+  * Incendiaria: quema 4 daños de 4 puntos, uno por segundo, después del impacto (menos daño directo).
+  * Punta hueca: +20% de daño a cuerpo sin placa; las placas la absorben más.
+- SKINS (skins.js): en la TIENDA, categoría OPERADORES, aparecen "Uniformes" (Selva, Desierto, Nieve, Urbano, Noche, Comando rojo,
+  Naval, Oro; los 4 primeros con camuflaje) y "Accesorios" (Pasamontañas, Mochila táctica, Capucha, Pasamontañas y mochila).
+  Los demás jugadores te ven con tu skin (el código de aspecto ahora tiene 14 cifras).
+- BOTE: pendiente. No encontré ningún archivo de bote entre lo que enviaste; cuando lo reenvíes lo hago (necesita agua/flotar).
+Probado en PC: munición (daños con placa), colores de uniforme y accesorios vistos de espalda. Falta: probar en el teléfono y ver los accesorios de frente.

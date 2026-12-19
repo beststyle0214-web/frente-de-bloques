@@ -34,7 +34,7 @@ function build(k,team,seed,zomb){const d=DATA[k];if(!d)return null;const C=CACHE
  const sk=new Set(d.role.skin||[]),pal=d.pal.map((h,i)=>{const c=new T.Color(h);if(zomb){if(sk.has(i))c.set(0x6f9060);else c.lerp(new T.Color(0x4a4036),.55)}else if(tint&&cl.has(i))c.lerp(tint,.62);return c});
  for(let i=0;i<n;i++){const c=pal[d.m[i]]||pal[0];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
  g.setAttribute('color',new T.BufferAttribute(col,3));
- const mesh=new T.SkinnedMesh(g,new T.MeshLambertMaterial({vertexColors:true}));mesh.frustumCulled=false;mesh.name='piel';
+ const mesh=new T.SkinnedMesh(g,new T.MeshLambertMaterial({vertexColors:true}));mesh.frustumCulled=false;mesh.name='piel';mesh.userData.zd=d.z;mesh.userData.pal0=pal;
  const root=new T.Group();root.add(bones[0]);root.add(mesh);root.updateMatrixWorld(true);
  mesh.bind(new T.Skeleton(bones),new T.Matrix4());
  // brazalete del equipo
@@ -103,7 +103,7 @@ function buildU(female,k,team,variant,zomb){const d=DATA[female?'f':'m'];if(!d)r
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.n,3));
  g.setAttribute('skinIndex',new T.Uint16BufferAttribute(d.si,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(d.sw,4));g.setIndex(d.i);
  const sh=new T.Color(K.cloth).multiplyScalar(.8).getHex(),pal=zomb?[skinC,0x4a4036,0x2a2a26,0x1c1a18,skinC]:[skinC,team===1?K.cloth:sh,K.legs||(team===1?0x2c2e32:0x66663f),team===1?0x1c1d20:0x3a2e22,K.gear];paint(g,d.z,pal);
- const mesh=new T.SkinnedMesh(g,new T.MeshLambertMaterial({vertexColors:true}));mesh.frustumCulled=false;mesh.name='piel';
+ const mesh=new T.SkinnedMesh(g,new T.MeshLambertMaterial({vertexColors:true}));mesh.frustumCulled=false;mesh.name='piel';mesh.userData.zd=d.z;mesh.userData.pal0=pal;
  const root=new T.Group();root.add(bones[0]);root.add(mesh);root.updateMatrixWorld(true);mesh.bind(new T.Skeleton(bones),new T.Matrix4());
  const hx=J[4].x,hy=J[4].y,hz=J[4].z,cy=(J[2].y+J[1].y)/2,hipY=J[0].y;
  // ojos

@@ -64,8 +64,8 @@ function viewFeel(dt){const g=guns[gi],mx=jx+(keys.KeyD||0)-(keys.KeyA||0),mag=M
  const sprintPose=spr&&!g.melee;{const aL=view&&view.getObjectByName&&view.getObjectByName('armL');if(aL)aL.visible=!sprintPose}const k=Math.min(1,dt*(fireT>0?20:sprintPose?7:Math.max(7,3.5/g.ads)));
  const wd=wallDist(cam.position,cam.getWorldDirection(wdV),1.6),wp=Math.max(0,Math.min(1,(1.15-wd)/.85));wpS+=(wp-wpS)*Math.min(1,dt*14);
  const tx=(aim?0:sprintPose?.17:g.melee?.21:.19)+s*A+lagX-cut*.2-ins*.08,
-  ty=-wpS*.1-ul*.5+(aim&&!g.melee?-(view?view.userData.sight:.1):g.melee?-.13:-.19)-Math.abs(c)*A*.9+(aim?0:Math.sin(still)*.003)+lagY-.12*tl-(vault?.25:0)-dip*.35+(sprintPose?.05:0)+ins*.05,
-  tz=wpS*.42+(g.melee?-.6:aim?-(window.ADSZ||1):-.5)-cut*.18+(mode_==='prone'?s*A*1.3:0)+(sprintPose?.06:0)-jab*.28-(rl>.74&&rl<.92?Math.sin((rl-.74)/.18*Math.PI)*.08:0);
+  ty=-wpS*.1-ul*.5+(aim&&!g.melee?-((view?view.userData.sight:.1)+(window.ADSY===undefined?.08:window.ADSY)):g.melee?-.13:-.19)-Math.abs(c)*A*.9+(aim?0:Math.sin(still)*.003)+lagY-.12*tl-(vault?.25:0)-dip*.35+(sprintPose?.05:0)+ins*.05,
+  tz=wpS*.42+(g.melee?-.6:aim?-(window.ADSZ||.7):-.5)-cut*.18+(mode_==='prone'?s*A*1.3:0)+(sprintPose?.06:0)-jab*.28-(rl>.74&&rl<.92?Math.sin((rl-.74)/.18*Math.PI)*.08:0);
  gunMesh.position.x+=(tx-gunMesh.position.x)*k;gunMesh.position.y+=(ty-gunMesh.position.y)*k;gunMesh.position.z+=(tz-gunMesh.position.z)*k;
  const rx=g.melee?.25-cut*1.3:(reload?-.5*tl:sprintPose?.2+Math.abs(c)*A*1.2:0)+lagY*1.5+ins*.35,ry=g.melee?.15+cut*.9:(sprintPose?.5+s*A*2:0)+lagX*1.8+ins*1.1,rz=(reload?.5*tl:slide>0?.3:sprintPose?.2+s*A*2:0)+(mode_==='prone'?s*A*4:0)-leanA*.1-lagX+ins*.4+jab*.5;
  gunMesh.rotation.x=g.melee?rx:gunMesh.rotation.x+(rx+wpS*.75-gunMesh.rotation.x)*k;gunMesh.rotation.y=g.melee?ry:gunMesh.rotation.y+(ry-gunMesh.rotation.y)*k;gunMesh.rotation.z+=(rz-gunMesh.rotation.z)*k;

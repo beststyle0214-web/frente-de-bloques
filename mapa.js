@@ -275,6 +275,7 @@ const caja=(x,z,w,h,d,y0,dy)=>{try{wall(x,z,w,h+dy,d,0,undefined,'nada',y0+dy)}c
 // pueblo del mini battle royale: edificios con colisión (cajas simplificadas calculadas al convertir el modelo)
 const RMS=1.5;
 glbAsset('rm_pueblo','Pueblo Mini Royale (estructuras)','royale_mini',{s:RMS,dy:n=>{const b=GLBM.bb(n);return -.3-(.2-b[1])*RMS}},(x,z,r,dy)=>{const b=GLBM.bb('royale_mini'),cs=GLBM.col('royale_mini');if(!cs)return;const cxm=(b[0]+b[3])/2,czm=(b[2]+b[5])/2,sh=-.3-(.2-b[1])*RMS;
+ (window.NOGRASS=window.NOGRASS||[]).push([x-(b[3]-b[0])/2*RMS-2,z-(b[5]-b[2])/2*RMS-2,x+(b[3]-b[0])/2*RMS+2,z+(b[5]-b[2])/2*RMS+2]);   // sin hierba sobre el suelo del pueblo
  for(const[cx,cz,w,top,d,mn]of cs){let px=(cx-cxm)*RMS,pz=(cz-czm)*RMS,ww=w*RMS,dd=d*RMS;if(r){[px,pz,ww,dd]=[pz,-px,dd,ww]}
   const t=(top-b[1])*RMS+sh,y0=mn>1.2?(mn-b[1])*RMS+sh:0;caja(x+px,z+pz,ww,Math.max(t,1),dd,Math.max(0,y0),dy)}});
 glbAsset('cofre_botin','Cofre de botín (cerrado)','cofre',{only:['polySurface1_','polySurface19'],h:.9},(x,z,r,dy)=>caja(x,z,r?.7:1.1,.9,r?1.1:.7,0,dy));

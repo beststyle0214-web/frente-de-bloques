@@ -97,7 +97,7 @@ function autoRecoger(){for(const it of R.loot.slice()){if(it.tipo==='arma'||!cer
 // ---------- inicio ----------
 function equipoInicial(){R.bag=0;R.pistolaInicial=sideW;mainW=sideW;gi=sideW;guns[gi]=gunStats(gi,{});ammo=guns[gi].mag;clip[gi]=ammo;reserve=0;kits=0;spare=0;nades=0;booms=0;plate=0;reload=0;use=null;try{setViewGun();fill()}catch(e){}}
 function iniciar(plan,seed,el){R.plan=plan;R.seed=seed;R.t0=now()-(el||0);R.on=true;R.elim=false;R.win=undefined;R.place=0;R.lastPh=-1;limpiarBotin();crearBotin(seed);pared().visible=true;R.ruta=rutaHeli(seed);empiezaAire(el||0)}
-R.iniciaLocal=function(){if(!isHost)return;const seed=(Math.random()*1e9)|0;iniciar(crearPlan(seed),seed,0);enviaPlan()}
+R.iniciaLocal=function(){if(!isHost)return;const seed=(Math.random()*1e9)|0;iniciar(crearPlan(seed),seed,0);enviaPlan();setTimeout(()=>{try{if(isHost&&R.on)enviaPlan()}catch(e){}},1200);setTimeout(()=>{try{if(isHost&&R.on)enviaPlan()}catch(e){}},3000)}
 function enviaPlan(){send({t:'zona',seed:R.seed,plan:R.plan,el:+(now()-R.t0).toFixed(2),sq:R.sqm?[...R.sqm]:null})}
 NETX.on('zona',m=>{if(!isR()||isHost)return;if(!R.on||R.seed!==m.seed){iniciar(m.plan,m.seed,m.el);equipoInicial()}else R.t0=now()-m.el;if(m.sq&&isD())R.sqm=new Map(m.sq)});
 // al empezar partida (host o invitado)
@@ -130,7 +130,7 @@ setInterval(()=>{try{
  if(R.lastPh!==Z.ph*2+(Z.estado==='cierra'?1:0)){R.lastPh=Z.ph*2+(Z.estado==='cierra'?1:0);if(Z.estado==='cierra')say('¡La zona se está cerrando!');else if(Z.ph>0)say('Nueva zona marcada. Se cierra en '+fmt(Z.tl))}
  const out=!R.elim&&!down&&!R.air&&fuera(pos.x,pos.z,Z);
  banner.style.display='block';banner.style.background=out?'#a00c':'#0008';
- banner.textContent=(out?'FUERA DE LA ZONA · -'+Z.dmg+' vida/s · ':'')+(Z.estado==='espera'?'La zona se cierra en '+fmt(Z.tl):Z.estado==='cierra'?'Zona cerrándose · '+fmt(Z.tl):'Zona final')+(isD()?' · Dúos: ':' · Vivos: ')+quedan()+(isD()&&todos().some(o=>o.down&&R.mate(o.id))?' · ¡Compañero caído! Acércate y pulsa ACCIÓN':'');
+ banner.textContent=(out?'FUERA DE LA ZONA · -'+Z.dmg+' vida/s · ':'')+(Z.estado==='espera'?'La zona se cierra en '+fmt(Z.tl):Z.estado==='cierra'?'Zona cerrándose · '+fmt(Z.tl):'Zona final')+(isD()&&todos().some(o=>o.down&&R.mate(o.id))?' · ¡Compañero caído!':'');
  // daño de la zona (cada medio segundo)
  R.dmgT+=.25;if(R.dmgT>=.5){R.dmgT=0;const d=Z.dmg*.5;
   if(out&&playing)hurt(d,null,{force:true});
@@ -203,7 +203,7 @@ function heliMalla(){if(R.heli&&!R.heli.userData.fb)return R.heli;
  if(R.heli){scene.remove(R.heli);R.heli=null}
  const g=new T.Group();re.g.rotation.set(0,Math.PI,0);re.g.scale.setScalar(2.3);g.add(re.g);g.userData.real=re;g.frustumCulled=false;scene.add(g);R.heli=g;return g}
 function empiezaAire(el){R.air=null;if(el>HLEN/HV+1)return;R.air='heli';R.chute=false;R.vyA=0;R.yawSet=false;const h=heliEn(el);pos.set(h.x,HALT,h.z);py=HALT;vy=0}
-R.salta=function(){if(R.air==='heli'){try{missionEv('salto')}catch(e){}const h=heliEn(now()-R.t0);pos.set(h.x,HALT-3,h.z);py=HALT-3;R.air='cae';R.vyA=-4;R.hx=R.ruta.dx*HV;R.hz=R.ruta.dz*HV;R.avisoCh=0;pitch=-.5;say('¡Salto! Mira hacia abajo para picar, al frente para planear')}else if(R.air==='cae'&&!R.chute){R.chute=true;say('Paracaídas abierto')}}
+R.salta=function(){if(R.air==='heli'){try{missionEv('salto')}catch(e){}const h=heliEn(now()-R.t0);pos.set(h.x,HALT-3,h.z);py=HALT-3;R.air='cae';R.vyA=-4;R.hx=R.ruta.dx*HV;R.hz=R.ruta.dz*HV;R.avisoCh=0;R.cortes=0;R.tSalto=now();pitch=-.5;say('¡Salto! Mira hacia abajo para picar, al frente para planear')}else if(R.air==='cae'&&!R.chute){R.chute=true;say('Paracaídas abierto')}else if(R.air==='cae'&&R.chute&&(R.agl||0)>70&&(R.cortes|0)<3){R.chute=false;R.cortes=(R.cortes|0)+1;R.avisoCh=0;R.vyA=Math.min(R.vyA,-10);say('Paracaídas cortado')}}
 {const oj=jumpButton;jumpButton=function(){if(isR()&&R.air){R.salta();return}return oj.apply(this,arguments)}}
 {const os=stepPlayer;stepPlayer=function(dt){if(!isR()||!R.air||!R.on)return os.apply(this,arguments);
   const el=now()-R.t0;
@@ -223,14 +223,33 @@ R.salta=function(){if(R.air==='heli'){try{missionEv('salto')}catch(e){}const h=h
   if(!R.chute&&agl<55){R.chute=true;R.vyA*=.8;say('Paracaídas abierto (automático)');sound(.25,140,.5)}
   if(!R.chute&&agl<130&&!R.avisoCh){R.avisoCh=1;say('¡Abre el paracaídas!');sound(.2,900,.2)}
   R.vyA+=(tv-R.vyA)*Math.min(1,dt*(R.chute?3.2:1.4));py+=R.vyA*dt;vy=0;R.spd=Math.hypot(R.hx,R.hz,R.vyA);
-  if(py<=ground+.02){py=ground;R.air=null;R.chute=false;R.hx=R.hz=0;R.avisoCh=0;vy=0;say('¡Aterrizaste!');sound(.25,160,.7);R.dip=.35}}}
+  if(py<=ground+.02){py=ground;const hv=Math.hypot(R.hx,R.hz);if(hv>5&&R.chute){R.rollT=.75;R.rx=R.hx*.55;R.rz=R.hz*.55}R.air=null;R.chute=false;R.hx=R.hz=0;R.avisoCh=0;vy=0;say('¡Aterrizaste!');sound(.25,160,.7);R.dip=.35}}}
+// el helicóptero se mueve en cada fotograma (antes cada 150 ms y por eso "temblaba")
+let heliT_=performance.now();
+function heliFrame(){const t=performance.now(),dt=Math.min(.1,(t-heliT_)/1000);heliT_=t;if(!isR()||!R.on||!R.ruta)return;const el=now()-R.t0,h=heliEn(el),m=heliMalla();m.visible=!h.fin||el<HLEN/HV+6;m.position.set(h.x,h.y,h.z);m.rotation.y=Math.atan2(R.ruta.dx,R.ruta.dz);
+ const sp=dt*45;if(m.userData.real){m.userData.real.rotor.rotation.y+=sp;m.userData.real.tail.rotation.x+=sp*1.7}else for(const r of m.userData.rot)r.rotation.y+=sp}
+// el personaje propio no se ve dentro del helicóptero (en tercera persona flotaba encima); aparece al saltar
+// en el aire el cartel de arriba ya informa: no se muestran más avisos encima
+{const os_=say;say=function(t){if(isR()&&R.on&&R.air&&R.air!=='x'&&!/cortado|zona/i.test(String(t)))return;return os_.apply(this,arguments)}}
+{const ot=thirdCamera;thirdCamera=function(dt){if(isR()&&R.on&&R.air==='heli'){if(me3){dropSoldier(me3);me3=null}return}
+  // caída libre: se ve tu cuerpo boca abajo con los brazos abiertos (cámara detrás); con el paracaídas abierto vuelve la vista normal
+  if(isR()&&R.on&&R.air==='cae'&&!R.chute){const t0=third,p0=prone;third=true;prone=true;try{ot.apply(this,arguments)}finally{third=t0;prone=p0}
+   if(me3){const u=me3.userData;me3.position.y=py-.55;if(u.gunMesh)u.gunMesh.visible=false;{const g=n=>me3.getObjectByName(n);for(const [n,sd] of [['upperR',1],['upperL',-1]]){const o=g(n);if(o){o.rotation.z=sd*1.5;o.rotation.x=0}}for(const [n,sd] of [['thighR',1],['thighL',-1]]){const o=g(n);if(o){o.rotation.z=sd*.4}}for(const n of ['foreR','foreL']){const o=g(n);if(o)o.rotation.x=-.2}}me3.rotation.y=yaw;if(me3.rotation.x!==undefined)me3.rotation.x=-Math.PI/2+Math.max(-.5,Math.min(.2,(typeof pitch==='number'?pitch+.5:0)*.35))}
+   return}
+  return ot.apply(this,arguments)}}
+// rodar al aterrizar: avanzas con el impulso un instante mientras la cámara da la vuelta
+{const os=stepPlayer;stepPlayer=function(dt){if(R.rollT>0){R.rollT-=dt;const k=Math.max(0,R.rollT/.75);const nx=pos.x+R.rx*k*dt,nz=pos.z+R.rz*k*dt;try{if(!blocked(nx,nz,py,1.7,.35)){pos.x=nx;pos.z=nz}}catch(e){pos.x=nx;pos.z=nz}if(R.rollT<=0)R.rollT=0;return}return os.apply(this,arguments)}}
+// tu propio paracaídas (se ve en tercera persona y al mirar arriba)
+let miPc=null,miPcT=0;
+function miParacaidas(){const on=isR()&&R.on&&R.air==='cae'&&R.chute;if(!on){if(miPc){scene.remove(miPc);miPc=null}miPcT=0;return}
+ if(!miPc){miPc=paraMalla(6.2);miPc.rotation.y=0;scene.add(miPc);miPcT=performance.now()}
+ const k=Math.min(1,(performance.now()-miPcT)/450),sc=.15+.85*(1-Math.pow(1-k,3));miPc.scale.setScalar(sc);miPc.position.set(pos.x,py+1.3*sc,pos.z);miPc.rotation.y=yaw;miPc.rotation.z=Math.sin(performance.now()/700)*.04-(typeof jx==='number'?jx:0)*.12}
 // animación del helicóptero y aviso en pantalla
 const aire=document.createElement('div');aire.style.cssText='position:fixed;top:128px;left:50%;transform:translateX(-50%);z-index:55;font:800 18px sans-serif;color:#fff;text-shadow:0 2px 4px #000;pointer-events:none;display:none;text-align:center';document.body.appendChild(aire);
 setInterval(()=>{try{
  if(!isR()||!R.on||!R.ruta){aire.style.display='none';if(R.heli)R.heli.visible=false;return}
- const el=now()-R.t0;const h=heliEn(el);const m=heliMalla();m.visible=!h.fin||el<HLEN/HV+6;m.position.set(h.x,h.y,h.z);m.rotation.y=Math.atan2(R.ruta.dx,R.ruta.dz);if(m.userData.real){m.userData.real.rotor.rotation.y+=.8;m.userData.real.tail.rotation.x+=1.4}else for(const r of m.userData.rot)r.rotation.y+=.8;
  if(R.air==='heli'){aire.style.display='block';aire.innerHTML='En el helicóptero<br><small>Pulsa SALTAR para lanzarte</small>'}
- else if(R.air==='cae'){aire.style.display='block';aire.innerHTML=(R.chute?'Paracaídas abierto':'Caída libre')+' · '+Math.round(R.agl||0)+' m · '+Math.round((R.spd||0)*3.6)+' km/h<br><small>'+(R.chute?'Dirígete con el joystick':'Mira abajo = picada · al frente = planeo · SALTAR abre el paracaídas')+'</small>'}
+ else if(R.air==='cae'){aire.style.display='block';aire.innerHTML=(R.chute?'Paracaídas abierto':'Caída libre')+' · '+Math.round(R.agl||0)+' m · '+Math.round((R.spd||0)*3.6)+' km/h'+((now()-(R.tSalto||0))<6?'<br><small>'+(R.chute?'Dirígete con el joystick':'Mira abajo = picada · al frente = planeo')+'</small>':'')}
  else aire.style.display='none'}catch(e){}},100);
 {const o2=stepPlayer;stepPlayer=function(){try{return o2.apply(this,arguments)}catch(e){if(R.air){R.air=null;R.chute=false;console.error('aire',e)}else throw e}}}
 {const oh=hurt;hurt=function(){if(isR()&&R.air)return;return oh.apply(this,arguments)}}
@@ -281,9 +300,9 @@ setInterval(()=>{try{if(isR()&&phase==='fin'&&result&&!R.fin2){R.fin2=true;const
 // ===== SALIDA DEL HELICÓPTERO COMO EN WARZONE: botón SALTAR, bots que también saltan, nombres de zonas en 3D =====
 // el botón de salto del HUD guardaba la función original: se vuelve a enlazar para que use la nueva
 try{$('salto').onpointerdown=()=>jumpButton()}catch(e){}
-const bS=document.createElement('button');bS.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:95;display:none;padding:14px 30px;font:800 20px sans-serif;border-radius:12px;border:3px solid #fff;background:#d9822bf0;color:#fff;text-shadow:0 2px 3px #000;touch-action:none';document.body.appendChild(bS);
+const bS=document.createElement('button');bS.style.cssText='position:fixed;bottom:92px;left:50%;transform:translateX(-50%);z-index:95;display:none;padding:8px 18px;font:800 14px sans-serif;border-radius:10px;border:2px solid #fff;background:#d9822bf0;color:#fff;text-shadow:0 2px 3px #000;touch-action:none';document.body.appendChild(bS);
 bS.onpointerdown=e=>{e.preventDefault();e.stopPropagation();R.salta()};
-setInterval(()=>{try{const a=isR()&&R.on&&playing&&R.air;if(a==='heli'){bS.style.display='block';bS.textContent='SALTAR DEL HELICÓPTERO'}else if(a==='cae'&&!R.chute){bS.style.display='block';bS.textContent='ABRIR PARACAÍDAS'}else bS.style.display='none'}catch(e){bS.style.display='none'}},100);
+setInterval(()=>{try{const a=isR()&&R.on&&playing&&R.air&&$('carga').style.display!=='flex'?R.air:null;if(a==='heli'){bS.style.display='block';bS.textContent='SALTAR DEL HELICÓPTERO'}else if(a==='cae'&&!R.chute){bS.style.display='block';bS.textContent='ABRIR PARACAÍDAS'}else if(a==='cae'&&R.chute&&(R.agl||0)>70&&(R.cortes|0)<3){bS.style.display='block';bS.textContent='CORTAR PARACAÍDAS'}else bS.style.display='none'}catch(e){bS.style.display='none'}},100);
 // --- los bots salen del helicóptero en momentos distintos y caen con paracaídas hacia el botín ---
 function botDestino(b){if(R.cofres&&R.cofres.length&&Math.random()<.4){const c=R.cofres[Math.random()*R.cofres.length|0];if(!c.ab)return{x:c.x+(Math.random()-.5)*3,z:c.z+(Math.random()-.5)*3}}
  const c=R.loot.filter(i=>i.tipo==='arma');const it=c.length?c[Math.random()*c.length|0]:null;return it?{x:it.x+(Math.random()-.5)*6,z:it.z+(Math.random()-.5)*6}:{x:(Math.random()-.5)*100,z:(Math.random()-.5)*100}}
@@ -329,7 +348,7 @@ setInterval(()=>{try{const v=isR()&&R.on&&R.air&&playing&&R.fps>14;for(const l o
  setInterval(()=>{try{const a=isR()&&R.on&&R.air&&playing;
   if(a&&!guardado){guardado=1}else if(!a&&guardado){guardado=null;try{applyOpt()}catch(e){}}
   if(R.wall&&R.on&&!R.elim)R.wall.visible=R.air!=='heli'}catch(e){}},150)}
-{const orr=ren.render;ren.render=function(){try{if(R.dip>0){cam.rotation.x-=R.dip*.5;R.dip=Math.max(0,R.dip-.016)}if(isR()&&R.on&&R.air){if(typeof gunMesh!=='undefined')gunMesh.visible=false;if(R.air==='cae'){const f=R.chute?0:Math.min(1,(-(R.vyA||0)+Math.hypot(R.hx||0,R.hz||0)*.5)/85);cam.fov=S.opt.fov+f*20+(R.chute?-2:0);cam.updateProjectionMatrix();cam.rotation.z+=(Math.random()-.5)*.014*f-(typeof jx==='number'?jx:0)*.16*(R.chute?.4:f);R.fx=f}else R.fx=0;
+{const orr=ren.render;ren.render=function(){try{heliFrame();miParacaidas();if(R.dip>0){cam.rotation.x-=R.dip*.5;R.dip=Math.max(0,R.dip-.016)}if(R.rollT>0&&!third){const q=1-R.rollT/.75,e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;cam.rotation.x-=e*Math.PI*2}if(isR()&&R.on&&R.air){if(typeof gunMesh!=='undefined')gunMesh.visible=false;if(R.air==='cae'){const f=R.chute?0:Math.min(1,(-(R.vyA||0)+Math.hypot(R.hx||0,R.hz||0)*.5)/85);cam.fov=S.opt.fov+f*20+(R.chute?-2:0);cam.updateProjectionMatrix();cam.rotation.z+=(Math.random()-.5)*.014*f-(typeof jx==='number'?jx:0)*.16*(R.chute?.4:f);R.fx=f}else R.fx=0;
    const lo=R.fps<20;scene.fog.near=lo?130:200;scene.fog.far=lo?260:430;const cf=lo?460:800;if(cam.far!==cf){cam.far=cf;cam.updateProjectionMatrix()}}}catch(e){}return orr.apply(this,arguments)}}
 
 // ===== COFRES (como en Warzone), MOCHILAS, BOTIQUÍN REAL, y robustez =====
@@ -429,7 +448,56 @@ setInterval(()=>{try{const r=R.rango();if(S.stats.rrango!==undefined&&S.stats.rr
 {let era=isHost;setInterval(()=>{try{if(isHost&&!era&&isR()&&R.on&&R.plan){say('Ahora diriges la partida');setTimeout(()=>{try{enviaPlan()}catch(e){}},500)}era=isHost}catch(e){}},700)}
 
 // líneas de velocidad en pantalla mientras caes rápido
+{const ou=updateBots;updateBots=function(){try{return ou.apply(this,arguments)}catch(e){console.error('bots',e)}}}
 const lin=document.createElement('div');lin.style.cssText='position:fixed;inset:-20%;z-index:39;pointer-events:none;display:none;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,0) 0deg 2.4deg,rgba(255,255,255,.35) 2.4deg 2.9deg);-webkit-mask-image:radial-gradient(circle,transparent 30%,#000 80%);mask-image:radial-gradient(circle,transparent 30%,#000 80%)';document.body.appendChild(lin);
 setInterval(()=>{try{const f=R.fx||0;lin.style.display=f>.25?'block':'none';lin.style.opacity=Math.min(.9,(f-.2)*1.3);lin.style.transform='rotate('+(Math.random()*8)+'deg) scale('+(1+f*.2)+')';
  if(f>.3&&R.air==='cae')sound(.03+f*.05,70+f*70,.25)}catch(e){}},120);
+
+// ===== NATURALEZA: hierba y flores alrededor del jugador (todos los modos) =====
+// Se dibujan con instancias (muy baratas) y se recolocan al caminar. Solo en tierra firme, fuera de edificios.
+const GRN=window.GRN={n:0,cx:1e9,cz:1e9,mh:null,mf:null,t:0};
+function iniciaHierba(){if(GRN.mh)return;const baja=S.opt.quality==='baja';GRN.NH=baja?500:1300;GRN.NF=baja?60:220;GRN.RAD=baja?26:38;
+ // mata de hierba: tres planos cruzados con degradado de color (oscuro abajo, claro arriba)
+ const P=[],C=[],I=[];const q=(a)=>{const c=Math.cos(a)*.32,s_=Math.sin(a)*.32,b=P.length/3;P.push(-c,0,-s_,c,0,s_,c*.8,.55,s_*.8,-c*.8,.55,-s_*.8);C.push(.45,.55,.4,.45,.55,.4,1,1,.8,1,1,.8);I.push(b,b+1,b+2,b,b+2,b+3)};q(0);q(1.05);q(2.1);
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
+ const mt=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+ GRN.mh=new T.InstancedMesh(g,mt,GRN.NH);GRN.mh.frustumCulled=false;GRN.mh.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(GRN.mh);
+ // flor: tallito y cabeza de color
+ const fg=new T.BoxGeometry(.05,.4,.05);fg.translate(0,.2,0);const hd=new T.BoxGeometry(.2,.13,.2);hd.translate(0,.44,0);
+ const m2=new T.BufferGeometry();const merge=(a,b)=>{const pa=a.attributes.position.array,pb=b.attributes.position.array,na=a.attributes.normal.array,nb=b.attributes.normal.array;const ia=a.index.array,ib=b.index.array,off=pa.length/3;const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute([...pa,...pb],3));o.setAttribute('normal',new T.Float32BufferAttribute([...na,...nb],3));o.setIndex([...ia,...[...ib].map(x=>x+off)]);return o};
+ GRN.mf=new T.InstancedMesh(merge(fg,hd),new T.MeshLambertMaterial({color:0xffffff}),GRN.NF);GRN.mf.frustumCulled=false;scene.add(GRN.mf);
+ GRN.col=[0x5f9a3c,0x6fae45,0x4f8a34,0x86a84a,0x9aa650,0x3f7a30,0xb0a85a].map(c=>new T.Color(c));GRN.fcol=[0xffffff,0xffd23c,0xff5a5a,0xb070ff,0xff9ad0].map(c=>new T.Color(c))}
+const hh=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
+// ¿es tierra de verdad (no techo, suelo de edificio, carretera ni cemento)?
+function sueloTierra(x,z,y){
+ if(window.NOGRASS)for(const r of NOGRASS)if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])return false;
+ if(CM){const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return false;if(Math.abs(y-(CM.h[j*N+i]||0)*.5)>.3)return false;const g=CM.g?CM.g[j*N+i]:0;return g===0||g===1||g===2||g===6||g===8||g===9}
+ // isla grande: el terreno son bloques sin malla; si el suelo que pisamos es de un bloque con malla (edificio), no es tierra
+ for(const w of walls){if(w.m!==null&&w.m!==undefined&&Math.abs(w.h-y)<.2&&Math.abs(x-w.x)<=w.w&&Math.abs(z-w.z)<=w.d)return false}
+ return true}
+function rehaz(){const cs=4,r=GRN.RAD,ix0=Math.floor(pos.x/cs),iz0=Math.floor(pos.z/cs),n=Math.ceil(r/cs),M=new T.Matrix4(),Q=new T.Quaternion(),Sc=new T.Vector3(),Pp=new T.Vector3(),E=new T.Euler();let nh=0,nf=0;
+ const wl=(typeof WL==='function'?WL():null);
+ for(let a=-n;a<=n&&nh<GRN.NH;a++)for(let b=-n;b<=n&&nh<GRN.NH;b++){const ix=ix0+a,iz=iz0+b;if(Math.hypot((ix+.5)*cs-pos.x,(iz+.5)*cs-pos.z)>r)continue;
+  for(let k=0;k<7&&nh<GRN.NH;k++){const x=(ix+hh(ix,iz,k*3+1))*cs,z=(iz+hh(ix,iz,k*3+2))*cs;if(Math.abs(x)>WH-1||Math.abs(z)>WH-1)continue;
+   const y=floor(x,z,py+2.5,.1,.1);if(y>py+3||y<py-14)continue;if(wl!==null&&y<wl+.25)continue;if(floor(x,z,y+40,.1,.1)>y+2.5)continue;if(blocked(x,z,y+.15,.5,.12))continue;if(!sueloTierra(x,z,y))continue;
+   const hs=.4+hh(ix,iz,k*3+3)*.6;Sc.set(hs,hs*(.8+hh(ix,iz,k+50)*.7),hs);E.set(0,hh(ix,iz,k+90)*6.28,0);Q.setFromEuler(E);Pp.set(x,y-.02,z);M.compose(Pp,Q,Sc);GRN.mh.setMatrixAt(nh,M);GRN.mh.setColorAt(nh,GRN.col[(hh(ix,iz,k+120)*GRN.col.length)|0]);nh++;
+   if(hh(ix,iz,k+7)<.17&&nf<GRN.NF){const x2=x+(hh(ix,iz,k+31)-.5)*2,z2=z+(hh(ix,iz,k+32)-.5)*2,y2=floor(x2,z2,y+1,.1,.1);if(Math.abs(y2-y)<.6&&!blocked(x2,z2,y2+.15,.4,.1)&&sueloTierra(x2,z2,y2)){Sc.set(1,.7+hh(ix,iz,k+40)*.8,1);Pp.set(x2,y2,z2);M.compose(Pp,Q,Sc);GRN.mf.setMatrixAt(nf,M);GRN.mf.setColorAt(nf,GRN.fcol[(hh(ix,iz,k+60)*GRN.fcol.length)|0]);nf++}}}}
+ GRN.mh.count=nh;GRN.mf.count=nf;GRN.mh.instanceMatrix.needsUpdate=true;GRN.mf.instanceMatrix.needsUpdate=true;if(GRN.mh.instanceColor)GRN.mh.instanceColor.needsUpdate=true;if(GRN.mf.instanceColor)GRN.mf.instanceColor.needsUpdate=true;GRN.cx=pos.x;GRN.cz=pos.z}
+setInterval(()=>{try{if(!playing||(window.mode==='royale'&&R.air==='heli')||(isR()&&R.air==='cae'&&py-(R.agl?0:0)>60&&R.agl>60)){if(GRN.mh){GRN.mh.visible=false;GRN.mf.visible=false}return}
+ iniciaHierba();GRN.mh.visible=GRN.mf.visible=true;if(Math.hypot(pos.x-GRN.cx,pos.z-GRN.cz)>7||(performance.now()-GRN.t>6000&&GRN.dirty)){GRN.t=performance.now();rehaz()}}catch(e){if(!GRN.err){GRN.err=1;console.error('hierba',e)}}},350);
+// al cambiar de partida/mapa se vuelve a colocar la hierba
+{const on=newMatch;newMatch=function(){GRN.cx=1e9;return on.apply(this,arguments)}}
+// ===== TREPAR: bordes de terreno (acantilados, muelles, rocas) de hasta 2,4 m, además de muros =====
+{const ov=tryVault;tryVault=function(){if(ov.apply(this,arguments))return true;try{const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
+  const ahead=floor(pos.x+fx*.75,pos.z+fz*.75,py+2.45,.1,.1),d=ahead-py;if(!(d>STEP&&d<=2.4))return false;
+  for(const dist of[1.15,1.5,1.9]){const x=pos.x+fx*dist,z=pos.z+fz*dist;if(Math.abs(x)>WH-1||Math.abs(z)>WH-1)continue;const y=floor(x,z,ahead+.6,.1,.1);if(Math.abs(y-ahead)>.5||blocked(x,z,y,1.1,.1))continue;if(blocked(pos.x+fx*.75,pos.z+fz*.75,ahead,.7,.1,.1))return false;
+   vault={t:0,from:[pos.x,py,pos.z],to:[x,y,z],top:ahead,low:blocked(x,z,y,1.7,.1)};vy=0;slide=0;prone=false;toggle('tirar',false);toggle('deslizar',false);sound(.2,600,.4);return true}}catch(e){}return false}}
+
+// ===== bots atascados (en techos o rincones): se recolocan cerca de la zona para que la partida pueda terminar =====
+setInterval(()=>{try{if(!isR()||!R.on||!isHost||!playing||now()-R.t0<20)return;const Z=R.zona();
+ for(const b of bots){if(b.down||b.air)continue;const p=b.m.position;if(b._sx===undefined||Math.hypot(p.x-b._sx,p.z-b._sz)>2.2||Math.abs(p.y-b._sy)>1.5){b._sx=p.x;b._sz=p.z;b._sy=p.y;b._st=now();continue}
+  if(b.seen!=null||b.memory>0){b._st=now();continue}
+  if(now()-b._st>25){b._st=now();let ok=false;
+   for(let k=0;k<60&&!ok;k++){const a=Math.random()*6.283,d=Math.sqrt(Math.random())*(Z?Math.max(8,Z.r*.5):30),x=(Z?Z.cx:0)+Math.cos(a)*d,z=(Z?Z.cz:0)+Math.sin(a)*d,y=floor(x,z,5);if(!esTierra(y))continue;try{if(!freeAt(x,z,y))continue}catch(e){}p.set(x,y,z);ok=true}
+   b._sx=p.x;b._sz=p.z;b._sy=p.y}}}catch(e){}},1500);
 })();

@@ -41,6 +41,73 @@ public class Relay {
             }
         }, "relay-accept");
         t.setDaemon(true); t.start();
+        anunciar();
+    }
+
+    // ---------- descubrimiento automático de salas (UDP en el wifi) ----------
+    public static final int PUERTO_BUSCA = 8081;
+    private volatile String nombreSala = "Sala";
+    public void nombre(String n) { nombreSala = (n == null || n.trim().isEmpty()) ? "Sala" : n.replace("|", " ").trim(); }
+
+    /** Mientras la sala esté activa, avisa cada 2 s a todo el wifi: "aquí hay una sala". */
+    private void anunciar() {
+        final ServerSocket mio = ss;
+        Thread a = new Thread(() -> {
+            try (DatagramSocket u = new DatagramSocket()) {
+                u.setBroadcast(true);
+                while (ss == mio && mio != null && !mio.isClosed()) {
+                    byte[] b = ("FB1|" + puerto + "|" + nombreSala + "|" + clientes.size()).getBytes(StandardCharsets.UTF_8);
+                    Set<InetAddress> dest = new LinkedHashSet<>();
+                    try { dest.add(InetAddress.getByName("255.255.255.255")); } catch (Exception ignored) {}
+                    try {
+                        for (NetworkInterface ni : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                            if (!ni.isUp() || ni.isLoopback()) continue;
+                            for (InterfaceAddress ia : ni.getInterfaceAddresses()) if (ia.getBroadcast() != null) dest.add(ia.getBroadcast());
+                        }
+                    } catch (Exception ignored) {}
+                    for (InetAddress d : dest) { try { u.send(new DatagramPacket(b, b.length, d, PUERTO_BUSCA)); } catch (Exception ignored) {} }
+                    try { Thread.sleep(2000); } catch (InterruptedException e) { break; }
+                }
+            } catch (Exception ignored) {}
+        }, "relay-anuncia");
+        a.setDaemon(true); a.start();
+    }
+
+    /** Escucha los anuncios de otras salas. lista() devuelve las vistas en los últimos 7 s. */
+    public static final class Buscador {
+        private final Map<String, String[]> vistas = new ConcurrentHashMap<>();
+        private final Map<String, Long> tiempo = new ConcurrentHashMap<>();
+        private DatagramSocket sock; private volatile boolean on;
+        public synchronized void iniciar() throws IOException {
+            if (on) return;
+            sock = new DatagramSocket(null); sock.setReuseAddress(true); sock.setBroadcast(true);
+            sock.bind(new InetSocketAddress(PUERTO_BUSCA)); on = true;
+            final DatagramSocket mio = sock;
+            Thread t = new Thread(() -> {
+                byte[] buf = new byte[300];
+                while (on) {
+                    try {
+                        DatagramPacket p = new DatagramPacket(buf, buf.length); mio.receive(p);
+                        String m = new String(p.getData(), 0, p.getLength(), StandardCharsets.UTF_8);
+                        String[] c = m.split("\\|", 4);
+                        if (c.length == 4 && c[0].equals("FB1")) { String ip = p.getAddress().getHostAddress(); vistas.put(ip, c); tiempo.put(ip, System.currentTimeMillis()); }
+                    } catch (IOException e) { break; }
+                }
+            }, "relay-busca");
+            t.setDaemon(true); t.start();
+        }
+        public synchronized void parar() { on = false; if (sock != null) sock.close(); sock = null; vistas.clear(); tiempo.clear(); }
+        /** Lista en JSON: [{"ip":"..","puerto":8080,"nombre":"..","jug":N}] */
+        public String lista() {
+            StringBuilder sb = new StringBuilder("["); long ya = System.currentTimeMillis();
+            for (Map.Entry<String, String[]> e : vistas.entrySet()) {
+                if (ya - tiempo.get(e.getKey()) > 7000) continue;
+                String[] c = e.getValue();
+                if (sb.length() > 1) sb.append(",");
+                sb.append("{\"ip\":\"").append(e.getKey()).append("\",\"puerto\":").append(c[1].replaceAll("[^0-9]", "")).append(",\"nombre\":\"").append(c[2].replace("\"", "").replace("\\", "")).append("\",\"jug\":").append(c[3].replaceAll("[^0-9]", "")).append("}");
+            }
+            return sb.append("]").toString();
+        }
     }
 
     public synchronized void parar() {

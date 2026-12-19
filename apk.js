@@ -37,14 +37,22 @@ function ventana(html){let d=document.getElementById('apkSala');if(!d){d=documen
 function cerrar(){const d=document.getElementById('apkSala');if(d)d.remove()}
 function limpiaIP(t){t=String(t||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^[0-9a-zA-Z.\-]+(:\d+)?$/.test(t))return null;return t.includes(':')?t:t+':'+PUERTO}
 function menuSala(){
-  const d=ventana('<h2>Jugar con amigos (sin internet)</h2><p>Todos deben estar en el mismo wifi, o conectados al «punto de acceso» (hotspot) del teléfono de uno de ustedes.</p><button class="v" id="aCrear">CREAR SALA (yo soy el anfitrión)</button><p>O escribe la dirección que le aparece al anfitrión:</p><input id="aIp" inputmode="decimal" placeholder="Ej: 192.168.1.20" value="'+(LS('fb_apk_ip')||'')+'"><button id="aUnir">UNIRME A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
-  d.querySelector('#aNo').onclick=cerrar;
+  const d=ventana('<h2>Jugar con amigos (sin internet)</h2><p>Todos deben estar en el mismo wifi, o conectados al «punto de acceso» (hotspot) del teléfono de uno de ustedes.</p><button class="v" id="aCrear">CREAR SALA (yo soy el anfitrión)</button><h3 style="margin:10px 0 4px;font-size:16px">Salas cercanas</h3><div id="aLista"><p>Buscando salas en tu wifi…</p></div><p>Si no aparece, escribe la dirección que le sale al anfitrión:</p><input id="aIp" inputmode="decimal" placeholder="Ej: 192.168.1.20" value="'+(LS('fb_apk_ip')||'')+'"><button id="aUnir">UNIRME A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
+  // búsqueda automática: se actualiza cada 2 s mientras esta ventana esté abierta
+  const lista=d.querySelector('#aLista');let vivo=true;
+  const pinta=salas=>{if(!document.body.contains(lista))return;lista.innerHTML=salas.length?'':'<p>No hay salas todavía. Pídele a tu amigo que toque CREAR SALA.</p>';
+    salas.forEach(x=>{const bt=document.createElement('button');bt.className='v';bt.textContent=(x.nombre||'Sala')+' · '+x.jug+' jugando';bt.onclick=()=>{vivo=false;try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}NETBASE='http://'+x.ip+':'+(x.puerto||PUERTO);cerrar();entrar()};lista.appendChild(bt)})};
+  const busca=()=>{if(!vivo||!document.body.contains(lista)){try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}return}
+    if(!Relay||!Relay.buscar){lista.innerHTML='<p>Búsqueda automática no disponible en esta versión.</p>';return}
+    Relay.buscar().then(r=>{pinta((r&&r.salas)||[])}).catch(()=>{lista.innerHTML='<p>No se pudo buscar salas. Usa la dirección.</p>'}).then(()=>setTimeout(busca,2000))};
+  busca();
+  d.querySelector('#aNo').onclick=()=>{vivo=false;try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}cerrar()};
   d.querySelector('#aUnir').onclick=()=>{const a=limpiaIP(d.querySelector('#aIp').value);if(!a){d.querySelector('#aIp').style.borderColor='#f55';return}LS('fb_apk_ip',d.querySelector('#aIp').value.trim());NETBASE='http://'+a;cerrar();entrar()};
-  d.querySelector('#aCrear').onclick=crear;
+  d.querySelector('#aCrear').onclick=()=>{vivo=false;try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}crear()};
 }
 function crear(){
   if(!Relay){ventana('<h2>No se pudo crear la sala</h2><p>Esta versión de la app no trae el módulo de sala.</p><button class="g" id="aNo">Cerrar</button>').querySelector('#aNo').onclick=cerrar;return}
-  Relay.iniciar().then(r=>{
+  Relay.iniciar({nombre:(window.S&&S.name)||'Sala'}).then(r=>{
     NETBASE='http://127.0.0.1:'+PUERTO;const ips=(r&&r.ips)||[];
     const d=ventana('<h2>Sala creada</h2><p>Dile a tus amigos que toquen JUGAR → «Unirme» y escriban esta dirección:</p>'+(ips.length?ips.map(i=>'<div class="ip">'+i+'</div>').join(''):'<p><b>No encuentro tu wifi.</b> Conéctate a un wifi o activa el punto de acceso (hotspot) y vuelve a intentarlo.</p>')+'<p>Si usas tu hotspot, tus amigos se conectan primero a ese wifi.</p><button class="v" id="aEntra">ENTRAR A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
     d.querySelector('#aNo').onclick=()=>{Relay.parar();cerrar()};d.querySelector('#aEntra').onclick=()=>{cerrar();entrar()};

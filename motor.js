@@ -234,7 +234,7 @@ const bars=[];function barricade(x,z,w,d,bid,y=0){fieldDirty=true;bars.push(wall
 function removeWall(o){const i=walls.indexOf(o);if(i<0)return;walls.splice(i,1);show(o,false);fieldDirty=true;const k=bars.indexOf(o);if(k>=0){bars.splice(k,1);solid.delete(o.bid)}}
 function near(p){return Math.hypot(p.x-pos.x,p.z-pos.z)<2.5&&Math.abs(p.y-py)<1.6}
 function target(){if(isZ(team))return null;const allies=(window.ROYALE&&window.ROYALE.isD())?[...bots,...others.values()].filter(o=>window.ROYALE.sq(o.id)===window.ROYALE.sq(id)&&near(o.m.position)):DM()?[]:[...bots,...others.values()].filter(o=>o.t===team&&near(o.m.position)&&(CQ()||!o.down));return allies.find(o=>o.down)||(cls===2?allies.find(o=>o.hp<100):null)}
-let msg='',msgT=0;function say(s){msg=s;msgT=2}
+let msg='',msgT=0;function say(s){msg=s;msgT=1.4}
 function door(){return doors.filter(d=>!broken.has(d.bid)&&Math.abs(d.y-1.22-py)<1.3&&Math.hypot(d.x-pos.x,d.z-pos.z)<2.2).sort((a,b)=>Math.hypot(a.x-pos.x,a.z-pos.z)-Math.hypot(b.x-pos.x,b.z-pos.z))[0]}
 function occupied(d){return[{x:pos.x,y:py,z:pos.z},...bots.map(b=>b.m.position),...[...others.values()].map(o=>o.m.position)].some(p=>Math.abs(p.y-d.y+1.22)<1.5&&Math.abs(p.x-d.x)<(d.ax==='x'?1.3:.5)&&Math.abs(p.z-d.z)<(d.ax==='x'?.5:1.3))}
 function useDoor(d){if(d.open&&occupied(d)){say('La puerta está ocupada');return}setDoor(d,!d.open);sound(.12,700,.4);send({t:'puerta',n:d.bid,o:d.open})}

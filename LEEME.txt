@@ -767,3 +767,41 @@ ENTREGA 86 - BATTLE ROYALE (zona y helicoptero al azar, caida libre tipo Warzone
 - Efectos: el campo de vision se abre con la velocidad, lineas de velocidad, temblor, viento, aviso a 130 m y paracaidas automatico a 55 m. Con paracaidas bajas suave y mantienes el impulso antes de frenar; al aterrizar la camara se agacha.
 - Pantalla: altura sobre el suelo y velocidad en km/h.
 - Pendiente: brazos/cuerpo visibles en caida libre, cortar el paracaidas, aterrizaje con rodada.
+
+ENTREGA 87 - ARREGLOS DE TUS CAPTURAS
+- Cartel rojo "Cannot read properties of null (reading 'x') at updateBots": era un bot que "asoma" de su cobertura sin tener cobertura. Arreglado, y ahora un fallo de un bot ya no puede romper el resto del fotograma.
+- Boton SALTAR DEL HELICOPTERO: ya no sale durante la pantalla de carga y es mas pequeño.
+- Helicoptero: ya no tiembla (se movia solo 6 veces por segundo; ahora se mueve en cada fotograma).
+- Tercera persona: dentro del helicoptero no se ve al personaje flotando; aparece al saltar. Tu paracaidas ahora tambien se ve (se abre con animacion).
+- Isla Peñón: toda la costa es una playa en pendiente, se puede subir desde cualquier lado nadando/caminando (antes solo por el muelle). Mas arboles, arbustos, hierba y troncos.
+- Trepar: ahora tambien puedes trepar bordes de terreno/rocas/muelles de hasta 2,4 m (boton de salto junto al borde), ademas de muros.
+- Mini Royale: texturas arregladas (ya no parecen grafiti): ladrillo, ventanas, etc. Suelo verde con parches y mas naturaleza (robles, pinos, palmeras, troncos, arbustos).
+- Hierba y flores 3D alrededor del jugador en todos los mapas (menos cantidad en calidad Baja).
+
+==================== ENTREGA 88 ====================
+- Hierba y flores: solo salen sobre tierra/arena/pasto. No salen en techos, concreto ni en el suelo del pueblo del Mini Royale.
+- Escuadras / Dúos (Battle Royale): el cartel dice "Escuadras" o "Dúos" según el modo. Los bots que se quedaban
+  atascados (por ejemplo en un techo) y evitaban que se acabara la partida ahora se mueven solos a los 25 s.
+  La victoria se da en el momento en que solo queda tu escuadra.
+- Mira (ADS): elegida "mira al centro, arma lejos" (esqueleto.js, ADSZ=1).
+- Textos: quitado el cartel extra de 'Vivos/Dúos/Escuadras: N' (ya está arriba). Charla de bots solo 2 líneas y 2 s, lista de bajas 3 líneas y 3 s, avisos 1.4 s. La charla de bots se apaga del todo en Ajustes > Charla de bots.
+
+==================== ENTREGA 89 ====================
+- SALAS CERCANAS (solo en la app/APK): al tocar SALA WIFI aparece la lista "Salas cercanas". El anfitrión (CREAR SALA) se anuncia solo
+  por el wifi cada 2 s y los demás tocan su sala para entrar. Si no aparece, se puede escribir la dirección como antes.
+  Archivos: apk/java/Relay.java (y su copia), RelayPlugin.java (buscar/dejarDeBuscar), AndroidManifest (permiso multicast), apk.js.
+- FICHAS: probado el flujo completo (pedido con código -> firma del vendedor -> activación): código malo se rechaza, el bueno suma fichas,
+  repetido se rechaza; comprar objetos descuenta fichas. No hubo nada que corregir.
+- CAMBIO DE ANFITRIÓN: probado con 2 jugadores reales en el servidor: al irse el anfitrión el otro pasa a dirigir, los bots siguen
+  moviéndose y la zona/paracaídas siguen. Arreglo: el que dirige ahora reenvía el plan de la zona a los 1,2 y 3 s de empezar
+  para que el segundo jugador entre al Battle Royale desde el inicio (antes tardaba hasta 15 s).
+Probado en PC. Falta: compilar la APK (Fabricar APK) y probar con 2 teléfonos reales.
+
+==================== ENTREGA 90 ====================
+- CAÍDA LIBRE: ahora se ve tu cuerpo boca abajo (cámara detrás de ti). Al abrir el paracaídas vuelve la vista normal.
+- CORTAR PARACAÍDAS: con el paracaídas abierto y a más de 70 m aparece el botón CORTAR PARACAÍDAS (hasta 3 veces por salto);
+  vuelves a caer en picada y puedes abrirlo otra vez. A menos de 55 m se abre solo por seguridad.
+- RODAR AL ATERRIZAR: si caes con paracaídas y con velocidad, das una voltereta (0,75 s) y avanzas un poco.
+- Menos texto en el aire: los avisos sueltos no salen encima del cartel de caída libre; la ayuda de controles solo se ve 6 s.
+- Arreglado: el botón SALTAR DEL HELICÓPTERO no se mostraba por un error en la condición.
+Probado en PC. Los brazos no se ven abiertos (queda la pose normal del muñeco boca abajo).

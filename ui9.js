@@ -73,7 +73,7 @@ hd.querySelectorAll('.sk').forEach(b=>b.addEventListener('pointerdown',e=>{if(ty
 q('.cw').addEventListener('pointerdown',e=>{if(!playing||down)return;const g=guns[gi];if(g.melee)return;semi=!semi;say(semi?'Tiro a tiro':'Automático')});
 q('.ps').addEventListener('pointerdown',e=>{if(!playing)return;const l=slotList().filter(w=>w!==gi&&!guns[w].melee);if(l.length)useSlot(l[0])});
 // ---------- bajas ----------
-const kf=q('.kf');const feed=(h,c)=>{const d=document.createElement('div');d.innerHTML=h;if(c)d.className=c;kf.appendChild(d);while(kf.children.length>4)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),6000)};
+const kf=q('.kf');const feed=(h,c)=>{const d=document.createElement('div');d.innerHTML=h;if(c)d.className=c;kf.appendChild(d);while(kf.children.length>4)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),3000)};
 // registro de quién golpeó a quién por última vez
 const LB={},NOW=()=>performance.now();
 const nameOf=eid=>{if(eid===id)return S.name||'Tú';const b=bots.find(x=>x.id===eid);if(b)return b.name;const o=others.get(eid);return(o&&o.name)||(typeof people!=='undefined'&&people.get(eid)&&people.get(eid).name)||'Jugador'};
@@ -83,7 +83,7 @@ const h0=hurt;hurt=function(d,from,i){try{if(from!=null)LB[id]={by:from,w:(i||{}
 const sd0=send;send=function(m){try{if(m&&m.t==='dano')LB[m.to]={by:m.bot?m.by:id,w:(m.i||{}).w,t:NOW()}}catch(e){}return sd0.apply(this,arguments)};
 NETX.on('dano',m=>{try{if(m.to!==id&&isHost)LB[m.to]={by:m.bot?m.by:m.id,w:(m.i||{}).w,t:NOW()}}catch(e){}});
 function line(m){const mine=team,col=t=>(t===mine?'#7fc2ff':'#ff7a6a'),zt=t=>(mode==='zombis'&&t!==0);
- const d=document.createElement('div');const k=m.k?`<span style="color:${col(m.kt)}">${m.k}</span> ${m.w?'['+m.w+'] ':'➜ '}`:'';d.innerHTML=k+`<span style="color:${col(m.vt)}">${m.v}</span>`;kf.appendChild(d);while(kf.children.length>5)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),7000)}
+ const d=document.createElement('div');const k=m.k?`<span style="color:${col(m.kt)}">${m.k}</span> ${m.w?'['+m.w+'] ':'➜ '}`:'';d.innerHTML=k+`<span style="color:${col(m.vt)}">${m.v}</span>`;kf.appendChild(d);while(kf.children.length>3)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),3500)}
 const xpLine=x=>{const d=document.createElement('div');d.className='xp';d.textContent='+'+x+' XP';kf.appendChild(d);while(kf.children.length>5)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),5000)};
 NETX.on('feed',m=>{line(m)});
 function announce(vid){const lb=LB[vid],okb=lb&&NOW()-lb.t<9000;const kid=okb?lb.by:null;let w=null;

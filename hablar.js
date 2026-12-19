@@ -19,8 +19,8 @@ const SAL=['¡Aquí estamos, jefe!','Te escuchamos, jefe.','Listos para lo que m
 const pad=document.createElement('div');pad.style.cssText='position:fixed;left:8px;bottom:44px;z-index:54;pointer-events:none;font:13px sans-serif;max-width:min(360px,60vw)';document.body.appendChild(pad);
 const lines=[];
 function show(b,txt,pri,dist){const d=document.createElement('div');d.style.cssText='background:#000a;color:#fff;padding:3px 8px;border-radius:8px;margin-top:3px;transition:opacity .6s';
- const n=document.createElement('b');n.style.color='#7fd0ff';n.textContent=b.name?b.name+': ':'';d.append(n,txt);pad.appendChild(d);lines.push(d);while(lines.length>4)lines.shift().remove();
- setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),700)},4200);
+ const n=document.createElement('b');n.style.color='#7fd0ff';n.textContent=b.name?b.name+': ':'';d.append(n,txt);pad.appendChild(d);lines.push(d);while(lines.length>2)lines.shift().remove();
+ setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),700)},2200);
  if(S.opt.vozresp&&window.speechSynthesis&&(pri===1||!speechSynthesis.speaking)){try{if(speechSynthesis.pending)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='es-ES';const n_=+(String(b.id||'1')).slice(1)||1;u.pitch=.55+(n_%5)*.15;u.rate=1.05+(n_%3)*.08;u.volume=Math.max(.25,Math.min(1,1-(dist||0)/55));speechSynthesis.speak(u)}catch(e){}}}
 const allowed=c=>((S.opt.charla|0)>0)&&((PRI[c]||1)<=(S.opt.charla|0));
 const dirOf=(x,z,y,c)=>{const q=c.pos,dx=x-q.x,dz=z-q.z,f=dx*-Math.sin(c.yaw)+dz*-Math.cos(c.yaw),r=dx*Math.cos(c.yaw)+dz*-Math.sin(c.yaw),a=Math.atan2(r,f)*57.3;return(Math.abs(a)<45?0:a>=45&&a<135?1:a<=-45&&a>-135?3:2)|((y-q.y)>2.5?4:0)};

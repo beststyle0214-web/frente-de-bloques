@@ -132,7 +132,7 @@ let jamT=0;const osg=sfxGun;sfxGun=function(g,p){try{if(window.NT===undefined&&p
 
 // ---------- render: temblor al estar herido y sacudida por balas cercanas ----------
 const rr=ren.render.bind(ren);ren.render=function(s,c){if(s===scene&&c===cam){if(window.__flinch>0){window.__flinch-=.016;cam.rotation.x+=(R()-.5)*.02;cam.rotation.y+=(R()-.5)*.02}
-  if(playing&&hp<30&&hp>0){cam.rotation.x+=(R()-.5)*.006;cam.rotation.y+=(R()-.5)*.006}ren.domElement.classList.toggle('herido',playing&&hp<20&&hp>0)}return rr(s,c)};
+  if(playing&&hp<30&&hp>0){cam.rotation.x+=(R()-.5)*.006;cam.rotation.y+=(R()-.5)*.006}ren.domElement.classList.remove('herido')}return rr(s,c)};
 
 // ---------- 11. Señales sin voz: toca un bot de tu equipo para ordenarle en silencio ----------
 const sil=document.createElement('div');sil.id='sil';sil.style.cssText='position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);z-index:58;background:#0b1118ee;border:1px solid #f2c230;border-radius:4px;padding:8px;display:none;color:#fff;font:14px sans-serif;text-align:center';document.body.appendChild(sil);

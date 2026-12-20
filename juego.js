@@ -57,11 +57,11 @@ function building(cx,cz,w,d,floors,side,tone){const c=PLASTER[tone%PLASTER.lengt
   for(const edge of['n','s','e','w']){const along=edge==='n'||edge==='s',len=along?w:d,sgn=edge==='s'||edge==='e'?1:-1,n=len/2;
    const doorI=f===0?(edge==='n'||edge==='s'?Math.floor(n/2):-1):-1;
    for(let i=0;i<n;i++){const u=-len/2+1+i*2,x=along?cx+u:cx+sgn*xs,z=along?cz+sgn*zs:cz+u,ww=along?2:.4,dd=along?.4:2;
-    const stairDoor=f===1&&!along&&sgn===side&&Math.abs(z-landZ)<=1;
+    const stairDoor=(f===1&&!along&&sgn===side&&Math.abs(z-landZ)<=1)||(floors>=3&&f===2&&!along&&sgn===side&&Math.abs(z-(cz-zs+11))<=1);   // edificios de 3 pisos: 2.ª puerta en el 2.º descanso
     if(i===doorI||stairDoor){const o=piece(x,z,along?1.9:.2,y0+2.45,along?.2:1.9,c,'puerta',y0);doorList(o.bid,x,z,y0+1.225,along?'x':'z',stairDoor?-sgn:sgn);piece(x,z,ww,top,dd,c,'adobe',y0+2.45);
      shell.push(along?['b',.14,2.5,.55,x-1.02,y0+1.25,z,DARKW]:['b',.55,2.5,.14,x,y0+1.25,z-1.02,DARKW],along?['b',.14,2.5,.55,x+1.02,y0+1.25,z,DARKW]:['b',.55,2.5,.14,x,y0+1.25,z+1.02,DARKW]);
      if(f===0)shell.push(['b',2.6,.08,1.2,x,y0+2.75,z+sgn*.8,[0x3f6fae,0xb83a2e,0x4a8a52][tone%3],sgn*.25],['c',.05,.9,x-1.2,y0+2.35,z+sgn*.75,DARKW,sgn*1.0],['c',.05,.9,x+1.2,y0+2.35,z+sgn*.75,DARKW,sgn*1.0]);continue}
-    const blockedByStair=!along&&sgn===side&&z-cz<(floors===2?5.5:-zs+6.5);
+    const blockedByStair=!along&&sgn===side&&z-cz<(floors>=2?-zs+11.8:-zs+6.5);
     if(i%2===1&&!blockedByStair){piece(x,z,ww,y0+1.05,dd,c,'adobe',y0);piece(x,z,ww,top,dd,c,'adobe',y0+2.35);
      shell.push(along?['b',2.05,.1,.62,x,y0+1.08,z,DARKW]:['b',.62,.1,2.05,x,y0+1.08,z,DARKW],along?['b',2.05,.14,.55,x,y0+2.32,z,DARKW]:['b',.55,.14,2.05,x,y0+2.32,z,DARKW]);
      for(const t of[-.95,.95])shell.push(along?['b',.12,1.3,.5,x+t,y0+1.7,z,DARKW]:['b',.5,1.3,.12,x,y0+1.7,z+t,DARKW])}
@@ -75,9 +75,9 @@ function building(cx,cz,w,d,floors,side,tone){const c=PLASTER[tone%PLASTER.lengt
  const step=(len,top)=>{wall(ex,z+len/2,1.5,top,len,shade(c,.84),undefined,'escalon');z+=len};
  for(let k=0;k<8;k++){y+=.4;step(.5,y)}
  const landStart=z;step(2,y);
- if(floors===2){for(let k=0;k<8;k++){y+=.4;step(.5,y)}step(1.6,y)}
+ if(floors>=2){for(let k=0;k<8;k++){y+=.4;step(.5,y)}step(1.6,y)}
  wall(ex,z+.12,1.5,R+.75,.24,shade(c,1.03),undefined,'adobe',R);
- const gapA=floors===2?cz-zs+10:landStart,gapB=floors===2?cz-zs+11.6:landStart+2;
+ const gapA=floors>=2?cz-zs+10:landStart,gapB=floors>=2?cz-zs+11.6:landStart+2;
  // pretil del techo, con hueco donde llega la escalera
  const par=(x,z,w,d)=>wall(x,z,w,R+.75,d,shade(c,1.03),undefined,'adobe',R);
  par(cx,cz-zs,w+.4,.3);par(cx,cz+zs,w+.4,.3);par(cx-side*xs,cz,.3,d);

@@ -1,21 +1,23 @@
 // ---------- Sonido 3D: armas y explosiones sintetizadas en capas, con eco, retraso por distancia y posición en el espacio ----------
 let aMaster=null,aRev=null,aNoise=null,aReady=false,aBusy=[];
 function audioInit(){if(!ac||aReady)return;aReady=true;
- const comp=ac.createDynamicsCompressor();comp.threshold.value=-16;comp.knee.value=12;comp.ratio.value=5;comp.attack.value=.003;comp.release.value=.25;
- aMaster=ac.createGain();aMaster.gain.value=1;aMaster.connect(comp).connect(ac.destination);
+ // mezcla suave + limitador final: antes todo se sumaba y se saturaba (sonido comprimido y con ruido)
+ const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=24;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
+ const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.1;
+ aMaster=ac.createGain();aMaster.gain.value=.6;aMaster.connect(comp).connect(lim).connect(ac.destination);
  const sr=ac.sampleRate;aNoise=ac.createBuffer(1,sr*3,sr);const d=aNoise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=b*.35+w*.65;d[i]=b*1.4}
- const L=Math.floor(sr*2.2),ir=ac.createBuffer(2,L,sr);for(let c=0;c<2;c++){const x=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const k=i/L;lp+=((Math.random()*2-1)-lp)*(.5-.42*k);x[i]=lp*(1-k)**2.6*(i<sr*.02?i/(sr*.02):1)}}
- aRev=ac.createConvolver();aRev.buffer=ir;const rg=ac.createGain();rg.gain.value=.55;aRev.connect(rg).connect(aMaster)}
+ const L=Math.floor(sr*1.3),ir=ac.createBuffer(2,L,sr);for(let c=0;c<2;c++){const x=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const k=i/L;lp+=((Math.random()*2-1)-lp)*(.5-.42*k);x[i]=lp*(1-k)**2.6*(i<sr*.02?i/(sr*.02):1)}}
+ aRev=ac.createConvolver();aRev.buffer=ir;const rg=ac.createGain();rg.gain.value=.4;aRev.connect(rg).connect(aMaster)}
 function audioListen(){if(!aReady||!ac)return;const l=ac.listener,t=ac.currentTime;scene.updateMatrixWorld();const p=cam.getWorldPosition(new T.Vector3()),f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),u=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion);
  if(l.positionX){l.positionX.setValueAtTime(p.x,t);l.positionY.setValueAtTime(p.y,t);l.positionZ.setValueAtTime(p.z,t);l.forwardX.setValueAtTime(f.x,t);l.forwardY.setValueAtTime(f.y,t);l.forwardZ.setValueAtTime(f.z,t);l.upX.setValueAtTime(u.x,t);l.upY.setValueAtTime(u.y,t);l.upZ.setValueAtTime(u.z,t)}
  else{l.setPosition(p.x,p.y,p.z);l.setOrientation(f.x,f.y,f.z,u.x,u.y,u.z)}}
 // salida de un sonido: volumen -> (aire: filtro por distancia) -> panner 3D -> mezcla + eco
 function aOut(p,vol,wet,prio=1){if(!aReady||!ac)return null;const now=ac.currentTime;aBusy=aBusy.filter(t=>t>now);
  let dist=0,delay=0;if(p){dist=p.distanceTo(cam.position);if(dist>230)return null;delay=Math.min(1.2,dist/343)}
- if(aBusy.length>26&&dist>25&&prio<2)return null;
+ if(aBusy.length>14&&dist>20&&prio<2)return null;if(aBusy.length>30)return null;
  const g=ac.createGain();g.gain.value=vol*S.opt.vol;let tail=g;
  if(p){const air=ac.createBiquadFilter();air.type='lowpass';air.frequency.value=Math.max(700,17000/(1+dist/45));g.connect(air);tail=air;
-  const pn=ac.createPanner();pn.panningModel='HRTF';pn.distanceModel='inverse';pn.refDistance=7;pn.rolloffFactor=1.15;pn.maxDistance=400;
+  const pn=ac.createPanner();pn.panningModel='equalpower';pn.distanceModel='inverse';pn.refDistance=7;pn.rolloffFactor=1.15;pn.maxDistance=400;
   if(pn.positionX){pn.positionX.value=p.x;pn.positionY.value=p.y;pn.positionZ.value=p.z}else pn.setPosition(p.x,p.y,p.z);air.connect(pn);tail=pn}
  tail.connect(aMaster);const w=ac.createGain();w.gain.value=Math.min(.9,wet+dist/260);tail.connect(w);w.connect(aRev);
  return{dst:g,t:now+delay+.005,end(d){aBusy.push(now+delay+d)}}}

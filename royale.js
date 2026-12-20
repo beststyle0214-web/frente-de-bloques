@@ -456,35 +456,37 @@ setInterval(()=>{try{const f=R.fx||0;lin.style.display=f>.25?'block':'none';lin.
 // ===== NATURALEZA: hierba y flores alrededor del jugador (todos los modos) =====
 // Se dibujan con instancias (muy baratas) y se recolocan al caminar. Solo en tierra firme, fuera de edificios.
 const GRN=window.GRN={n:0,cx:1e9,cz:1e9,mh:null,mf:null,t:0};
-function iniciaHierba(){if(GRN.mh)return;const baja=S.opt.quality==='baja';GRN.NH=baja?500:1300;GRN.NF=baja?60:220;GRN.RAD=baja?26:38;
- // mata de hierba: tres planos cruzados con degradado de color (oscuro abajo, claro arriba)
- const P=[],C=[],I=[];const q=(a)=>{const c=Math.cos(a)*.32,s_=Math.sin(a)*.32,b=P.length/3;P.push(-c,0,-s_,c,0,s_,c*.8,.55,s_*.8,-c*.8,.55,-s_*.8);C.push(.45,.55,.4,.45,.55,.4,1,1,.8,1,1,.8);I.push(b,b+1,b+2,b,b+2,b+3)};q(0);q(1.05);q(2.1);
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('color',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
- const mt=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
- GRN.mh=new T.InstancedMesh(g,mt,GRN.NH);GRN.mh.frustumCulled=false;GRN.mh.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(GRN.mh);
- // flor: tallito y cabeza de color
- const fg=new T.BoxGeometry(.05,.4,.05);fg.translate(0,.2,0);const hd=new T.BoxGeometry(.2,.13,.2);hd.translate(0,.44,0);
- const m2=new T.BufferGeometry();const merge=(a,b)=>{const pa=a.attributes.position.array,pb=b.attributes.position.array,na=a.attributes.normal.array,nb=b.attributes.normal.array;const ia=a.index.array,ib=b.index.array,off=pa.length/3;const o=new T.BufferGeometry();o.setAttribute('position',new T.Float32BufferAttribute([...pa,...pb],3));o.setAttribute('normal',new T.Float32BufferAttribute([...na,...nb],3));o.setIndex([...ia,...[...ib].map(x=>x+off)]);return o};
- GRN.mf=new T.InstancedMesh(merge(fg,hd),new T.MeshLambertMaterial({color:0xffffff}),GRN.NF);GRN.mf.frustumCulled=false;scene.add(GRN.mf);
- GRN.col=[0x5f9a3c,0x6fae45,0x4f8a34,0x86a84a,0x9aa650,0x3f7a30,0xb0a85a].map(c=>new T.Color(c));GRN.fcol=[0xffffff,0xffd23c,0xff5a5a,0xb070ff,0xff9ad0].map(c=>new T.Color(c))}
+function iniciaHierba(){if(GRN.mh)return;if(!(window.GLBM&&GLBM.listo('naturaleza')&&GLBM.listo('oasis')))return false;const baja=S.opt.quality==='baja';GRN.NH=baja?40:90;GRN.NF=baja?10:24;GRN.ND=baja?30:60;GRN.RAD=baja?22:30;
+ // ENTREGA 94: matas de hierba verde, flores y arbustos secos con los modelos del paquete de naturaleza (instancias baratas)
+ const mk=(n,parte,h,N)=>{const o=GLBM.geo(n,parte,h);const m=new T.MeshLambertMaterial({map:o.mat.map,color:0xffffff,side:T.DoubleSide});const im=new T.InstancedMesh(o.g,m,N);im.frustumCulled=false;im.count=0;im.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(im);return im};
+ GRN.mh=mk('naturaleza','default3_',.55,GRN.NH);      // hierba verde (solo sobre suelo de hierba)
+ GRN.mf=mk('naturaleza','default5_',.5,GRN.NF);       // hierba con flores amarillas (solo sobre hierba)
+ GRN.md=mk('oasis','Arbusto-P_0',.55,GRN.ND);         // arbusto seco (solo sobre arena, tierra o arcilla)
+ GRN.col=[0xffffff,0xf0f0e0,0xe0f0d0,0xfff0d8].map(c=>new T.Color(c))}
 const hh=(a,b,c)=>{let h=(a*374761393+b*668265263+c*2147483647)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296};
-// ¿es tierra de verdad (no techo, suelo de edificio, carretera ni cemento)?
-function sueloTierra(x,z,y){
- if(window.NOGRASS)for(const r of NOGRASS)if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])return false;
- if(CM){const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return false;if(Math.abs(y-(CM.h[j*N+i]||0)*.5)>.3)return false;const g=CM.g?CM.g[j*N+i]:0;return g===0||g===1||g===2||g===6||g===8||g===9}
- // isla grande: el terreno son bloques sin malla; si el suelo que pisamos es de un bloque con malla (edificio), no es tierra
- for(const w of walls){if(w.m!==null&&w.m!==undefined&&Math.abs(w.h-y)<.2&&Math.abs(x-w.x)<=w.w&&Math.abs(z-w.z)<=w.d)return false}
- return true}
-function rehaz(){const cs=4,r=GRN.RAD,ix0=Math.floor(pos.x/cs),iz0=Math.floor(pos.z/cs),n=Math.ceil(r/cs),M=new T.Matrix4(),Q=new T.Quaternion(),Sc=new T.Vector3(),Pp=new T.Vector3(),E=new T.Euler();let nh=0,nf=0;
+// ¿qué tipo de suelo es? 1 = hierba, 2 = arena/tierra seca, 0 = nada (techo, suelo de edificio, carretera, cemento, nieve, agua)
+function tipoSuelo(x,z,y){
+ if(window.NOGRASS)for(const r of NOGRASS)if(x>r[0]&&x<r[2]&&z>r[1]&&z<r[3])return 0;
+ if(CM){const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return 0;if(Math.abs(y-(CM.h[j*N+i]||0)*.5)>.3)return 0;const g=CM.g?CM.g[j*N+i]:0;return(g===1||g===9)?1:(g===0||g===2||g===6||g===8)?2:0}
+ // isla grande (desierto): el terreno son bloques sin malla; si el suelo que pisamos es de un bloque con malla (edificio), no es tierra
+ for(const w of walls){if(w.m!==null&&w.m!==undefined&&Math.abs(w.h-y)<.2&&Math.abs(x-w.x)<=w.w&&Math.abs(z-w.z)<=w.d)return 0}
+ return 2}
+window.tipoSuelo=tipoSuelo;
+function rehaz(){const cs=4,r=GRN.RAD,ix0=Math.floor(pos.x/cs),iz0=Math.floor(pos.z/cs),n=Math.ceil(r/cs),M=new T.Matrix4(),Q=new T.Quaternion(),Sc=new T.Vector3(),Pp=new T.Vector3(),E=new T.Euler();let nh=0,nf=0,nd=0;
  const wl=(typeof WL==='function'?WL():null);
- for(let a=-n;a<=n&&nh<GRN.NH;a++)for(let b=-n;b<=n&&nh<GRN.NH;b++){const ix=ix0+a,iz=iz0+b;if(Math.hypot((ix+.5)*cs-pos.x,(iz+.5)*cs-pos.z)>r)continue;
-  for(let k=0;k<7&&nh<GRN.NH;k++){const x=(ix+hh(ix,iz,k*3+1))*cs,z=(iz+hh(ix,iz,k*3+2))*cs;if(Math.abs(x)>WH-1||Math.abs(z)>WH-1)continue;
-   const y=floor(x,z,py+2.5,.1,.1);if(y>py+3||y<py-14)continue;if(wl!==null&&y<wl+.25)continue;if(floor(x,z,y+40,.1,.1)>y+2.5)continue;if(blocked(x,z,y+.15,.5,.12))continue;if(!sueloTierra(x,z,y))continue;
-   const hs=.4+hh(ix,iz,k*3+3)*.6;Sc.set(hs,hs*(.8+hh(ix,iz,k+50)*.7),hs);E.set(0,hh(ix,iz,k+90)*6.28,0);Q.setFromEuler(E);Pp.set(x,y-.02,z);M.compose(Pp,Q,Sc);GRN.mh.setMatrixAt(nh,M);GRN.mh.setColorAt(nh,GRN.col[(hh(ix,iz,k+120)*GRN.col.length)|0]);nh++;
-   if(hh(ix,iz,k+7)<.17&&nf<GRN.NF){const x2=x+(hh(ix,iz,k+31)-.5)*2,z2=z+(hh(ix,iz,k+32)-.5)*2,y2=floor(x2,z2,y+1,.1,.1);if(Math.abs(y2-y)<.6&&!blocked(x2,z2,y2+.15,.4,.1)&&sueloTierra(x2,z2,y2)){Sc.set(1,.7+hh(ix,iz,k+40)*.8,1);Pp.set(x2,y2,z2);M.compose(Pp,Q,Sc);GRN.mf.setMatrixAt(nf,M);GRN.mf.setColorAt(nf,GRN.fcol[(hh(ix,iz,k+60)*GRN.fcol.length)|0]);nf++}}}}
- GRN.mh.count=nh;GRN.mf.count=nf;GRN.mh.instanceMatrix.needsUpdate=true;GRN.mf.instanceMatrix.needsUpdate=true;if(GRN.mh.instanceColor)GRN.mh.instanceColor.needsUpdate=true;if(GRN.mf.instanceColor)GRN.mf.instanceColor.needsUpdate=true;GRN.cx=pos.x;GRN.cz=pos.z}
-setInterval(()=>{try{if(!playing||(window.mode==='royale'&&R.air==='heli')||(isR()&&R.air==='cae'&&py-(R.agl?0:0)>60&&R.agl>60)){if(GRN.mh){GRN.mh.visible=false;GRN.mf.visible=false}return}
- iniciaHierba();GRN.mh.visible=GRN.mf.visible=true;if(Math.hypot(pos.x-GRN.cx,pos.z-GRN.cz)>7||(performance.now()-GRN.t>6000&&GRN.dirty)){GRN.t=performance.now();rehaz()}}catch(e){if(!GRN.err){GRN.err=1;console.error('hierba',e)}}},350);
+ for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++){const ix=ix0+a,iz=iz0+b;if(Math.hypot((ix+.5)*cs-pos.x,(iz+.5)*cs-pos.z)>r)continue;
+  for(let k=0;k<2;k++){const x=(ix+hh(ix,iz,k*3+1))*cs,z=(iz+hh(ix,iz,k*3+2))*cs;if(Math.abs(x)>WH-1||Math.abs(z)>WH-1)continue;
+   const y=floor(x,z,py+2.5,.1,.1);if(y>py+3||y<py-14)continue;if(wl!==null&&y<wl+.25)continue;if(floor(x,z,y+40,.1,.1)>y+2.5)continue;if(blocked(x,z,y+.15,.5,.12))continue;
+   const t=tipoSuelo(x,z,y);if(!t)continue;
+   const hs=.6+hh(ix,iz,k*3+3)*.7;Sc.set(hs,hs*(.85+hh(ix,iz,k+50)*.5),hs);E.set(0,hh(ix,iz,k+90)*6.28,0);Q.setFromEuler(E);Pp.set(x,y-.02,z);M.compose(Pp,Q,Sc);
+   const col=GRN.col[(hh(ix,iz,k+120)*GRN.col.length)|0];
+   if(t===2){if(nd<GRN.ND){GRN.md.setMatrixAt(nd,M);GRN.md.setColorAt(nd,col);nd++}}
+   else if(hh(ix,iz,k+7)<.2){if(nf<GRN.NF){GRN.mf.setMatrixAt(nf,M);GRN.mf.setColorAt(nf,col);nf++}}
+   else if(nh<GRN.NH){GRN.mh.setMatrixAt(nh,M);GRN.mh.setColorAt(nh,col);nh++}}}
+ for(const[m,c]of[[GRN.mh,nh],[GRN.mf,nf],[GRN.md,nd]]){m.count=c;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ GRN.cx=pos.x;GRN.cz=pos.z}
+setInterval(()=>{try{if(!playing||(window.mode==='royale'&&R.air==='heli')||(isR()&&R.air==='cae'&&py-(R.agl?0:0)>60&&R.agl>60)){if(GRN.mh){GRN.mh.visible=false;GRN.mf.visible=false;GRN.md.visible=false}return}
+ if(iniciaHierba()===false)return;GRN.mh.visible=GRN.mf.visible=GRN.md.visible=true;if(Math.hypot(pos.x-GRN.cx,pos.z-GRN.cz)>7||(performance.now()-GRN.t>6000&&GRN.dirty)){GRN.t=performance.now();rehaz()}}catch(e){if(!GRN.err){GRN.err=1;console.error('hierba',e)}}},350);
 // al cambiar de partida/mapa se vuelve a colocar la hierba
 {const on=newMatch;newMatch=function(){GRN.cx=1e9;return on.apply(this,arguments)}}
 // ===== TREPAR: bordes de terreno (acantilados, muelles, rocas) de hasta 2,4 m, además de muros =====

@@ -8,7 +8,7 @@
  const clave=()=>(CM?(CM.id||CM.name||'cm'):'isla')+'|'+(mode||'');
  // ¿punto válido? (suelo libre, en tierra firme, dentro del mapa)
  function bueno(x,z){if(Math.abs(x)>WH-6||Math.abs(z)>WH-6)return null;
-  const y=CM?cmHeight(x,z):0;if(CM&&!y>=.8)return null;
+  const y=CM?cmHeight(x,z):0;if(CM&&y<Math.max(.8,(CM.e&&typeof CM.e.wl==='number')?CM.e.wl+.8:0))return null;   // nunca en el agua ni en cuevas bajas
   try{if(!freeAt(x,z,y))return null}catch(e){return null}return y}
  // genera puntos separados entre sí; filtro opcional (lado del equipo)
  function genera(n,sep,filtro){const out=[];for(let k=0;k<1500&&out.length<n;k++){const x=(Math.random()-.5)*2*(WH-8),z=(Math.random()-.5)*2*(WH-8);

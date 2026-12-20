@@ -73,10 +73,12 @@ function thumbDraw(i,a,key){if(thumbR&&thumbR.getContext().isContextLost())thumb
 // ----- paneles -----
 const cache={};function put(i,html){if(cache[i]!==html){cache[i]=html;$(i).innerHTML=html}}
 const attr=(i,k,v)=>{if($(i).dataset[k]!==v)$(i).dataset[k]=v};
+// pistolas: salen a tiro a tiro, pero se puede activar el modo automático (mismo botón)
+function togModo(){const g=guns[gi];if(g&&g.cat===6&&g.rate>=.15){window.pistolAuto=!window.pistolAuto;say(window.pistolAuto?'Pistola automática':'Pistola tiro a tiro')}else{semi=!semi;say(semi?'Tiro a tiro':'Automático')}}
 let semi=false,pressShot=false,target_=null,targetT=0,muted=false;
 const slotList=()=>isZ(team)?[meleeW]:[sideW,mainW,meleeW];
 function useSlot(w){if(down||w===gi||mine_()||!slotList().includes(w))return;clip[gi]=ammo;gi=w;ammo=clip[gi];adsT=0;reload=0;cool=.28;setAim(false);setViewGun();gunMesh.position.y=-.5}
-$('ranuras').addEventListener('pointerdown',e=>{if(editing)return;const s=e.target.closest('[data-w]');if(!s)return;const w=+s.dataset.w;if(w===gi&&e.target.closest('.modo'))semi=!semi;else useSlot(w)});
+$('ranuras').addEventListener('pointerdown',e=>{if(editing)return;const s=e.target.closest('[data-w]');if(!s)return;const w=+s.dataset.w;if(w===gi&&e.target.closest('.modo'))togModo();else useSlot(w)});
 const ZNAMES=['N','NE','E','SE','S','SO','O','NO'];
 function compass(){const head=((-yaw*180/Math.PI)%360+360)%360;let h='';for(let a=Math.ceil((head-62)/15)*15;a<=head+62;a+=15){const n=(a%360+360)%360;h+=`<span style="left:${320+(a-head)*5}px"${n%45?'':' class="g"'}>${n%45?n:ZNAMES[n/45]}</span>`}$('brujula').innerHTML=h+'<b></b>'}
 const COL=['#a83a1c','#4d7a24','#5a1f78','#8a6a14'];
@@ -112,7 +114,7 @@ const eye=$('ojo');tap('ojo',e=>{freeLook=true;eye.classList.add('on')});for(con
 tap('camara',()=>{third=!third;say(third?'Cámara en tercera persona':'Cámara en primera persona')});
 tap('gesto',()=>{if(down||mine_())return;emoteWheel()});
 tap('inspeccionar',()=>{if(!down&&!reload){setAim(false);inspectT=2.4}});
-tap('modotiro',()=>{semi=!semi;say(semi?'Tiro a tiro':'Automático')});
+tap('modotiro',()=>togModo());
 tap('golpe',()=>{if(down||isZ(team)||mine_()||punchT>0)return;const m=guns[meleeW];punchT=.4;sfx('swipe');const f=new T.Vector3(-Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)),eyeP=new T.Vector3(pos.x,py+eyeH,pos.z);let best=null,bd=m.range;
  for(const o of foesOfMine()){const v=o.m.position.clone().setY(o.m.position.y+1.2).sub(eyeP),dist=v.length();if(dist<bd&&v.normalize().dot(f)>.5&&sees(eyeP,o.m.position.clone().setY(o.m.position.y+1.2))){best=o;bd=dist}}
  if(best){hitMark();hitTarget(best);sfx('hit',best.m.position,.9);spark(best.m.position.clone().setY(best.m.position.y+1.3),0xb02020,8);strike(best,m.dmg,{w:meleeW,hs:0,st:0,far:0,mel:1})}});

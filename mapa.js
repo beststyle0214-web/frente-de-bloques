@@ -96,7 +96,7 @@ function base(s){const X=(x)=>x,Z=z=>z; // dibuja la base del equipo en z>0 y se
 function island(){
  base(1);base(-1);
  // mar, playa y límite invisible
- const sea=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.MeshLambertMaterial({color:0x2c82b4}));sea.rotation.x=-Math.PI/2;sea.position.y=-1.6;scene.add(sea);
+ const sea=new T.Mesh(new T.PlaneGeometry(6000,6000),window.aguaMat?aguaMat({opacity:.95}):new T.MeshLambertMaterial({color:0x2c82b4}));sea.rotation.x=-Math.PI/2;sea.position.y=-1.6;scene.add(sea);
  const B=[];for(const sx of[-1,1]){B.push(['b',16,.3,2*WH+34,sx*(WH+9),-.55,0,0xe6d3a0,0,0,sx*.17],['b',16,.3,2*WH+34,0,-.55,sx*(WH+9),0xe6d3a0,sx*-.17,0,0].map((v,i)=>i===3?2*WH+34:i===1?16:v));}
  B.length=0;for(const sx of[-1,1]){B.push(['b',14,.3,2*WH+40,sx*(WH+8.5),-.6,0,0xe8d6a4,0,0,sx*.2],['b',2*WH+40,.3,14,0,-.6,sx*(WH+8.5),0xe8d6a4,-sx*.2,0,0],['b',6,.2,2*WH+44,sx*(WH+15),-1.1,0,0xc8b280,0,0,sx*.2],['b',2*WH+44,.2,6,0,-1.1,sx*(WH+15),0xc8b280,-sx*.2,0,0])}
  deco(B);
@@ -112,7 +112,7 @@ function island(){
  for(const s of[1,-1]){const side=x=>x>0?-1:1;
   const mosque=[-97,78];const mx=mosque[0]*s,mz=mosque[1]*s;ASSETS.mezquita.make(mx,mz);occ(mx+4,mz,26,14);
   // oasis
-  const ox=96*s,oz=80*s;deco([['b',17,.05,11,0,.02,0,0x3a9ac4],['b',19,.03,13,0,.01,0,0x9a8a58]],ox,0,oz);occ(ox,oz,20,14);for(let i=0;i<12;i++){const a=i/12*6.283;palm(ox+Math.cos(a)*11,oz+Math.sin(a)*8.2,.9+rnd()*.3)}
+  const ox=96*s,oz=80*s;deco([['b',17,.05,11,0,.02,0,0x3a9ac4],['b',19,.03,13,0,.01,0,0x9a8a58]],ox,0,oz);occ(ox,oz,20,14);for(let i=0;i<12;i++){const a=i/12*6.283;ASSETS.palmera.make(ox+Math.cos(a)*11,oz+Math.sin(a)*8.2)}
   for(const[cx,cz]of[[88,18],[106,18],[88,34],[106,34],[88,50],[106,50],[88,66],[106,66],[-88,18],[-106,18],[-88,34],[-106,34],[-88,50],[-106,50],[-88,66],[-106,66]]){const x=cx*s,z=cz*s,k=(Math.abs(cx)*7+cz*3)|0,[w,d]=[[10,12],[8,8],[10,8],[12,12]][k%4];if(taken(x,z,w+1,d+1,1))continue;
    if(k%3===0)ruin(x,z,Math.max(w,10),Math.max(d,10),side(cx));else house(x,z,w,d,1+(k%2),side(cx)*s,k);occ(x,z,w+1,d+1)}
   // depósito industrial y ruinas en las esquinas
@@ -251,10 +251,10 @@ function buildCustom(){
    i=k}}
  for(const L of chunks.values())deco(L.list,L.ox,0,L.oz);
  // fuera del mapa: suelo o mar, y muros invisibles
- const out=new T.Mesh(new T.PlaneGeometry(6000,6000),new T.MeshLambertMaterial({color:e.edge==='mar'?0x2c82b4:shade(GPAL[G[0]||0],.9)}));out.rotation.x=-Math.PI/2;out.position.y=e.edge==='mar'?-1.6:-.08;scene.add(out);
+ const out=new T.Mesh(new T.PlaneGeometry(6000,6000),(e.edge==='mar'&&window.aguaMat)?aguaMat({opacity:.95}):new T.MeshLambertMaterial({color:e.edge==='mar'?0x2c82b4:shade(GPAL[G[0]||0],.9)}));out.rotation.x=-Math.PI/2;out.position.y=e.edge==='mar'?-1.6:-.08;scene.add(out);
  for(const[x,z,w,d]of[[-W-2,0,1,2*W+6],[W+2,0,1,2*W+6],[0,-W-2,2*W+6,1],[0,W+2,2*W+6,1]])hit(x,z,w,30,d);
  // agua: un plano azul que cubre los puntos bajos (ríos, lagos, cráteres)
- if(e.wl!==undefined&&e.wl!==null){const wt=new T.Mesh(new T.PlaneGeometry(2*W+4,2*W+4),new T.MeshLambertMaterial({color:0x3f86b8,transparent:true,opacity:.72,depthWrite:false}));wt.rotation.x=-Math.PI/2;wt.position.y=e.wl;scene.add(wt)}
+ if(e.wl!==undefined&&e.wl!==null){const wt=new T.Mesh(new T.PlaneGeometry(2*W+4,2*W+4),(window.aguaMat?aguaMat({opacity:.7,shallow:0x4aa8c8}):new T.MeshLambertMaterial({color:0x3f86b8,transparent:true,opacity:.72,depthWrite:false})));wt.rotation.x=-Math.PI/2;wt.position.y=e.wl;scene.add(wt)}
  // edificios y objetos
  if(!EDIT3D){for(const[x,z,w,d,f,side,t]of CM.b||[]){const y=cmHeight(x,z);lifted(y,()=>house(x,z,w,d,f,side,t))}
  for(const[k,x,z,r]of CM.o||[]){const a=ASSETS[k];if(!a)continue;const y=cmHeight(x,z);lifted(y,()=>a.make(x,z,r||0))}}
@@ -278,7 +278,7 @@ const RMS=1.5;
 glbAsset('rm_pueblo','Pueblo Mini Royale (estructuras)','royale_mini',{s:RMS,dy:n=>{const b=GLBM.bb(n);return -.3-(.2-b[1])*RMS}},(x,z,r,dy)=>{const b=GLBM.bb('royale_mini'),cs=GLBM.col('royale_mini');if(!cs)return;const cxm=(b[0]+b[3])/2,czm=(b[2]+b[5])/2,sh=-.3-(.2-b[1])*RMS;
  (window.NOGRASS=window.NOGRASS||[]).push([x-(b[3]-b[0])/2*RMS-2,z-(b[5]-b[2])/2*RMS-2,x+(b[3]-b[0])/2*RMS+2,z+(b[5]-b[2])/2*RMS+2]);   // sin hierba sobre el suelo del pueblo
  for(const[cx,cz,w,top,d,mn]of cs){let px=(cx-cxm)*RMS,pz=(cz-czm)*RMS,ww=w*RMS,dd=d*RMS;if(r){[px,pz,ww,dd]=[pz,-px,dd,ww]}
-  const t=(top-b[1])*RMS+sh,y0=mn>1.2?(mn-b[1])*RMS+sh:0;caja(x+px,z+pz,ww,Math.max(t,1),dd,Math.max(0,y0),dy)}});
+  const t=(top-b[1])*RMS+sh,y0=mn>1.2?(mn-b[1])*RMS+sh:0;caja(x+px,z+pz,ww,Math.max(t,.2),dd,Math.max(0,y0),dy)}});
 glbAsset('cofre_botin','Cofre de botín (cerrado)','cofre',{only:['polySurface1_','polySurface19'],h:.9},(x,z,r,dy)=>caja(x,z,r?.7:1.1,.9,r?1.1:.7,0,dy));
 glbAsset('cofre_abierto','Cofre de botín (abierto)','cofre',{only:['polySurface20','polySurface21'],h:1.3},(x,z,r,dy)=>caja(x,z,r?.7:1.1,.9,r?1.1:.7,0,dy));
 glbAsset('caja_suministro','Caja de suministros (lanzada del cielo)','airdrop',{h:1.8},(x,z,r,dy)=>caja(x,z,1.8,1.7,1.8,0,dy));
@@ -287,4 +287,5 @@ glbAsset('mochila_nivel2','Mochila grande (nivel 2)','mochila2',{h:.8},null);
 glbAsset('paracaidas_deco','Paracaídas','paracaidas',{w:6},null);
 glbAsset('ropa_tactica','Ropa táctica (percha)','ropa',{h:1.7},null);
 }
+if(window.NATUR)NATUR();   // ENTREGA 94: vegetación con modelos nuevos, cada una solo en su suelo
 if(CM)buildCustom();else{island();cleanHouses()}

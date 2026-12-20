@@ -828,3 +828,74 @@ Probado en PC (Isla, Alcatraz, Mini Royale; conquista, dm, royale, zombis) sin e
   Los demás jugadores te ven con tu skin (el código de aspecto ahora tiene 14 cifras).
 - BOTE: pendiente. No encontré ningún archivo de bote entre lo que enviaste; cuando lo reenvíes lo hago (necesita agua/flotar).
 Probado en PC: munición (daños con placa), colores de uniforme y accesorios vistos de espalda. Falta: probar en el teléfono y ver los accesorios de frente.
+
+==================== ENTREGA 93 ====================
+- SONIDO (audio.js, lobby.js, ordenes.js, arreglos4.js): causas probables de que se fuera el sonido y sonara distorsionado:
+  (1) la mezcla sumaba todo y saturaba: ahora volumen general 0,6, compresor suave y limitador final;
+  (2) el sonido 3D "HRTF" es muy pesado para el teléfono: ahora usa uno ligero (equalpower) y menos voces a la vez (máx. 30, lejanas 14);
+  (3) el eco era muy largo: más corto; (4) había hasta 4 sistemas de audio abiertos a la vez (micrófono, voz, etc.): ahora comparten uno solo;
+  (5) el audio se crea con "latencyHint playback" (menos cortes/ruido en teléfonos modestos).
+  NO pude escuchar el resultado en un teléfono real: hay que probarlo. Si sigue sonando mal, dime cuándo (disparos, explosiones, con micrófono...).
+- MIRAS: punto rojo y holográfica ahora son miras de verdad (marco, cristal y punto/retícula que brilla) y al apuntar usas ese punto en el centro.
+  Las de 4x y 8x siguen con el lente de aumento.
+- CARGADORES: el cargador original del arma se reemplaza (Ampliado = más largo, Rápido = color distinto, Tambor = tambor redondo).
+  Solo en los modelos donde pude detectar bien el cargador (fusiles AK/M4 y un subfusil); en los demás modelos cambian las estadísticas pero no el dibujo.
+- MUNICIÓN: ahora se elige en ADITAMENTOS del arma (pieza "Munición"), como en Call of Duty. Ya no se cambia tocando el icono del arma.
+  Cuenta como una de las piezas (máx. 5 piezas por arma).
+- PISTOLAS: salen tiro a tiro, pero con el botón de modo (el mismo de siempre) pasan a AUTOMÁTICO y siguen siendo pistolas.
+- ELEGIR PERSONAJE (pre-partida): las 6 clases caben en pantalla (antes las fotos gigantes dejaban elegir solo 3).
+- AGUA (agua.js): olas que se mueven, reflejo del cielo, brillo del sol y niebla; en mar, bordes de mapa y ríos/lagos/charcos del editor.
+- APARICIÓN: arreglado un error que dejaba aparecer jugadores/bots dentro del agua en mapas personalizados (Alcatraz, Mini Royale).
+- ESCALERAS: Alcatraz: los edificios de 3 pisos ahora tienen escalera hasta el 3.er piso (2.ª puerta). Mini Royale: los hangares ahora tienen
+  piso y escalera caminable hasta el altillo (probado subiendo con el motor real). Las casas pequeñas y otros edificios grandes de Mini Royale
+  no los pude comprobar uno por uno.
+- APUNTADO ESTILO COD MOBILE: mira exacta al centro, arma centrada y más grande. El modo un toque / mantener se elige en Ajustes (ya existía).
+Probado en PC. Falta: probar en teléfono (sonido, miras, apuntado, agua, escaleras).
+
+==================== ENTREGA 94 ====================
+- AVISO DE IMPACTOS (como Call of Duty): al recibir daño aparece una cuña roja en el borde de la pantalla
+  apuntando hacia donde está el enemigo; gira contigo y dura 1,6 s. (impactos.js)
+- PANTALLA ROJA: con salud baja la pantalla se va poniendo roja poco a poco (se quitó el efecto opaco/borroso).
+  Si pasan 4 s sin recibir daño, el rojo se quita y recuperas hasta 30 de salud.
+- Al apuntar (mira de hierro / mira equipada) se oculta la mira de cadera.
+- BATTLE ROYALE: el botón "Saltar del helicóptero" y los carteles ya no salen durante la pantalla de carga.
+- CARGA: ahora primero sale solo el icono del juego animado con 3 puntos saltando y luego la carga normal con barra.
+- AJUSTES reordenados: Gráficos · Audio (volumen, música, voces, radio, órdenes por voz) · Sensibilidad ·
+  Controles (apuntado, botones, vibración, mira, Editar HUD) · Juego (misiones, IA, zombis, refugio) · Cuenta.
+  "Restablecer opciones" y "Salir al lobby" quedan al final, fuera de las pestañas.
+- PENDIENTE (entrega siguiente): zombis nuevos, assets de naturaleza, lancha y Guardián del Oasis.
+
+--- ENTREGA 94 (parte 2: assets nuevos) ---
+- VEGETACIÓN NUEVA (naturaleza.js, royale.js): hierba, flores, arbustos con bayas, pinos, troncos y vallas del paquete
+  "low poly nature"; palmeras, cactus, matorral seco y rocas rojas del "Guardián del Oasis".
+  REGLA: cada cosa solo sale en su suelo. Hierba verde, flores, pinos y arbustos con bayas → solo sobre suelo de hierba.
+  Palmeras, cactus, matorral seco y rocas rojas → solo sobre arena, tierra o arcilla. Nada sobre cemento, asfalto, agua o nieve.
+  La hierba que rodea al jugador ya no pone flores en la arena (sale matorral seco).
+- NUEVOS en "Crea tu mapa": Tocón, Cartel de madera, Leña y piedras, Matorral seco, Roca roja, Palmera de oasis,
+  Cactus grande, Arbusto con bayas (y Lancha en Vehículos).
+- ZOMBIS NUEVOS (zombis3d.js): 10 zombis distintos con esqueleto. El paquete trae UNA sola animación (ciclo de 2,3 s);
+  se reproduce lenta quieto y más rápida al correr. Mientras carga el modelo se ve el zombi viejo.
+- LANCHA PATRULLERA (lancha.js): vehículo de 4 asientos que solo navega sobre agua (no sube a la orilla). Aparece en
+  Alcatraz y Mini Royale; si un mapa no tiene agua no aparece. El asiento 2 (proa) es de artillero con ametralladora.
+- NO usado: el paquete no trae calles, casas ni aceras.
+- ZOMBIS (animación propia): ahora tienen 3 estados: quieto (balanceo suave), caminar/correr (las piernas se mueven según la
+  velocidad) y atacar (la arremetida del paquete cuando hay alguien a menos de 2,3 m).
+
+==================== ENTREGA 95 — "Que se sienta una guerra" (guerra.js) ====================
+- SUPRESIÓN: cuando pasan balas enemigas cerca de ti la pantalla se oscurece en los bordes, se oye el zumbido de bala
+  y la vista tiembla un poco. Tus disparos también suprimen a los bots (fallan más y apuntan peor 1,8 s).
+- PENETRACIÓN: las balas atraviesan madera y puertas (daño 60 %), y chapa/muros finos con munición perforante
+  (daño 55-75 %). Paredes gruesas o duras no se atraviesan.
+- EXPLOSIONES: a menos de 14 m te ensordecen (el sonido baja y suena un pitido que se apaga), la pantalla se oscurece y
+  a menos de 9 m la onda de choque te empuja.
+- HERIDO DE GRAVEDAD: con menos de 30 de salud no puedes correr.
+- PARTE DE BAJAS: al morir sale "TE ELIMINÓ <nombre> · arma · distancia" y la cámara gira hacia quien te mató.
+- BOTS: cada bot tiene puntería y agresividad distintas; si varios ven al enemigo, uno cubre con fuego y otro lo rodea.
+- AMBIENTE: disparos y explosiones lejanas cada 7-19 s y 3 columnas de humo en el horizonte.
+- VEHÍCULOS: humo cuando están dañados y fuego por debajo del 25 %; los destruidos humean hasta reaparecer.
+  Se inclinan con el terreno, al acelerar y al girar. ZOOM con retícula en torretas y armas de vehículo: toca el botón
+  "Torreta" cuando ya estás en el puesto de tiro (no se añadió botón nuevo).
+- RENDIMIENTO: con "Mostrar fotogramas (FPS)" activado ahora salen también los dibujos y miles de triángulos por
+  fotograma. Los zombis lejanos se animan menos seguido.
+- NO HECHO todavía (honesto): destrucción de paredes/cristales con balas, misiles guiados, daño por partes con cojera
+  de piernas, bots que curan o reviven, aviones que pasan, pasos con dirección. Quedan en la lista.

@@ -109,7 +109,7 @@ function shop(){const c=openPanel('Tienda');el('h3','','Tienes '+S.coins+' Mole'
  for(const[type,title]of[['vest','Chalecos de placas'],['melee','Armas cuerpo a cuerpo'],['glove','Guantes'],['watch','Relojes'],['band','Pulseras'],['sleeve','Mangas']]){el('h3','',title,c);const g=el('div','tarjetas',undefined,c);
   for(const[t,i,n,price]of SHOP.filter(s=>s[0]===type)){const key=t+i,own=!price||S.owned[key],using=S.cos[t]===i,k=el('div','tarjeta',undefined,g);el('b','',n,k);el('small','',t==='vest'?`Aguanta ${VESTS[i].hp} de daño${price?' · '+price+' Mole':''}`:t==='melee'?`Daño ${MELEE[i].dmg} · alcance ${MELEE[i].range} m`:price?price+' Mole':'Gratis',k);
    const b=el('button','chip'+(using?' on':own?' verde':S.coins<price?' lock':''),using?'En uso':own?'Usar':'Comprar · '+price,k);b.onclick=()=>{if(!own){if(S.coins<price)return;S.coins-=price;S.owned[key]=1}S.cos[t]=i;save();wallet();const y=$('pcuerpo').scrollTop;shop();$('pcuerpo').scrollTop=y}}}}
-function start(wifi){myName=S.name;pref=S.team;const A=window.AudioContext||window.webkitAudioContext;if(A&&!ac){ac=new A();ac.resume();audioInit()}document.documentElement.requestFullscreen?.().catch(()=>{});
+function start(wifi){myName=S.name;pref=S.team;const A=window.AudioContext||window.webkitAudioContext;if(A&&!ac){try{ac=new A({latencyHint:'playback'})}catch(e){ac=new A()}ac.resume();audioInit()}document.documentElement.requestFullscreen?.().catch(()=>{});
  if(wifi&&location.protocol!=='file:')connect();else{online=false;isHost=true;id=0;newMatch()}}
 $('practica').onclick=()=>start(false);$('jugar').onclick=()=>start(true);$('bmodo').onclick=$('ajustes').onclick=modePanel;$('btienda').onclick=shop;
 $('bsoldado').onclick=()=>{pick((next+1)%classes.length);soldierButton()};

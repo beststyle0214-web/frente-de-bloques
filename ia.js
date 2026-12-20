@@ -73,7 +73,7 @@ function updateBots(dt){fieldT-=dt;if(!nav||(fieldT<=0&&fieldDirty)){fieldT=5;fi
    else if(b.plan==='flanco')sidestep(b,Math.cos(face)*3.2*b.side-Math.sin(face)*2.4,-Math.sin(face)*3.2*b.side-Math.cos(face)*2.4,dt);
    else if(b.plan==='lado')sidestep(b,Math.cos(face)*2.6*b.side,-Math.sin(face)*2.6*b.side,dt);else if(b.plan==='avanzar')sidestep(b,-Math.sin(face)*4,-Math.cos(face)*4,dt);else crouch=1;
    if(b.plan!=='huir')b.m.rotation.y=face;
-   if(b.cool<=0&&!(b.plan==='cubrir'&&crouch)&&!(b.plan==='asomar'&&b.pk&&b.pk.ph===0&&crouch)){b.cool=.6+Math.random()*.8;b.shot=performance.now();remoteTracer(p,face);window.NT=b.t;sfxGun(guns[botW(b)]||guns[0],p);window.NT=undefined;send({t:'tirobot',i:b.id,w:botW(b)});if(Math.random()<Math.max(.22,.66-d/80)*(crouch?1.15:1)*DIFH[dif()])attack(b,f,isZ(f.t)?26:15,{})}}
+   if(b.cool<=0&&!(b.plan==='cubrir'&&crouch)&&!(b.plan==='asomar'&&b.pk&&b.pk.ph===0&&crouch)){b.cool=.6+Math.random()*.8;b.shot=performance.now();remoteTracer(p,face);window.NT=b.t;sfxGun(guns[botW(b)]||guns[0],p);window.NT=undefined;send({t:'tirobot',i:b.id,w:botW(b)});if(Math.random()<Math.max(.22,.66-d/80)*(crouch?1.15:1)*DIFH[dif()]*(window.botSkill?botSkill(b):1))attack(b,f,isZ(f.t)?26:15,{})}}
   else if(mode==='zombis'){if(b.hide===undefined)b.hide=n%hideF.length;if(!follow(b,hideF[b.hide],5.6,dt)){crouch=1;b.m.rotation.y+=Math.sin(performance.now()/800+n)*dt;b.wait=(b.wait||0)+dt;if(b.wait>25){b.wait=0;b.hide=(Math.random()*hideF.length)|0}}}
   else if(b.ord&&(()=>{const r=ordStep(b,dt);if(r<0)return false;crouch=r;return true})()){}
   else if(botInvestigate(b,dt)){crouch=b.invCrouch||0}

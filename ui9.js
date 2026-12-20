@@ -70,7 +70,7 @@ const q=sel=>hd.querySelector(sel);
 
 // toques en la barra
 hd.querySelectorAll('.sk').forEach(b=>b.addEventListener('pointerdown',e=>{if(typeof editing!=='undefined'&&editing||!playing)return;e.stopPropagation();apCall(b.dataset.k)}));
-q('.cw').addEventListener('pointerdown',e=>{if(!playing||down)return;const g=guns[gi];if(g.melee)return;semi=!semi;say(semi?'Tiro a tiro':'Automático')});
+q('.cw').addEventListener('pointerdown',e=>{if(!playing||down)return;const g=guns[gi];if(g.melee)return;togModo()});
 q('.ps').addEventListener('pointerdown',e=>{if(!playing)return;const l=slotList().filter(w=>w!==gi&&!guns[w].melee);if(l.length)useSlot(l[0])});
 // ---------- bajas ----------
 const kf=q('.kf');const feed=(h,c)=>{const d=document.createElement('div');d.innerHTML=h;if(c)d.className=c;kf.appendChild(d);while(kf.children.length>4)kf.removeChild(kf.firstChild);setTimeout(()=>d.remove(),3000)};

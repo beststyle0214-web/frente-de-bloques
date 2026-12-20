@@ -10,7 +10,7 @@ try{const d=JSON.parse(localStorage.getItem('frente')||'{}');for(const k in S){i
 function save(){try{localStorage.setItem('frente',JSON.stringify(S))}catch(e){}}
 const level=()=>1+Math.floor(Math.sqrt(S.stats.xp/300));
 // nombre, categoría, daño, disparos/min, cargador, dispersión, retroceso, recarga s, alcance m, movilidad, apuntado s, guardamano, cañón, cargador, bullpup, color de madera
-const forcedSemi=g=>g.cat===5||g.cat===4||g.cat===8||(g.cat===7&&g.rate>.6)||(g.cat===6&&g.rate>=.15);
+const forcedSemi=g=>g.cat===5||g.cat===4||g.cat===8||(g.cat===7&&g.rate>.6)||(g.cat===6&&g.rate>=.15&&!window.pistolAuto);
 const CATS=['Fusil de asalto','Carabina','Subfusil','Ametralladora','Tirador designado','Precisión','Pistola','Escopeta','Lanzacohetes'];
 const W=(n,cat,dmg,rpm,mag,spread,kick,rl,range,mob,ads,hg,bar,clip,bull,wood)=>({n,cat,dmg,rate:60/rpm,mag,spread,kick,rl,range,mob,ads,hg,bar,clip,bull,wood,hip:[.035,.028,.018,.07,.055,.09,.02,.05,.03][cat],launcher:cat===8,snipe:cat===5,pistol:cat===6});
 const WEAPONS=[

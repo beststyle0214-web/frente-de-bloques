@@ -37,7 +37,7 @@ window.__fire=fire;window.__fires=fires;let ft=0;setInterval(()=>{try{ft+=.1;for
 // ---------- hordas errantes y voz de amigos que oyen los zombis ----------
 setInterval(()=>{try{if(!live()||!ZM()||!isHost||!S.opt.zsense&&S.opt.zsense!==undefined)return;const a=R()*6.28,d=55+R()*45,x=pos.x+Math.cos(a)*d,z=pos.z+Math.sin(a)*d;noise(x,py,z,48,0);AIW.horda++}catch(e){}},40000);
 let vc=null;const AN=new Map();
-setInterval(()=>{try{if(!live()||!ZM()||S.opt.micsense===false)return;for(const [pid,p] of peers){if(!p.audio||!p.audio.srcObject)continue;let a=AN.get(pid);if(!a||a.s!==p.audio.srcObject){vc=vc||new(window.AudioContext||window.webkitAudioContext)();const an=vc.createAnalyser();an.fftSize=256;try{vc.createMediaStreamSource(p.audio.srcObject).connect(an)}catch(e){continue}a={an,s:p.audio.srcObject,buf:new Uint8Array(128)};AN.set(pid,a)}
+setInterval(()=>{try{if(!live()||!ZM()||S.opt.micsense===false)return;for(const [pid,p] of peers){if(!p.audio||!p.audio.srcObject)continue;let a=AN.get(pid);if(!a||a.s!==p.audio.srcObject){vc=vc||((typeof ac!=='undefined'&&ac)||new(window.AudioContext||window.webkitAudioContext)());const an=vc.createAnalyser();an.fftSize=256;try{vc.createMediaStreamSource(p.audio.srcObject).connect(an)}catch(e){continue}a={an,s:p.audio.srcObject,buf:new Uint8Array(128)};AN.set(pid,a)}
   a.an.getByteTimeDomainData(a.buf);let m=0;for(const v of a.buf)m=Math.max(m,Math.abs(v-128));m/=128;const o=others.get(pid);
   if(m>.18&&o&&o.m){noise(o.m.position.x,o.m.position.y,o.m.position.z,m>.5?60:m>.3?32:14,0);AIW.voz++}}}catch(e){}},500);
 
@@ -54,7 +54,7 @@ setInterval(()=>{try{if(!live()||down||!(flashlight.intensity>0)||!ZM()){sh.visi
 // ---------- voz con tono según la situación y efecto de radio ----------
 if(window.speechSynthesis){const sp=speechSynthesis.speak.bind(speechSynthesis);let ac2=null;
  speechSynthesis.speak=function(u){try{const st=DIR&&DIR.stress||0,low=hp<35;if(low){u.pitch=Math.min(2,u.pitch*1.25);u.rate=Math.min(1.6,u.rate*1.2)}else if(st>.6){u.rate=Math.min(1.6,u.rate*1.15);u.volume=Math.min(1,u.volume*1.2)}else if(st<.2){u.rate*=.95}
-  ac2=ac2||new(window.AudioContext||window.webkitAudioContext)();const n=ac2.createBuffer(1,ac2.sampleRate*.12,ac2.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*.25*(1-i/d.length);const s=ac2.createBufferSource(),g=ac2.createGain(),f=ac2.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;g.gain.value=.5*(u.volume||1);s.buffer=n;s.connect(f);f.connect(g);g.connect(ac2.destination);s.start()}catch(e){}return sp(u)}}
+  ac2=ac2||((typeof ac!=='undefined'&&ac)||new(window.AudioContext||window.webkitAudioContext)());const n=ac2.createBuffer(1,ac2.sampleRate*.12,ac2.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*.25*(1-i/d.length);const s=ac2.createBufferSource(),g=ac2.createGain(),f=ac2.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;g.gain.value=.5*(u.volume||1);s.buffer=n;s.connect(f);f.connect(g);g.connect(ac2.destination);s.start()}catch(e){}return sp(u)}}
 
 // ---------- refugio con defensores (opción en Opciones > bots) ----------
 function refugio(){try{if(!S.opt.refu||!isHost||!['conquista','colina','puntos'].includes(mode)||!zones||zones.length<2)return;const z=zones[1],def=bots.filter(b=>b.t!==team&&!isZ(b.t)&&!b.down);if(!def.length)return;if(!nav)buildFields();AIW.refu++;

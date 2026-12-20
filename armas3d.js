@@ -64,31 +64,51 @@ function addAcc(m,sk,a,name,w){const I=sk.info;if(!ACC||!I)return;const s=name.s
   if(bj===3)add(accMesh('Bipod',s,.8,0,I.under+.02,I.mz*.55+zf*.45))}
  // linterna / láser
  const lz=a.laser|0;let lampZ=null;if(lz&&!pist){const zF=I.mz+.17;add(accMesh('Flashlight',s,1.1,.034,I.bore-.026,zF));lampZ=[.034,I.bore-.01,zF-.25*s*1.1]}
- // cargador
- const cg=a.carg|0;if(cg&&I.mag&&!pist){const mm=new THREE.MeshLambertMaterial({color:cg===3?0x6a5a30:0x16171a});let o;
-  if(cg===1){o=new THREE.Mesh(new THREE.BoxGeometry(.03,.075,.045),mm);o.position.set(0,I.mag.y-.012,I.mag.z)}
-  else if(cg===2){o=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,.06,14),mm);o.rotation.z=Math.PI/2;o.position.set(0,I.mag.y-.03,I.mag.z)}
-  else{o=new THREE.Mesh(new THREE.BoxGeometry(.03,.14,.04),mm);o.position.set(0,I.mag.y+.03,I.mag.z-.04)}
-  o.name='acc';m.add(o)}
+ // cargador: el original se alarga/pinta/quita en variantApply; aquí solo el tambor (cilindro pegado bajo el arma)
+ const cg=a.carg|0;if(cg===2&&I.mag&&!pist&&MAGOK.has(name)){const mm=new THREE.MeshLambertMaterial({color:0x1b1c1f}),zc=I.mag.z+(I.bore-.1-I.mag.y)*.28;
+  const d=new THREE.Mesh(new THREE.CylinderGeometry(.062,.062,.058,16),mm);d.rotation.z=Math.PI/2;d.position.set(0,I.bore-.115,zc);d.name='acc';m.add(d);
+  const n=new THREE.Mesh(new THREE.BoxGeometry(.034,.05,.05),mm);n.position.set(0,I.bore-.06,zc);n.name='acc';m.add(n)}
  // culata pesada
  if((a.culata|0)===2&&!pist&&!/Bullpup/.test(name))add(accMesh('Stock',s,.7,0,I.bore-.01,I.back-.02));
  // luz del láser: mover al nuevo accesorio
  const lamp=m.children.find(o=>o.material&&o.material.isMeshBasicMaterial&&o.geometry&&o.geometry.type==='SphereGeometry'&&o.geometry.parameters.radius>.005);if(lamp){if(lampZ)lamp.position.set(...lampZ);else lamp.visible=false}
  return mz}
 
+
+// ---- cargador original: se detectan sus triángulos (inclinado hacia adelante abajo) para poder alargarlo, pintarlo o quitarlo ----
+const MAGOK=new Set(['AssaultRifle2_1','AssaultRifle_2','AssaultRifle_4','AssaultRifle_5','AssaultRifle2_2','SubmachineGun_4']); // modelos donde el cargador se detecta bien
+function esMag(I,gr,cx,cy,cz){if(!I.mag||I.pistol)return false;const bz=I.mag.z,my=I.mag.y,k=window.MAGK===undefined?.28:window.MAGK,top=I.bore-(window.MAGT===undefined?.05:window.MAGT);
+ if(cy>top||cy<my-.01)return false;const zc=bz+(cy-my)*k;return Math.abs(cz-zc)<(window.MAGW===undefined?.042:window.MAGW)&&Math.abs(cz-gr[2])>.035}
+
+// ---- miras de punto rojo y holográfica: base + marco con cristal transparente y un punto/retícula que brilla (no se oculta al apuntar) ----
+function dotSight(holo,ry){const g=new THREE.Group();g.name='dot';const dk=new THREE.MeshLambertMaterial({color:0x17181b});
+ const box=(w,h,l,x,y,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(w,h,l),dk);b.position.set(x,y,z);g.add(b);return b};
+ const cy=ry+(holo?.052:.04),hw=holo?.026:.02,hh=holo?.028:.02;
+ box(holo?.05:.04,.014,holo?.11:.07,0,ry+.007,0);                       // base sobre el riel
+ box(.005,hh*2+.01,holo?.07:.05,-hw-.003,cy,holo?.02:.0);box(.005,hh*2+.01,holo?.07:.05,hw+.003,cy,holo?.02:.0); // lados del marco
+ box(hw*2+.012,.007,.02,0,cy+hh+.004,holo?.03:.0);                       // techo del marco
+ if(holo){box(.05,.012,.04,0,ry+.02,-.035)}                              // caja delantera de la holográfica
+ const gl=new THREE.Mesh(new THREE.PlaneGeometry(hw*2,hh*2),new THREE.MeshBasicMaterial({color:0x9cc8ff,transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide}));gl.position.set(0,cy,holo?.03:0);g.add(gl);
+ const red=new THREE.MeshBasicMaterial({color:holo?0xffe14a:0xff2a2a,depthTest:false,transparent:true,opacity:.95});
+ const dt=new THREE.Mesh(new THREE.CircleGeometry(holo?.0028:.0042,12),red);dt.position.set(0,cy,holo?.03:0);dt.renderOrder=20;g.add(dt);
+ if(holo){const rg=new THREE.Mesh(new THREE.RingGeometry(.0125,.0145,28),red);rg.position.set(0,cy,.03);rg.renderOrder=20;g.add(rg)}
+ else{const hl=new THREE.Mesh(new THREE.CircleGeometry(.009,14),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,opacity:.22,depthTest:false}));hl.position.set(0,cy,0);hl.renderOrder=19;g.add(hl)}
+ return g}
 // ---- variantes del cuerpo del arma: cañón corto/largo/pesado, culata ligera o sin culata, color de empuñadura ----
 const VG=new Map(),AGC={1:0x6a4a2a,2:0x4a5a78};
-function variantApply(sk,name,a){const I=sk.info;sk.extra=[];if(!I||I.pistol||!sk.grip)return;const can=a.canon|0,cu=a.culata|0,ag=a.agarre|0,bull=/Bullpup/.test(name);
+function variantApply(sk,name,a){const I=sk.info;sk.extra=[];if(!I||I.pistol||!sk.grip)return;const can=a.canon|0,cu=a.culata|0,ag=a.agarre|0,cg=a.carg|0,bull=/Bullpup/.test(name),doMag=(cg>0||window.__magDbg)&&!!I.mag&&MAGOK.has(name);
  const cutLen=can===2?Math.max(0,Math.min(.12,-.36-I.mz+0)):0,doStock=(cu===1||cu===3)&&!bull,zr=Math.min(sk.grip.r[2]+.07,I.back-.12),doGrip=ag>0;
  const cutOn=cutLen>.03;if(can===1){sk.extra.push({t:'bar',r:.011,len:.12,col:0x2a2c30});sk.muzzle-=.12;sk.info={...I,mz:I.mz-.12}}
  if(can===3)sk.extra.push({t:'bar',r:.017,len:.2,col:0x1b1c1f,off:.1});
  if(cutOn){sk.muzzle+=cutLen;sk.info={...(sk.info||I),mz:I.mz+cutLen}}
- if(!(cutOn||doStock||doGrip))return;
- const key=name+'|'+(cutOn?cutLen:0)+'|'+(doStock?cu:0)+'|'+(doGrip?ag:0),hit=VG.get(key);if(hit){sk.mesh.geometry=hit;return}
+ if(!(cutOn||doStock||doGrip||doMag))return;
+ const key=name+'|'+(cutOn?cutLen:0)+'|'+(doStock?cu:0)+'|'+(doGrip?ag:0)+'|'+(doMag?cg+(window.__magDbg||''):0),hit=VG.get(key);if(hit){sk.mesh.geometry=hit;return}
  const g0=sk.mesh.geometry,P=g0.attributes.position.array,C=g0.attributes.color.array,nT=P.length/9,P2=[],C2=[],gc=new THREE.Color(AGC[ag]||0),gr=sk.grip.r;
  for(let t=0;t<nT;t++){const o=t*9,cz=(P[o+2]+P[o+5]+P[o+8])/3;
+  const cy3=(P[o+1]+P[o+4]+P[o+7])/3,cx3=(P[o]+P[o+3]+P[o+6])/3,mag=doMag&&esMag(I,sk.grip.r,cx3,cy3,cz);if(mag&&cg===2)continue;
   if(cutOn&&cz<I.mz+cutLen)continue;if(doStock&&cu===3&&(cz>zr||Math.max(P[o+2],P[o+5],P[o+8])>zr+.03))continue;
   for(let v=0;v<3;v++){const q=o+v*3;let x=P[q],y=P[q+1],z=P[q+2],r=C[q],g=C[q+1],b=C[q+2];
+   if(mag){if(window.__magDbg){r=1;g=0;b=0}else if(cg===1){y-=Math.max(0,(I.bore-.05-y))*.55+.0;z+=(I.mag.y-y)*0}else if(cg===3){r=.5;g=.4;b=.2}}
    if(doStock&&cu===1&&z>zr){const k=Math.min(1,(z-zr)/.04),f=1-.45*k;y=I.bore+(y-I.bore)*f;x*=f}
    if(doGrip&&Math.abs(z-gr[2])<.045&&y<gr[1]+.02&&y>gr[1]-.2){r=gc.r;g=gc.g;b=gc.b}
    P2.push(x,y,z);C2.push(r,g,b)}}
@@ -103,9 +123,10 @@ sk.mesh.name='skin';m.add(sk.mesh);for(const e of sk.extra||[]){const c=new THRE
  const mira=a.mira|0;if(mira>=1&&!SCOPED.has(name)&&!(w&&w.pistol)){const sy=sk.sight;const mm=new THREE.MeshLambertMaterial({color:0x16171a});
   if(mira>=3&&ACC&&sk.info&&!sk.info.pistol){const I=sk.info,o=accMesh(mira===4?'Scope_3':'Scope_2',.19,.85,0,I.rail-.004,I.back-.42*I.len);if(o){o.name='optic';m.add(o);sk.sight=I.rail+.04}}
   else if(mira>=3){const len=mira===4?.24:.14,c=new THREE.Mesh(new THREE.CylinderGeometry(.028,.028,len,8),mm);c.rotation.x=Math.PI/2;c.name='optic';c.position.set(0,sy+.04,0);m.add(c);sk.sight=sy+.04}
+  else if(sk.info&&!sk.info.pistol){const I=sk.info,ry=I.rail-.004,o=dotSight(mira===2,ry);o.position.z=I.back-.4*I.len;m.add(o);sk.sight=ry+(mira===2?.052:.04)}
   else{const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.08),mm);b.name='optic';b.position.set(0,sy+.028,0);m.add(b);sk.sight=sy+.04}}
  if((a.camo|0)>0&&typeof CAMO!=='undefined'&&CAMO[a.camo|0]!==undefined){const c=new THREE.Color(CAMO[a.camo|0]),mx=Math.max(c.r,c.g,c.b,.01);c.multiplyScalar(1.15/mx);m.traverse(o=>{if(o.isMesh&&o.material===MAT){o.material=MAT.clone();o.material.color.copy(c)}})}
- m.userData={muzzle:mz,sight:sk.sight};return m};
+ m.userData={muzzle:mz,sight:sk.sight,dot:(mira===1||mira===2)&&!!(sk.info&&!sk.info.pistol)&&!SCOPED.has(name)};return m};
 // cargar modelos
 fetch('modelos/armas/armas.json').then(r=>r.json()).then(man=>{Object.assign(MAN,man);const names=[...new Set(Object.values(MAP))];return Promise.all(names.map(n=>fetch('modelos/armas/'+n+'.bin').then(r=>r.arrayBuffer()).then(b=>{DAT[n]=b})))}).then(()=>{loaded=true;if(typeof thumbs!=='undefined'&&thumbs.clear)thumbs.clear()}).catch(e=>console.warn('armas3d',e));
 window.ARMAS3D={MAP,build,ready:()=>loaded};

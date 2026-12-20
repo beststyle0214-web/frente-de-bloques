@@ -8,7 +8,7 @@ let lastT=-1,stuck=0;
 setInterval(()=>{try{if(!ac||!aReady)return;if(ac.state!=='running'){wake();return}
  if(ac.currentTime===lastT){if(++stuck>=3){stuck=0;ac.suspend().then(()=>ac.resume()).catch(()=>{})}}else stuck=0;lastT=ac.currentTime;
  // el volumen general nunca debe quedar en 0 por error
- if(aMaster&&aMaster.gain.value<.5)aMaster.gain.value=1}catch(e){}},1500);
+ if(aMaster&&aMaster.gain.value<.3&&!(window.SORDO>performance.now()))aMaster.gain.value=.6}catch(e){}},1500);
 // ---------- MIRAS: el cuerpo de la mira se oculta al apuntar para no tapar la pantalla ----------
 let cv=null,opt=[];
 (function loop(){try{if(typeof view!=='undefined'&&view){if(view!==cv){cv=view;opt=[];view.traverse(o=>{if(o.name==='optic')opt.push(o)})}const hide=typeof aim!=='undefined'&&aim&&adsT>.25;for(const o of opt)o.visible=!hide}}catch(e){}requestAnimationFrame(loop)})();

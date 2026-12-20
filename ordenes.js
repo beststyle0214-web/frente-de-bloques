@@ -29,7 +29,7 @@ let mAn=null,mBuf=null,mBase=.01,mTried=false,mCtx=null;const ind=document.creat
 ind.style.cssText='position:fixed;left:8px;bottom:8px;z-index:55;display:none;font:12px sans-serif;color:#fff;background:#0009;padding:3px 6px;border-radius:8px;pointer-events:none';ind.innerHTML='🎤 <span style="display:inline-block;width:60px;height:6px;background:#333;border-radius:3px;vertical-align:middle"><i style="display:block;height:6px;width:0;background:#e6a020;border-radius:3px"></i></span>';document.body.appendChild(ind);
 async function micOn(){if(mAn)return true;if(!navigator.mediaDevices?.getUserMedia||!window.isSecureContext){say('Para el micrófono entra por la dirección https://');return false}
  try{const st=(typeof mic!=='undefined'&&mic)||await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:false,autoGainControl:false}});
-  mCtx=new(window.AudioContext||window.webkitAudioContext)();const src=mCtx.createMediaStreamSource(st);mAn=mCtx.createAnalyser();mAn.fftSize=512;src.connect(mAn);mBuf=new Float32Array(512);return true}catch(e){say('No se pudo usar el micrófono');return false}}
+  mCtx=(typeof ac!=='undefined'&&ac)||new(window.AudioContext||window.webkitAudioContext)();const src=mCtx.createMediaStreamSource(st);mAn=mCtx.createAnalyser();mAn.fftSize=512;src.connect(mAn);mBuf=new Float32Array(512);return true}catch(e){say('No se pudo usar el micrófono');return false}}
 let lvl=0;
 function micTick(){if(!S.opt.micsense){ind.style.display='none';mTried=false;return}
  if(!mAn){if(!mTried){mTried=true;micOn().then(ok=>{if(!ok){S.opt.micsense=false;save()}})}return}

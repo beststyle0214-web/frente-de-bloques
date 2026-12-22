@@ -119,7 +119,7 @@ $('chat').onsubmit=e=>{e.preventDefault();const x=$('mensaje').value.trim();if(!
 // ----- bucle principal -----
 let last=0,net=0,frames=0,fpsT=0,camY=0,mapT=0,bob=0;
 let last0=0,capT=0,dynT=0,dynN=0,dynSum=0;function frame(t){if(S.opt.cap&&t-capT<1000/S.opt.cap-4)return;capT=t;let dt=Math.max(0,Math.min((t-last)/1000,.05));last=t;decorCull(t);
- if(S.opt.dyn&&phase==='juego'){dynSum+=Math.min(.1,(t-last0)/1000||0);dynN++;if(dynN>=45){const f=dynN/dynSum;dynSum=dynN=0;if(f<26&&dynScale>.56){dynScale=Math.max(.55,dynScale-.1);applyOpt()}else if(f>(S.opt.cap||60)*.93&&dynScale<1){dynScale=Math.min(1,dynScale+.05);applyOpt()}}}last0=t;
+ if(S.opt.dyn&&phase==='juego'&&!window.GOB_ON){dynSum+=Math.min(.1,(t-last0)/1000||0);dynN++;if(dynN>=45){const f=dynN/dynSum;dynSum=dynN=0;if(f<26&&dynScale>.56){dynScale=Math.max(.55,dynScale-.1);applyOpt()}else if(f>(S.opt.cap||60)*.93&&dynScale<1){dynScale=Math.min(1,dynScale+.05);applyOpt()}}}last0=t;
  frames++;if(t-fpsT>1000){$('fps').textContent=Math.round(frames*1000/(t-fpsT))+' FPS';frames=0;fpsT=t}
  net+=dt;if(net>.1){net=0;if(online){if(playing)send({t:'pos',x:pos.x,y:py,z:pos.z,r:yaw,c:prone?2:vault?4:slide>0?3:duck||mine_()?1:0,k:cls,q:cosCode(),d:down>0,h:hp,w:mainW,g:gi,a:myLoad,ln:lean,e:use&&use.type==='kit'?13:reload>0?12:emoteT>0?emoteId:0});send({t:'jugador',n:myName,k:next,w:loadout(next).w});if(isHost)send(world())}}
  if(phase!=='juego'){ambientOff();renderStage(t);return}

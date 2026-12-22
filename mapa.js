@@ -40,6 +40,7 @@ defAsset('mezquita','Mezquita',(x,z)=>{house(x,z,12,12,1,1,2);const L=[['d',2.8,
 defAsset('ruina','Edificio destruido',(x,z,r=0)=>ruin(x,z,10+(x*3|0)%3*2,10+(z*5|0)%3*2));
 defAsset('escombros','Escombros',(x,z)=>rubble(x,z));
 defAsset('coche_oxidado','Coche destrozado',(x,z,r=0)=>{hit(x,z,r?1.9:4.4,1.5,r?4.4:1.9);deco(part([['b',4.2,.7,1.8,0,.65,0,RUST],['b',2.1,.7,1.6,-.2,1.3,0,0x6a3e22],['b',.1,.5,1.4,.8,1.2,0,0x3a3a3c],['c',.4,.3,-1.4,.4,.9,0x1c1c1e,0,1.57],['c',.4,.3,1.4,.4,.9,0x1c1c1e,0,1.57]],r),x,0,z)});
+defAsset('mansion_oleadas','Mansión de oleadas (puertas, ventanas, tienda)',(x,z,r=0)=>window.MANSION_BUILD(x,z));
 defAsset('sacos','Sacos de arena',(x,z,r=0,len=2.8)=>{r?bags(x,z,.7,len):bags(x,z,len,.7)});
 defAsset('puesto','Puesto de mercado',(x,z)=>stall(x,z,[0xb83a2e,0x3f6fae,0x4a8a52][(x+z|0)&1]));
 defAsset('palmera','Palmera',(x,z)=>palm(x,z,.85+rnd()*.35));

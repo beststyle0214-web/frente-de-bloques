@@ -185,7 +185,7 @@ function hurt(d,from,i={}){if(crawl()){if(!i.nocrawl&&!i.force0){down-=Math.max(
  if(down||!playing||(!i.force&&armored(id)))return;if(!i.force)d=armor(d,i);use=null;hp-=d;sound(.15,400,.7);if(S.opt.vibrate)navigator.vibrate?.(60);document.body.style.filter='sepia(1) saturate(4) hue-rotate(-40deg)';setTimeout(()=>document.body.style.filter='',100);
  if(hp>0)return;hp=0;S.stats.deaths++;streak=0;save();if(from!=null){send({t:'caido',by:from,i});if(isHost)record(from,id,i)}else if(isHost)record(null,id);
  firing=false;holding=false;setAim(false);setRunOff();slide=0;vault=null;duck=prone=false;['agacha','tirar','deslizar'].forEach(k=>toggle(k,false));
- down=CQ()?20:((window.ROYALE&&window.ROYALE.isD())&&window.ROYALE.mateAlive())?20:DM()?4:isZ(team)?5:3;downMax=down;if(mode==='zombis'&&team===0){team=1;turning=true}pick(next);
+ down=CQ()?20:((window.ROYALE&&window.ROYALE.isD())&&window.ROYALE.mateAlive())?20:DM()?4:isZ(team)?5:3;downMax=down;if(mode==='zombis'&&team===0&&!(window.OLE&&OLE.on())){team=1;turning=true}pick(next);
  if(crawl()){prone=true;toggle('tirar',true);if(gi!==sideW&&guns[sideW]){clip[gi]=ammo;gi=sideW;ammo=clip[gi];reload=0;setViewGun()}}// arrastrándose con la pistola
 
  $('caido').style.display='block';$('ctitulo').textContent=turning?'¡Te estás convirtiendo en zombi!':CQ()?'Estás herido':'Has muerto';$('base').style.display=CQ()?'inline-block':'none';$('caido').classList.toggle('arrastre',crawl());$('caido').querySelector('.clases').style.display=(isZ(team)||crawl())?'none':'flex'}
@@ -228,7 +228,7 @@ function damageBot(b,d,by,i={}){if(b.down||!playing||(!i.force&&d<900&&armored(b
  record(by,b.id,i);if(by===id)kill(i);else if(typeof by==='number')send({t:'caido',by,i});
  b.down=CQ()||((window.ROYALE&&window.ROYALE.isD())&&window.ROYALE.mateAlive(b.id))?15:DM()?4:isZ(b.t)?6:3;b.help=0;b.m.position.y+=.25;pose(b.m,true)}
 function upBot(b){b.down=0;b.hp=60;b.help=0;b.m.position.y=floor(b.m.position.x,b.m.position.z,b.m.position.y);pose(b.m,false)}
-function downBot(b,dt){b.down-=dt;if(b.down>0)return;if(window.ROYALE&&window.ROYALE.isR()){removeBot(b);return}if(mode==='zombis'&&b.t===0){infectBot(b);return}if(CQ())score[1-b.t]++;upBot(b);b.hp=isZ(b.t)?150:100;b.m.position.copy(spawn(b.t));b.seen=null;botArmor(b)}
+function downBot(b,dt){b.down-=dt;if(b.down>0)return;if(window.ROYALE&&window.ROYALE.isR()){removeBot(b);return}if(mode==='zombis'&&b.t===0&&!(window.OLE&&OLE.on())){infectBot(b);return}if(CQ())score[1-b.t]++;upBot(b);b.hp=isZ(b.t)?150:100;b.m.position.copy(spawn(b.t));b.seen=null;botArmor(b)}
 function addBox(x,y,z,t){boxes.push({m:box(.6,.4,.4,t?0xe08a3c:0x3cc0e0,x,y+.2,z),t,life:40,used:0})}
 const bars=[];function barricade(x,z,w,d,bid,y=0){fieldDirty=true;bars.push(wall(x,z,w,y+1.1,d,0xc9a45c,bid,'sacos',y));shadows(ren.shadowMap.enabled);if(bars.length>12){removeWall(bars[0])}}
 function removeWall(o){const i=walls.indexOf(o);if(i<0)return;walls.splice(i,1);show(o,false);fieldDirty=true;const k=bars.indexOf(o);if(k>=0){bars.splice(k,1);solid.delete(o.bid)}}
@@ -276,4 +276,4 @@ const flag=(i,c,v)=>$(i).classList.toggle(c,!!v);
 
 let decT=0;function decorCull(t,force){if(!force&&t-decT<400)return;decT=t;const q=S.opt.quality,R=q==='baja'?40:q==='alta'?110:65,R2=R*R;for(const m of DECOR){const s=m.geometry.boundingSphere;if(m.userData.dc===2){m.visible=q!=='baja';continue}const dx=s.center.x-cam.position.x,dz=s.center.z-cam.position.z,r=R+s.radius;m.visible=dx*dx+dz*dz<r*r}}
 function lowEnd(){const n=navigator;return(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=6)}
-function applyLow(){Object.assign(S.opt,{quality:'baja',scale:.75,shad:false,dist:'baja',part:.4,cap:30,dyn:true,blood:true});S.mo.bots=Math.min(S.mo.bots,8);save();applyOpt()}
+function applyLow(){Object.assign(S.opt,{quality:'baja',scale:.75,shad:false,dist:'baja',part:.4,cap:60,dyn:true,blood:true});S.mo.bots=Math.min(S.mo.bots,8);save();applyOpt()}

@@ -4,7 +4,7 @@ ICON.tirar=ICON.cuerpo;ICON.deslizar=ICON.slide;
 for(const k in LABEL){const b=$(k);b.innerHTML=ICON[k]+'<i></i>';b.setAttribute('aria-label',LABEL[k])}
 document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',ICON[e.dataset.ic]));
 function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;if(parent)parent.append(e);return e}
-function applyOpt(){const o=S.opt;const base=o.quality==='baja'?.7:o.quality==='alta'?Math.min(devicePixelRatio,2):1;ren.setPixelRatio(Math.max(.35,base*o.scale*dynScale));ren.setSize(innerWidth,innerHeight);if(ren.shadowMap.enabled!==!!o.shad)shadows(!!o.shad);distK=o.dist==='baja'?.6:o.dist==='alta'?1.5:1;cam.far=Math.max(120,200*distK);cam.updateProjectionMatrix();if(typeof setSky==='function')setSky(night,storm);
+function applyOpt(){const o=S.opt;const base=o.quality==='baja'?.7:o.quality==='alta'?Math.min(devicePixelRatio,2):1;ren.setPixelRatio(Math.max(.35,base*o.scale*dynScale));ren.setSize(innerWidth,innerHeight);if(ren.shadowMap.enabled!==!!o.shad)shadows(!!o.shad);distK=(o.dist==='baja'?.6:o.dist==='alta'?1.5:1)*(window.GOB?GOB.dk:1);cam.far=Math.max(120,200*distK);cam.updateProjectionMatrix();if(typeof setSky==='function')setSky(night,storm);
  const m=$('mira');m.className=o.cross;m.style.color=o.crossColor;document.documentElement.style.setProperty('--op',o.opacity);$('fps').style.display=o.fps?'block':'none'}
 function refreshProfile(){if(!$('pnombre'))return;$('pnombre').textContent=S.name;$('pnivel').textContent='Nivel '+level();$('avatar').style.background=S.avatar;const l=level(),a=300*(l-1)**2,b=300*l*l;$('xp').style.width=(S.stats.xp-a)/(b-a)*100+'%'}
 let preview=null;

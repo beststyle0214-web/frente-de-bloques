@@ -927,3 +927,38 @@ ENTREGA 97 — LISTA DE 15 COSAS (archivos nuevos: fisica.js, ragdoll.js, suave.
 13. Tienda: las skins (uniformes) y accesorios nuevos no salían por un error; ahora salen en OPERADORES y también en el Inventario. (ui2.js, menu2.js)
 14. Iconos exactos: uniformes, accesorios, mangas y pulseras se dibujan con el modelo real del soldado con esa pieza; granadas y explosivos con su color real. LIMITACIÓN: mangas y pulseras casi no se distinguen entre sí en el icono. En el editor "Crea tu mapa" las piezas siguen con emojis (muchas sin icono): PENDIENTE. (iconos2.js)
 15. Guerra naval: los bots abordan las lanchas de su equipo (uno conduce, otro dispara), patrullan, rodean y persiguen lanchas enemigas y evitan la costa. Probado: una lancha salió, rodeó la isla y llegó cerca de la enemiga. NO HECHO: bots que pilotan aviones/helicópteros y barcos grandes; solo hay lanchas.
+
+ENTREGA 98 — BOTS TÁCTICOS, HERIDAS POR PARTES, OÍDO (tactica.js, partes.js, sonidos2.js)
+- Granada de limpieza: si un bot te perdió de vista a 8–24 m, lanza una granada al sitio donde te vio (probado: lanzó las 2).
+- Escolta: en Conquista/Bandera, si estás lejos de tus compañeros (menos de 3 a 30 m), hasta 2 bots vienen y se quedan cerca vigilando (probado: llegaron de 61 m a 11 m).
+- Refuerzos: cuando cae un compañero, hasta 2 bots cercanos que no pelean van a investigar el lugar.
+- Heridas: un disparo que no es a la cabeza (6–45 de daño) puede herirte una PIERNA (22 %: 14 s yendo al 62 % de velocidad, sin correr, con balanceo) o un BRAZO (16 %: 12 s con pulso temblando). Se quita con venda/botiquín o al morir. Probado: 63 % de velocidad con pierna herida. Solo afecta al jugador; los bots no cojean todavía.
+- Pasos: ya sonaban en 3D desde cada bot/jugador; ahora se oyen hasta 40 m (antes 32) y hasta 8 a la vez.
+- Los avisos por voz de los bots ya existían (radio); no se tocaron.
+
+ENTREGA 99 — RENDIMIENTO, OBJETIVO 60 FPS ESTABLES (rendimiento.js, lobby.js, interfaz.js, royale.js, motor.js, modelos de hierba)
+- Medición en PC (Alcatraz, Conquista): 156 mil triángulos y 111 llamadas de dibujo por imagen → 105 mil y 98 (−33 %). La PC de pruebas no tiene tarjeta gráfica real, así que NO puedo medir los FPS reales de tu teléfono: lo confirmas tú.
+- Gobernador de calidad: mide cada imagen; si baja de ~52 FPS baja por escalones (Q1 resolución, Q2 + distancia y vegetación, Q3 + sombras fuera, Q4/Q5 mínimo) y sube despacio cuando hay margen. Si sube y vuelve a fallar, se queda abajo 40 s (sin parpadeos). Con "Mostrar FPS" ves el escalón (Q0 mejor … Q5 peor).
+- El gobernador viejo apuntaba a 26 FPS; ahora apunta al límite que elijas (máx. 60). En Opciones > Gráficos el "Límite de FPS" debe estar en 60 (el ajuste automático para gama baja ahora pone 60, antes 30).
+- Soldados y zombis detrás de la cámara o más allá de la distancia de dibujo ya no se envían a la tarjeta gráfica.
+- Hierba, flores y arbustos: de ~800–2000 a ~300–380 triángulos cada uno (se ven casi igual).
+- Medición del uso de CPU del juego (JS): ~10 % de un núcleo en PC; el cuello de botella es dibujar (tarjeta gráfica), no la lógica.
+- NO HECHO: agrupar mallas estáticas del mapa en menos llamadas de dibujo, y mallas de menor detalle para soldados lejanos (cada soldado tiene ~5 mil triángulos).
+
+=== ENTREGA 100 · ZOMBIS MEJORADO + "ZOMBIS · OLEADAS" (mansión) ===
+1) Modo Zombis normal (cualquier mapa): 6 zombis extra al empezar, refuerzos cada 18 s (hasta 22) y los zombis te huelen y te buscan solos. (zombis2.js)
+2) NUEVO mapa "Mansión de oleadas" (mapas/mansion.json, objeto "mansion_oleadas" también sale en Crea tu mapa). Elige ese mapa y el modo Zombis: empieza el modo Oleadas. (mansion.js, oleadas.js)
+   - Empiezas con pistola y 500 puntos en el recibidor y la sala. Puertas con precio: Biblioteca 500, Cocina 750, Comedor 1000, Estudio 1500.
+   - Ventanas con 5 tablones: los zombis los rompen y entran; tú los reparas con ACCIÓN (+10 puntos).
+   - Puntos: +10 por golpe, +60 por baja, +100 por cabeza; +100 al superar una oleada.
+   - Armas en la pared (si ya la tienes, compras munición a mitad de precio), caja misteriosa (950), mejora de armas (5000: más daño y balas, color morado), ventajas: Resistencia, Recarga rápida, Daño extra.
+   - Regalos al matar (6 %): Munición máxima, Doble puntos, Bomba, Muerte instantánea.
+   - 3 vidas; al morir pierdes la mitad de puntos, ventajas y armas. Sin vidas te unes a los zombis. Hasta 3 bots aliados.
+   - Cooperativo por wifi: cada uno con sus puntos; puertas, ventanas y regalos se sincronizan.
+   NO PROBADO: cooperativo real con 2 teléfonos, sensación de dificultad en teléfono, FPS en la mansión.
+
+=== ENTREGA 101 · CONFIRMACIÓN DE IMPACTOS (hitfb.js) ===
+- Hitmarker por tipo y con sonido: blanco = impacto, naranja = pierna (pega -25 %), rojo grande = cabeza (x2, ya existía), dorado = crítico por la espalda (+50 %), rojo con calavera = baja confirmada.
+- Hitbox: cabeza, torso y piernas se distinguen por la altura del impacto. Hurtbox/aviso de dónde te pegan: ya existían (pantalla roja y flecha de impacto).
+- Registro de impactos y compensación de lag: el tiro se calcula en el teléfono de quien dispara (favorece al tirador), así que por wifi local no se nota retraso; no se añadió nada más.
+- NO PROBADO en teléfono (solo prueba con zombis y bots en PC).

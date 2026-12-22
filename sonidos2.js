@@ -52,7 +52,7 @@ window.SND={standMat,hitMat,IMP,STEP};
 // pasos de bots y jugadores cercanos
 const FS=new Map();
 setInterval(()=>{if(!ok()||phase!=='juego'||document.hidden)return;const list=[];for(const b of bots)if(b.m&&!b.down&&!isZ(b.t))list.push([b.id,b.m.position,b.t!==team]);for(const[i,o]of others)if(o.m&&o.m.position)list.push(['p'+i,o.m.position,o.t!==team]);
- let n=0;for(const[k,p,en]of list){const d=p.distanceTo(pos);if(d>32||n>=6)continue;let f=FS.get(k);if(!f){f={x:p.x,z:p.z,acc:0};FS.set(k,f)}const dx=p.x-f.x,dz=p.z-f.z,m=Math.hypot(dx,dz);f.x=p.x;f.z=p.z;if(m>3){continue}f.acc+=m;if(f.acc>1.9){f.acc=0;n++;try{stepAt(standMat(p.x,p.z,p.y),p,.9,m>.35)}catch(e){}}}},150);
+ let n=0;for(const[k,p,en]of list){const d=p.distanceTo(pos);if(d>40||n>=8)continue;let f=FS.get(k);if(!f){f={x:p.x,z:p.z,acc:0};FS.set(k,f)}const dx=p.x-f.x,dz=p.z-f.z,m=Math.hypot(dx,dz);f.x=p.x;f.z=p.z;if(m>3){continue}f.acc+=m;if(f.acc>1.9){f.acc=0;n++;try{stepAt(standMat(p.x,p.z,p.y),p,.9,m>.35)}catch(e){}}}},150);
 // ---------- voces ----------
 const voiceOn=()=>S.opt.voces!==false&&ok()&&phase==='juego';
 {const hu=hurt;hurt=function(){const was=down>0;hu.apply(this,arguments);if(!was&&down>0&&voiceOn())lib('voz_medico',null,.9,.1,2)}}

@@ -483,7 +483,7 @@ function rehaz(){const cs=4,r=GRN.RAD,ix0=Math.floor(pos.x/cs),iz0=Math.floor(po
    if(t===2){if(nd<GRN.ND){GRN.md.setMatrixAt(nd,M);GRN.md.setColorAt(nd,col);nd++}}
    else if(hh(ix,iz,k+7)<.2){if(nf<GRN.NF){GRN.mf.setMatrixAt(nf,M);GRN.mf.setColorAt(nf,col);nf++}}
    else if(nh<GRN.NH){GRN.mh.setMatrixAt(nh,M);GRN.mh.setColorAt(nh,col);nh++}}}
- for(const[m,c]of[[GRN.mh,nh],[GRN.mf,nf],[GRN.md,nd]]){m.count=c;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
+ for(const[m,c]of[[GRN.mh,nh],[GRN.mf,nf],[GRN.md,nd]]){m.count=Math.floor(c*(window.GOB?GOB.veg:1));m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}
  GRN.cx=pos.x;GRN.cz=pos.z}
 setInterval(()=>{try{if(!playing||(window.mode==='royale'&&R.air==='heli')||(isR()&&R.air==='cae'&&py-(R.agl?0:0)>60&&R.agl>60)){if(GRN.mh){GRN.mh.visible=false;GRN.mf.visible=false;GRN.md.visible=false}return}
  if(iniciaHierba()===false)return;GRN.mh.visible=GRN.mf.visible=GRN.md.visible=true;if(Math.hypot(pos.x-GRN.cx,pos.z-GRN.cz)>7||(performance.now()-GRN.t>6000&&GRN.dirty)){GRN.t=performance.now();rehaz()}}catch(e){if(!GRN.err){GRN.err=1;console.error('hierba',e)}}},350);

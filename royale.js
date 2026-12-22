@@ -215,7 +215,7 @@ R.salta=function(){if(R.air==='heli'){try{missionEv('salto')}catch(e){}const h=h
   const ground=Math.max(WL()!==null?WL():0,floor(pos.x,pos.z,py)),agl=py-ground;R.agl=agl;
   let tx,tz,rate,tv;
   if(!R.chute){const dive=Math.max(0,Math.min(1,-pitch/1.15)),adel=1-my*.22,hs=(38*(1-dive)+9*dive)*adel;tx=fx*hs+rx*mx*9;tz=fz*hs+rz*mx*9;rate=2.2;tv=-(26+54*dive)*(my>.3?1.08:1)}
-  else{const m=Math.max(1,Math.hypot(mx,my));tx=(mx*rx-my*fx)*11/m*Math.min(1,Math.hypot(mx,my));tz=(mx*rz-my*fz)*11/m*Math.min(1,Math.hypot(mx,my));rate=.9;tv=-6.5}
+  else{const m=Math.max(1,Math.hypot(mx,my));tx=(mx*rx-my*fx)*11/m*Math.min(1,Math.hypot(mx,my))+fx*5;tz=(mx*rz-my*fz)*11/m*Math.min(1,Math.hypot(mx,my))+fz*5;rate=.9;tv=-6.5}
   if(R.hx===undefined){R.hx=0;R.hz=0}
   const k=Math.min(1,dt*rate);R.hx+=(tx-R.hx)*k;R.hz+=(tz-R.hz)*k;
   pos.x+=R.hx*dt;pos.z+=R.hz*dt;

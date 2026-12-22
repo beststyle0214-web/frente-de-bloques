@@ -111,7 +111,7 @@ const css2=document.createElement('style');css2.textContent=`
 `;document.head.appendChild(css2);
 const tnd=document.createElement('div');tnd.id='tnd';document.body.appendChild(tnd);
 const CATS=[['ti','PARA TI','mas'],['arm','ARMAS Y SKINS','pistola'],['ope','OPERADORES','persona'],['equ','EQUIPO TÁCTICO','chaleco'],['caj','LOTES / CAJAS','carg'],['pre','PREMIUM · FICHAS','mas']];
-const CT={arm:['melee'],ope:['head','face','pants','boots','sleeve'],equ:['vest','glove','watch','band','pack','belt','knee']};
+const CT=window.CT={arm:['melee'],ope:['head','face','pants','boots','sleeve'],equ:['vest','glove','watch','band','pack','belt','knee']};
 let tcat='ti';
 function seedPick(){const d=new Date(),k=d.getFullYear()*400+d.getMonth()*31+d.getDate();const l=[...SHOP,...SKINS].filter(s=>s[3]>0&&!S.owned[s[0]+s[1]]);let h=k,out=[];const pool=l.slice();while(out.length<8&&pool.length){h=(h*1103515245+12345)>>>0;out.push(pool.splice(h%pool.length,1)[0])}return out}
 function tcard(it,g){const[t,i,n,price]=it,key=t+i,own=!price||S.owned[key],using=t!=='camo'&&S.cos[t]===i,r=rareza(price),k=document.createElement('div');k.className='tk r'+r[0];g.appendChild(k);

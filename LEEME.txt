@@ -899,3 +899,31 @@ Probado en PC. Falta: probar en teléfono (sonido, miras, apuntado, agua, escale
   fotograma. Los zombis lejanos se animan menos seguido.
 - NO HECHO todavía (honesto): destrucción de paredes/cristales con balas, misiles guiados, daño por partes con cojera
   de piernas, bots que curan o reviven, aviones que pasan, pasos con dirección. Quedan en la lista.
+
+ENTREGA 96 — BOTS MÉDICOS (medicos.js)
+- ~40% de los bots llevan 2 botiquines. Si no ven enemigos y un compañero (o tú) tiene menos de 65 de vida a menos de 16 m,
+  corren hacia él, se quedan 2,5 s a su lado y lo curan +35 de vida. Si ven un enemigo, cancelan.
+- Probado: bot curó al jugador de 40 a 75 de vida; sin errores en conquista, dm y zombis.
+- Nota: en Conquista los bots ya podían revivir caídos; en otros modos "caído" = muerto, por eso no hay revivir.
+
+ENTREGA 96 — CAÍDA LIBRE CON BRAZOS ABIERTOS (caida.js)
+- En Battle Royale, al saltar del helicóptero antes de abrir el paracaídas, tu cuerpo va boca abajo con brazos y piernas abiertos (estrella).
+- Antes la animación normal del personaje lo pisaba y los brazos quedaban pegados; ahora la pose se aplica justo antes de dibujar.
+- Probado en PC con captura (sin errores). Falta ver cómo se siente en tu teléfono.
+
+ENTREGA 97 — LISTA DE 15 COSAS (archivos nuevos: fisica.js, ragdoll.js, suave.js, sonido3.js, iconos2.js, naval.js; caida.js ampliado)
+1. Ajustes encimados: el panel de Opciones ahora queda por encima de TODO (linterna, textos, chat). (carga.js)
+2. Info del Battle Royale antes de cargar: mientras hay pantalla de carga se oculta todo lo demás del juego. (carga.js)
+3. Icono de carga: ahora sale en CUALQUIER sitio donde antes salía la barra quieta (la barra vieja queda oculta). (carga.js)
+4. Apuntar tras morir/ganar: se quita el modo apuntar al morir, reaparecer o terminar la partida. (fisica.js)
+5. Paracaídas: puedes girar la vista arrastrando en cualquier parte libre de la pantalla y el paracaídas planea hacia donde miras. (caida.js, royale.js)
+6. Daño por caída: ~3,5 m sin daño; ~7 m (techo) ≈ 50 de daño; ~13 m o más = muerte. En una caída larga el botón SALTAR abre un paracaídas de emergencia (sin daño). (fisica.js)
+7. Zombis: al morir caen (hacia atrás o adelante según el golpe) y ya no quedan de pie. (ragdoll.js)
+8. Ragdoll LIGERO: el cuerpo recibe el impulso del disparo/explosión, sale volando, rebota en suelo y paredes, rueda y queda quieto; los brazos y piernas de los soldados quedan flojos con muelles. NO es un ragdoll completo hueso por hueso (eso sería mucho más pesado para teléfonos de gama baja).
+9. Nadar: en primera persona se ven brazadas alternas delante de la cámara y un balanceo; en tercera persona ya existía la animación de nado. (fisica.js)
+10. Lancha: quien va dentro ya no se dibuja (solo se ve la lancha); la artillería sigue funcionando. (fisica.js)
+11. Bots que temblaban: el giro del cuerpo se suaviza y agacharse/levantarse solo cambia si dura 0,3 s. (suave.js)
+12. Sonido que se quita: latido casi silencioso que mantiene viva la salida de audio, reanuda solo si se suspende, limpia voces atascadas y el micrófono de zombis/órdenes ya no activa la cancelación de eco (que en Android baja el volumen). (sonido3.js) — NO pude probarlo en teléfono real: dime si sigue pasando.
+13. Tienda: las skins (uniformes) y accesorios nuevos no salían por un error; ahora salen en OPERADORES y también en el Inventario. (ui2.js, menu2.js)
+14. Iconos exactos: uniformes, accesorios, mangas y pulseras se dibujan con el modelo real del soldado con esa pieza; granadas y explosivos con su color real. LIMITACIÓN: mangas y pulseras casi no se distinguen entre sí en el icono. En el editor "Crea tu mapa" las piezas siguen con emojis (muchas sin icono): PENDIENTE. (iconos2.js)
+15. Guerra naval: los bots abordan las lanchas de su equipo (uno conduce, otro dispara), patrullan, rodean y persiguen lanchas enemigas y evitan la costa. Probado: una lancha salió, rodeó la isla y llegó cerca de la enemiga. NO HECHO: bots que pilotan aviones/helicópteros y barcos grandes; solo hay lanchas.

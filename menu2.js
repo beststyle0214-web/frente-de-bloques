@@ -112,7 +112,7 @@ const ss=setStage;setStage=function(key,l){if(/^menu/.test(key))key+=JSON.string
 
 // ---------- inventario ----------
 let inv=null,iCat='sold',iSub=0;
-const CATI=[['sold','Soldado'],['arma','Armas'],['vest','Chalecos'],['melee','Cuerpo a cuerpo'],['lanz','Lanzables'],['veh','Vehículos'],['edit','Editor'],['glove','Guantes'],['watch','Relojes'],['band','Pulseras'],['sleeve','Mangas'],['head','Cabeza'],['face','Rostro'],['pants','Pantalones'],['boots','Botas'],['pack','Mochila'],['belt','Cinturón'],['knee','Rodilleras']];
+const CATI=[['sold','Soldado'],['arma','Armas'],['vest','Chalecos'],['melee','Cuerpo a cuerpo'],['lanz','Lanzables'],['veh','Vehículos'],['edit','Editor'],['glove','Guantes'],['watch','Relojes'],['band','Pulseras'],['sleeve','Mangas'],['head','Cabeza'],['face','Rostro'],['pants','Pantalones'],['boots','Botas'],['pack','Mochila'],['belt','Cinturón'],['knee','Rodilleras'],['skin','Uniformes'],['acc','Accesorios']];
 const price=(t,i)=>{const s=SHOP.find(x=>x[0]===t&&x[1]===i);return s?s[3]:0};
 const own=(t,i)=>!price(t,i)||S.owned[t+i];
 function openInv(){if(!inv){inv=document.createElement('div');inv.id='inv';document.body.append(inv)}$('menu').style.visibility='hidden';inv.style.display='block';iSub=WEAPONS[loadout(next).w].cat;drawInv()}
@@ -133,7 +133,7 @@ function drawInv(){inv.textContent='';const top=el('div','mtop',undefined,inv);e
   const a=el('div','abajo2',undefined,dr);el('button','','Aditamentos y mejoras del arma ›',a).onclick=()=>armory()}
  else if(iCat==='vest'){const g=el('div','rej',undefined,dr);VESTS.forEach((v,i)=>std(g,'vest',i,v.n,i?'Aguanta '+v.hp:'Corres más',null,ICON.placa))}
  else if(iCat==='melee'){const g=el('div','rej',undefined,dr);MELEE.forEach((x,i)=>std(g,'melee',i,x.n,'Daño '+x.dmg,thumb(100+i)))}
- else if(iCat==='lanz'){el('h3','','Granadas',dr);let g=el('div','rej',undefined,dr);NADES.forEach((n,i)=>item(g,null,ICON.granada,n.n,'',eqNades().includes(i)?'on':'',()=>{equipNade(i);save2()}));el('h3','','Explosivos',dr);g=el('div','rej',undefined,dr);BOOMS.forEach((n,i)=>item(g,null,ICON.explosivo,n.n,'',S.cos.boom===i?'on':'',()=>{S.cos.boom=i;save2()}))}
+ else if(iCat==='lanz'){el('h3','','Granadas',dr);let g=el('div','rej',undefined,dr);NADES.forEach((n,i)=>item(g,nadeIcon(n.k),ICON.granada,n.n,'',eqNades().includes(i)?'on':'',()=>{equipNade(i);save2()}));el('h3','','Explosivos',dr);g=el('div','rej',undefined,dr);BOOMS.forEach((n,i)=>item(g,nadeIcon(n.k),ICON.explosivo,n.n,'',S.cos.boom===i?'on':'',()=>{S.cos.boom=i;save2()}))}
  else{const g=el('div','rej',undefined,dr),col={glove:['⬛','🟫','🟥','🖐️'],watch:['—','⌚','🟡'],band:['—','🧵','🔴'],sleeve:['👕','💪','🌿']};for(const[t,i,n]of SHOP.filter(s=>s[0]===iCat))std(g,t,i,n,'',null,'<span>'+((col[iCat]||[])[i]||'•')+'</span>')}
  dr.scrollTop=SY.der[iCat]||0;dr.onscroll=()=>{SY.der[iCat]=dr.scrollTop}}
 $('binventario').onclick=openInv;window.openInv=openInv;window.dress=dress;

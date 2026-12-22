@@ -8,8 +8,13 @@
  @keyframes sal{0%,100%{transform:translateY(0);opacity:.55}45%{transform:translateY(-14px);opacity:1}}
  @keyframes spl{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}`;
  document.head.appendChild(css);
- let sp=null,tm=0;
- function mostrar(ms){if(!sp){sp=document.createElement('div');sp.id='splash';sp.innerHTML='<img src="fotos/icono.png" alt=""><div class="pt"><i></i><i></i><i></i></div>';document.body.appendChild(sp)}
-  sp.style.display='flex';sp.style.opacity='1';clearTimeout(tm);tm=setTimeout(()=>{sp.style.opacity='0';setTimeout(()=>{if(sp)sp.style.display='none'},380)},ms)}
- const ol=loading;loading=function(text,steps,done,kind){mostrar(kind==='reaparecer'?700:1500);return ol.apply(this,arguments)};
+ let sp=null,vis=false,t0=0;
+ const css2=document.createElement('style');css2.textContent='body.cargando>*:not(#splash):not(#carga):not(script):not(style){visibility:hidden!important}#carga #cfoto,#carga #cpie{display:none!important}#panel{z-index:110!important}';document.head.appendChild(css2);
+ function crea(){if(!sp){sp=document.createElement('div');sp.id='splash';sp.innerHTML='<img src="fotos/icono.png" alt=""><div class="pt"><i></i><i></i><i></i></div>';document.body.appendChild(sp)}return sp}
+ // el icono se muestra SIEMPRE que la pantalla de carga antigua (barra) esté activa, en cualquier lugar donde salga; así no queda ninguna barra inmóvil.
+ // mientras carga, todo lo demás (marcador del battle royale, chat, botones...) queda oculto.
+ function tick(){try{const c=document.getElementById('carga'),on=!!c&&getComputedStyle(c).display!=='none';
+  if(on&&!vis){vis=true;t0=performance.now();const e=crea();e.style.display='flex';e.style.opacity='1';document.body.classList.add('cargando')}
+  else if(!on&&vis&&performance.now()-t0>600){vis=false;document.body.classList.remove('cargando');const e=sp;e.style.opacity='0';setTimeout(()=>{if(!vis)e.style.display='none'},380)}}catch(e){}}
+ setInterval(tick,60);tick();
 })();

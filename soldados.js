@@ -150,7 +150,7 @@ function sync(m){const u=m.userData,r=u.rig;if(!r)return;const R=r.userData,B=R.
   B[ft].quaternion.setFromEuler(E.set(-(j.hip.rotation.x+j.k.rotation.x)*.75,0,0,'XYZ'))}
  for(const s of'RL'){const a=u.k===-1&&R.zarm?R.zarm[s]:ARMF(R,u)[s];B[ix('upper'+s)].quaternion.copy(a.up);B[ix('fore'+s)].quaternion.copy(a.fore)}
  if(AN&&m.visible!==false)try{mocap(m,R,performance.now())}catch(e){if(!window.__mce){window.__mce=1;console.error(e)}}}
-let jf=0;const j0=joints;joints=function(m){const r=j0.apply(this,arguments);try{if(m.userData.rig){jf++;const d2=m.position.distanceToSquared(cam.position);if(d2>9000||(d2>2000&&(jf&1)))return r;sync(m)}}catch(e){}return r};
+let jf=0;const j0=joints;joints=function(m){const r=j0.apply(this,arguments);try{if(m.userData.rig){jf++;const d2=m.position.distanceToSquared(cam.position);if(d2>9000||(d2>2000&&(jf&1)))return r;if(window.POSE_EXTRA)window.POSE_EXTRA(m);sync(m)}}catch(e){}return r};
 function dressS(g,team,k,variant){const female=((variant|0)+k*2)%4===1,r=buildU(female,k|0,team,variant|0,false);if(!r)return false;
   const gm=g.userData.gunMesh;g.traverse(o=>{if(o.isMesh&&o.name!=='lod'&&!(gm&&(o===gm||gm.getObjectById(o.id))))o.material=HID});
   g.add(r);g.userData.rig=r;g.userData.dressed=1;sync(g);

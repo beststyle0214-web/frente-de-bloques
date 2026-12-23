@@ -962,3 +962,59 @@ ENTREGA 99 — RENDIMIENTO, OBJETIVO 60 FPS ESTABLES (rendimiento.js, lobby.js, 
 - Hitbox: cabeza, torso y piernas se distinguen por la altura del impacto. Hurtbox/aviso de dónde te pegan: ya existían (pantalla roja y flecha de impacto).
 - Registro de impactos y compensación de lag: el tiro se calcula en el teléfono de quien dispara (favorece al tirador), así que por wifi local no se nota retraso; no se añadió nada más.
 - NO PROBADO en teléfono (solo prueba con zombis y bots en PC).
+
+=== ENTREGA 102 · ESCALERAS DE BOMBERO, PARACAÍDAS, NADO, SONIDO, SIN MINI ROYALE ===
+- Se eliminó el mapa Mini Royale (mapas/mini_royale.json). Las piezas "Pueblo Mini Royale" siguen en Crea tu mapa por si algún mapa tuyo las usa.
+- Garitas/torres de vigilancia: los escalones sueltos se cambiaron por una ESCALERA DE BOMBERO pegada a la torre (dos rieles y peldaños). Se sube caminando hacia ella con el joystick hacia adelante (adelante = subir, atrás = bajar); arriba se pasa a la plataforma; desde la plataforma, caminar hacia la escalera baja por ella; SALTAR te suelta hacia atrás. No se puede disparar trepando. (escaleras.js, window.LADDERS)
+- Animación de trepar: en primera persona se ven dos manos que se turnan; en tercera persona (tú, bots y otros jugadores) brazos y piernas alternados.
+- Los bots NO usan estas escaleras todavía (antes subían por los escalones).
+- Paracaídas de emergencia: ahora se abre SOLO si caes rápido desde más de ~3 m (antes había que pulsar SALTAR a tiempo). Probado: caída de 10 m sin daño.
+- Nadando ya no se puede disparar ni atacar con cuchillo.
+- Sonido con FPS bajos: los ruidos cortos se reutilizan (antes cada disparo los generaba y ahogaba el audio), con rendimiento bajo se limitan las voces lejanas, y el reinicio por audio atascado ahora espera 9 s en vez de 4,5 s.
+- NO PROBADO en teléfono real (sonido y paracaídas).
+
+=== ENTREGA 103 · MIRAS Y PANELES ESTILO MILITAR (opticas.js) ===
+Se dibujan encima del juego según lo que uses (copiando tus imágenes):
+- Francotirador (apuntar con arma de mira grande): lente negra, retícula gruesa con puntos mil, brújula, ZOOM, distancia, viento, respiración y munición.
+- Tanque (puesto del cañón + botón Torreta): marco verde con brújula AZIMUTH, escalas PITCH/CANT, retícula ámbar, TARGET LOCK, escala de distancias, READY TO FIRE y AP/HE/COAX.
+- Ametralladora del todoterreno/humvee/blindado (puesto del artillero + Torreta): marco con OVERHEAD (calor), retícula naranja, munición .50 CAL, estabilizador y velocidad.
+- Torreta de la lancha: panel verde con "04 LANCHA DE COMBATE", rumbo, velocidad en nudos, retícula, TARGET ACQUIRED, cabeceo/balanceo y munición 25mm/.50.
+- Cañón naval (127mm): se muestra 6 s como "misión de fuego" al pedir Apoyo > Artillería (distancia, tiempo de vuelo, elevación y munición). Cuando haya un barco grande con cañón se usará ahí.
+NOTA: la distancia, rumbo, zoom, velocidad y munición del francotirador son reales; la munición/calor de los vehículos es solo del panel (se gasta al disparar y se rellena sola), el viento y el cabeceo son de adorno.
+NO PROBADO en teléfono (solo capturas en PC).
+
+ENTREGA 104 — Arreglos del modo Oleadas, mansión grande y editor 3D
+- Editor de mapa 3D: ya no sale en blanco (el menú ocultaba el mundo).
+- Zombis: corren menos; al romper una ventana ahora BRINCAN por ella (animación de salto). Las ventanas siguen cerradas para ti: ya no puedes saltar por ellas.
+- Bots aliados: se separan en vez de pegarse. Zombis atascados en paredes: se mueven solos y, si siguen atascados, reaparecen en una ventana.
+- Trincheras llenas de agua: era el mar cubriendo toda la isla; ahora el mar solo está alrededor.
+- Sonido: se quitó lo que añadí en las entregas 97/102 (latido y límite de voces) y se dejó como antes.
+- MANSIÓN NUEVA: 3 pisos con escaleras (puertas de compra "Escalera" 1250 y "Escalera alta" 2000), más armas, 2 cajas, Mejora de armas (5000) en el piso 3.
+- PATIO (puerta "Patio" 1000 en el sur): 4 islas elevadas con refugio cada una (cajas, armas, mejora), unidas por puentes. Zombis nacen en el patio.
+
+ENTREGA 105 — Menos triángulos en zonas urbanas (más FPS)
+- Las paredes de adobe (edificios) tienen menos manchas decorativas y ya no se dibuja la cara de abajo pegada al suelo.
+- Resultado medido: Sector 7B pasa de 234 mil a 185 mil triángulos; Ciudad de 242 mil a 191 mil (≈ -20 %). El aspecto cambia muy poco.
+
+ENTREGA 106 — Sensación de disparo (disparo.js)
+- El arma en pantalla sube y retrocede al disparar, más fuerte en francotirador, escopeta, ametralladora y cohete.
+- Bocanada de humo en la boca del cañón y, tras muchos disparos seguidos, un hilo de humo del cañón caliente. Se apaga solo si el juego baja a calidad Q3 o menos.
+- No se tocó el sonido.
+
+ENTREGA 107 — Recarga distinta por tipo de arma (recarga.js)
+- Escopetas: meten los cartuchos uno a uno (medio segundo cada uno). Si disparas en medio de la recarga, se interrumpe y te quedas con los cartuchos ya metidos.
+- Francotiradores y tiradores designados lentos: después de cada disparo montan el cerrojo (el arma gira y retrocede, con su sonido de cerrojo).
+- Las demás armas recargan igual que antes.
+
+ENTREGA 108 — Destrucción con balas (destruccion.js)
+- Las paredes de los edificios (adobe y madera) tienen vida. Cada bala las daña: con un fusil normal hacen falta unos 10 disparos en el mismo punto; el francotirador y la ametralladora dañan más.
+- CADA BALA hace un agujero del tamaño de la bala (más grande con armas potentes) en el punto exacto del impacto; se puede ver y disparar a través. Cuanto más castigada está la pared, más grandes salen los agujeros, así que disparando alrededor se abre un hueco para lanzar una granada. La pared nunca se derrumba entera por balas. Hay un límite de trozos nuevos por partida (para no bajar los FPS).
+- Granadas, cohetes, artillería y C4 abren brechas grandes (~2 m) por donde explotan.
+- Todos los jugadores ven la misma brecha. Al empezar otra partida el mapa se reconstruye.
+- CRISTALES: las ventanas de los edificios tienen vidrio celeste translúcido. Se rompe de un solo tiro (o con una explosión) y mientras esté entero no se puede pasar por la ventana. Al empezar otra partida los cristales vuelven. Todos los jugadores ven el mismo vidrio roto. (Los bots no rompen cristales.)
+
+ENTREGA 109 — HUD y miras
+- Editar HUD: el panel (Más grande / Más pequeño / Ocultar...) tiene una barra "Mover panel" arriba: arrástrala para llevarlo a donde no tape botones.
+- Se quitó el botón de la X roja (no hacía nada).
+- El segundo botón de disparo (arriba a la derecha, icono de bala) ya está visible para disparar cómodo mientras apuntas. Se puede mover/achicar desde Editar HUD.
+- Miras (francotirador, tanque, 4x4, barco, artillería): se quitaron todas las palabras/etiquetas que eran explicaciones de las fotos; solo quedan cifras (alcance, munición, grados, zoom) y la brújula.

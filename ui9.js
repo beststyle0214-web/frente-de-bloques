@@ -4,7 +4,7 @@ const $$=id=>document.getElementById(id);
 const I=(n,x='')=>(typeof ico==='function'?ico(n,x):'');
 const css=document.createElement('style');css.textContent=`
 :root{--r:calc(var(--u,.4px)*1.4286)}
-#perfilhud,#modohud,#zonas,#contador,#brujula,#escuadra,#ranuras,#barravida,#apoyo,#fuego2{display:none!important}
+#perfilhud,#modohud,#zonas,#contador,#brujula,#escuadra,#ranuras,#barravida,#apoyo,#cancelar{display:none!important}
 body.editando #perfilhud,body.editando #modohud{display:none!important}
 .btn{background:rgba(28,34,40,.62)!important;border:2px solid rgba(255,255,255,.3)!important;box-shadow:0 2px 6px #0006!important;backdrop-filter:none}
 #fuego{border:3px solid rgba(255,255,255,.55)!important;background:rgba(40,46,52,.55)!important}
@@ -51,7 +51,7 @@ body:not(.jugando) #perfilhud{display:none}
 #mira.cruz::after{content:'{      }';position:absolute;inset:0;text-align:center;font-size:calc(var(--r)*44);line-height:calc(var(--r)*44);font-weight:200;color:#fff;white-space:pre}
 `;document.head.appendChild(css);
 // ---------- nueva distribución ----------
-Object.assign(DEF,{joy:[370,840,205],chatbtn:[102,861,95],deslizar:[161,993,88],correr:[370,671,70],inclizq:[196,686,62],incder:[536,686,62],cancelar:[700,560,90],
+Object.assign(DEF,{joy:[370,840,205],chatbtn:[102,861,95],deslizar:[161,993,88],correr:[370,671,70],inclizq:[196,686,62],incder:[536,686,62],fuego2:[2320,545,105],
  apuntar:[2229,654,95],rec:[1866,696,93],fuego:[2054,807,167],salto:[2297,800,95],lanzar:[1816,864,90],golpe:[1863,1000,90],curar:[2227,940,95],agacha:[2048,1000,95],
  accion:[2100,520,90],pedirveh:[2300,420,80],detonar:[1900,420,80],arma:[1700,760,78],altavoz:[2102,103,58],microfono:[2213,103,58],pausa:[2325,103,58],
  mapa:[223,329,220,220]});

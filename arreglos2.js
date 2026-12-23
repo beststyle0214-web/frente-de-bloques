@@ -196,7 +196,7 @@ ren.domElement.style.position='relative';ren.domElement.style.zIndex=0;
 const st=document.createElement('style');st.textContent='#fondoMenu{pointer-events:none}';document.head.appendChild(st);
 const rr=ren.render.bind(ren);
 ren.render=function(sc,ca){
- const m=sc===scene&&typeof phase!=='undefined'&&phase==='menu';
+ const m=!(typeof EDIT3D!=='undefined'&&EDIT3D)&&sc===scene&&typeof phase!=='undefined'&&phase==='menu';
  f.style.display=m?'block':'none';
  if(!m){return rr(sc,ca)}
  const bg=scene.background,fg=scene.fog,hid=[];scene.background=null;scene.fog=null;

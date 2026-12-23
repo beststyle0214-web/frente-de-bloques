@@ -90,5 +90,5 @@ sync();
 let qi=0;const all=E.ents.slice();say('Construyendo el mapa 3D…');
 (function step(){const t0=performance.now();while(qi<all.length&&performance.now()-t0<30){build(all[qi++])}if(qi<all.length){lbl.textContent='Construyendo… '+Math.round(qi/all.length*100)+'%';setTimeout(step,0)}else{lbl.textContent='';say('Listo: arrastra para mirar, ▲▼◀▶ para volar')}})();
 ren.setAnimationLoop(loop);{const l=document.getElementById('e3load');if(l)l.remove()}setInterval(()=>cam.children.forEach(c=>c.visible=false),500);
-window.E3=E;
+window.E3=E;try{if(scene.fog){scene.fog.near=250;scene.fog.far=800}cam.far=900;cam.updateProjectionMatrix()}catch(e){}
 })();

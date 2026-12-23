@@ -12,7 +12,7 @@ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 function shade(c,k){return new T.Color(c).multiplyScalar(k).getHex()}
 function art(w,h,d,c,style){const L=[],lx=w>=d,len=lx?w:d,th=lx?d:w;
  const B=(a,bh,t,u,y,v,col,tilt=0)=>L.push(lx?['b',a,bh,t,u,y,v,col,0,0,tilt]:['b',t,bh,a,v,y,u,col,tilt,0,0]);
- if(style==='adobe'){B(len,h,th,0,0,0,c);for(let k=0;k<2;k++){const u=(rnd()-.5)*(len-.6),y=(rnd()-.5)*(h-.4);if(h>.8){B(.42,.16,th+.025,u,y,0,shade(c,.86));B(.3,.14,th+.025,u+.18,y-.18,0,shade(c,.9))}}
+ if(style==='adobe'){B(len,h,th,0,0,0,c);for(let k=0;k<(len>2.4?2:len>1?1:0);k++){const u=(rnd()-.5)*(len-.6),y=(rnd()-.5)*(h-.4);if(h>.8){B(.42,.16,th+.025,u,y,0,shade(c,.86));if(len>4)B(.3,.14,th+.025,u+.18,y-.18,0,shade(c,.9))}}
   if(h>2.5){B(len,.22,th+.1,0,-h/2+.11,0,shade(c,.78));B(.16,.16,th+.36,0,h/2-.35,0,DARKW)}}
  else if(style==='madera'){L.push(['b',w*.94,h*.94,d*.94,0,0,0,0x6a4426]);for(let k=0;k<4;k++)L.push(['b',w*.98,h/4-.05,d*.98,0,-h/2+h/4*(k+.5),0,shade(0xa8713c,.85+rnd()*.3)]);
   for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.16,h+.04,.16,sx*(w/2-.06),0,sz*(d/2-.06),0x4a2e18]);for(const s of[-1,1]){L.push(['b',Math.hypot(w,h)*.88,.12,.05,0,0,s*d/2,DARKW,0,0,Math.atan2(h,w)]);L.push(['b',.05,.12,Math.hypot(d,h)*.88,s*w/2,0,0,DARKW,Math.atan2(h,d),0,0])}}

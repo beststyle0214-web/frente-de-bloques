@@ -19,7 +19,7 @@ function crea(){if(hud)return;const css='position:fixed;pointer-events:none;z-in
  document.body.append(hud,prm,ban)}
 const banner=t=>{crea();ban.textContent=t;ban.style.display='block';banT=3}
 // ---------- ventanas / tablones ----------
-function setBoards(w,n){n=Math.max(0,Math.min(5,n));w.boards=n;w.planks.forEach((p,k)=>p.visible=k<n);const i=walls.indexOf(w.col);if(n>0&&i<0)walls.push(w.col);else if(n===0&&i>=0)walls.splice(i,1);fieldDirty=true}
+function setBoards(w,n){n=Math.max(0,Math.min(5,n));w.boards=n;w.planks.forEach((p,k)=>p.visible=k<n);const i=walls.indexOf(w.col);if(n>0&&i<0)walls.push(w.col);fieldDirty=true}
 function abrePuerta(d){if(d.open)return;d.open=true;const i=walls.indexOf(d.o);if(i>=0){walls.splice(i,1);show(d.o,false)}d.sign.visible=false;O.salas.add(d.room);fieldDirty=true}
 function reiniciaMansion(){const m=M();for(const d of m.doors){d.open=false;if(!walls.includes(d.o)){walls.push(d.o);show(d.o,true)}d.sign.visible=true}for(const w of m.wins)setBoards(w,5);fieldDirty=true}
 // ---------- armas ----------
@@ -52,7 +52,7 @@ function nuevoZ(){const m=M(),ws=m.wins.filter(w=>O.salas.has(w.room));if(!ws.le
  let w=ws[R()*ws.length|0];if(R()<.6){const v=vivosH()[0];if(v){let md=1e9;for(const q of ws){const d=hyp(q.x-v.x,q.z-v.z);if(d<md){md=d;w=q}}}}
  const b=addBot(0,[1,2,3,4,5,0][bots.length%6]);infectBot(b);
  const tg=(R()-.5)*6,e=3+R()*7,y=m.yard;let x=w.x+w.nx*e-w.nz*tg,z=w.z+w.nz*e+w.nx*tg;x=Math.max(y.x0+2,Math.min(y.x1-2,x));z=Math.max(y.z0+2,Math.min(y.z1-2,z));
- b.m.position.set(x,floor(x,z,0,.3,.3),z);b.hp=Math.min(1000,100+(O.ronda-1)*40);b.ole=1;b.win={w,ph:0,age:0};b.al=0;return b}
+ b.m.position.set(x,floor(x,z,(typeof cmHeight==='function'?cmHeight(x,z):0)+.6,.3,.3),z);b.hp=Math.min(1000,100+(O.ronda-1)*40);b.ole=1;b.win={w,ph:0,age:0};b.al=0;return b}
 function nuevoRegalo(x,z){const k=['maxammo','x2','nuke','insta'][R()*4|0],i='p'+id+'-'+(O.pus.length+Date.now()%1e5);creaRegalo(i,k,x,z);tx({a:'pu',i,k,x,z})}
 const RG={maxammo:['MUNICIÓN MÁXIMA',0x2a8a2a],x2:['DOBLE PUNTOS',0xe0b020],nuke:['BOMBA',0xd03020],insta:['MUERTE INSTANTÁNEA',0xb030c0]};
 function creaRegalo(i,k,x,z){const c=document.createElement('canvas');c.width=256;c.height=64;const g=c.getContext('2d');g.fillStyle='#000b';g.fillRect(0,0,256,64);g.fillStyle='#fff';g.font='bold 22px sans-serif';g.textAlign='center';g.fillText(RG[k][0],128,40);
@@ -101,11 +101,17 @@ const za=zAware;zAware=window.zAware=function(b,t,f,dt){if(ON()&&b.win)return fa
 const zi=zIdle;zIdle=window.zIdle=function(b,dt){if(!ON()||!b.win)return zi.apply(this,arguments);
  const W=b.win,w=W.w,p=b.m.position;W.age+=dt;
  const ir=(q,sp)=>{const a=Math.atan2(q.x-p.x,q.z-p.z);sidestep(b,Math.sin(a)*sp,Math.cos(a)*sp,dt);b.m.rotation.y=a+Math.PI;pose(b.m,false,0)};
- const sp=2.7*(b.fast?1.25:1);
+ const sp=2.0*(b.fast?1.2:1);
  if(W.age>30){b.win=null;b.al=12;return}
  if(W.ph===0){if(w.boards===0)W.ph=2;else if(hyp(w.out.x-p.x,w.out.z-p.z)<.9){W.ph=1;W.t=1.2}else{ir(w.out,sp);return}}
  if(W.ph===1){b.m.rotation.y=Math.atan2(w.x-p.x,w.z-p.z)+Math.PI;pose(b.m,false,0);if(w.boards===0)W.ph=2;else{W.t-=dt;if(W.t<=0){W.t=2.2;setBoards(w,w.boards-1);tx({a:'win',i:w.i,b:w.boards});sound(.15,180,.5)}return}}
- if(W.ph===2){if(hyp(w.in.x-p.x,w.in.z-p.z)<1||W.age>20){b.win=null;const c=cercano(p);b.al=15;if(c)b.tp={x:c.x,y:c.y,z:c.z}}else ir(w.in,sp)}};
+ if(W.ph===2){
+  // salto guionado: el zombi brinca la ventana (el jugador nunca puede cruzarla)
+  if(!W.v){W.v={t:0,a:{x:w.out.x,z:w.out.z,y:p.y},b:{x:w.in.x,z:w.in.z}};}
+  const V=W.v;V.t+=dt/1.0;const k=Math.min(1,V.t);
+  p.x=V.a.x+(V.b.x-V.a.x)*k;p.z=V.a.z+(V.b.z-V.a.z)*k;p.y=V.a.y+Math.sin(k*Math.PI)*.7;
+  b.m.rotation.y=Math.atan2(w.nx?-w.nx:0,w.nz?-w.nz:0)+Math.PI;pose(b.m,false,4);
+  if(k>=1){p.y=V.a.y;b.win=null;const c=cercano(p);b.al=15;if(c)b.tp={x:c.x,y:c.y,z:c.z}}}};
 // ---------- bucle por cuadro ----------
 const uv=updateVehicles;updateVehicles=function(dt){uv.apply(this,arguments);
  try{if(!ON())return;crea();
@@ -120,6 +126,12 @@ const uv=updateVehicles;updateVehicles=function(dt){uv.apply(this,arguments);
    if(team===0&&!down&&hyp(r.x-pos.x,r.z-pos.z)<1.6){quitaRegalo(r);aplica(r.k);tx({a:'pick',i:r.i})}}
   // carteles de precio: se achican al acercarte para que no tapen la pantalla
   {const m=M(),esc=s=>{if(!s||!s.visible)return;const d=hyp(s.position.x-pos.x,s.position.z-pos.z),k=Math.max(.3,Math.min(.8,d/9));s.scale.set(2.2*k,.82*k,1)};for(const it of m.items)esc(it.sign);for(const d of m.doors)esc(d.sign)}
+  // separación de bots aliados (que no se pegen en un solo bulto) y rescate de zombis atascados en paredes
+  for(let i=0;i<bots.length;i++){const a=bots[i];if(a.down||a.veh)continue;const pa=a.m.position,za=isZ(a.t);
+   if(!za){for(let j=i+1;j<bots.length;j++){const c=bots[j];if(c.down||c.veh||isZ(c.t))continue;const pc=c.m.position,dx=pc.x-pa.x,dz=pc.z-pa.z,d=Math.hypot(dx,dz);
+     if(d<1.6&&Math.abs(pc.y-pa.y)<1.5){const k2=(1.6-d)*.5*Math.min(dt*6,1),ux=d>.01?dx/d:Math.random()-.5,uz=d>.01?dz/d:Math.random()-.5;move(pa,-ux*k2,-uz*k2,pa.y,1.7,.35);move(pc,ux*k2,uz*k2,pc.y,1.7,.35)}}}
+   else if(!a.win){const s=a._st||(a._st={x:pa.x,z:pa.z,t:0,n:0});s.t+=dt;if(s.t>2){const mv=Math.hypot(pa.x-s.x,pa.z-s.z);
+     if(mv<.5&&!a.down){s.n++;const ang=Math.random()*6.28;move(pa,Math.sin(ang)*1.2,Math.cos(ang)*1.2,pa.y,1.7,.35);a.stun=0;if(s.n>=3){s.n=0;const ws=M().wins,w=ws[Math.floor(Math.random()*ws.length)];if(w){pa.x=w.out.x;pa.z=w.out.z;pa.y=0}}}else s.n=0;s.x=pa.x;s.z=pa.z;s.t=0}}}
   // texto de interacción
   const a=accionesCerca();window.OLE.act=a;prm.style.display=a?'block':'none';if(a)prm.textContent='ACCIÓN: '+a.txt;
   const perks=Object.keys(O.perks).length?' · '+Object.keys(O.perks).map(k=>({resist:'🛡️',recarga:'⚡',dano:'💥'}[k])).join(''):'';

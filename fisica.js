@@ -21,12 +21,17 @@
  // ---------- paracaídas de emergencia: en una caída larga, SALTAR abre el paracaídas ----------
  const alto=()=>py-floor(pos.x,pos.z,py);
  const puede=()=>playing&&!down&&!swimming&&!enAire()&&!(typeof mine_==='function'&&mine_())&&!chute&&vy<-6&&alto()>5;
+// automático: si caes rápido desde alto, el paracaídas se abre solo (antes había que pulsar SALTAR a tiempo)
+ const puede2=()=>!enAire()&&!(typeof mine_==='function'&&mine_())&&!chute;
  const abre=()=>{try{openChute();return true}catch(e){return false}};
  const jb0=jumpButton;jumpButton=function(){if(puede()&&abre())return;return jb0.apply(this,arguments)};
  const sb=$('salto');if(sb){const old=sb.onpointerdown;sb.onpointerdown=function(e){if(puede()&&abre())return;return old&&old.apply(this,arguments)}}
  let avisado=0;setInterval(()=>{try{if(vy<-9&&alto()>7&&puede()){if(!avisado){avisado=1;say('¡Pulsa SALTAR para abrir el paracaídas!')}}else if(vy>=-2)avisado=0}catch(e){}},200);
  // el paracaídas necesita actualizarse siempre (antes solo si había vehículos en el mapa)
- const uv0=updateVehicles;updateVehicles=function(dt){const r=uv0.apply(this,arguments);try{if(chute)updateChute();boteSinSoldados()}catch(e){}return r};
+ const uv0=updateVehicles;updateVehicles=function(dt){const r=uv0.apply(this,arguments);try{if(chute)updateChute();else if(playing&&!down&&!swimming&&vy<-8&&alto()>2.5&&puede2())abre();boteSinSoldados()}catch(e){}return r};
+ // ---------- nadando no se puede disparar ni atacar ----------
+ {const sh=shoot;shoot=function(){if(swimming&&playing&&!(typeof mine_==='function'&&mine_())){firing=false;return}return sh.apply(this,arguments)};
+  const sw=swing;swing=function(){if(swimming&&playing&&!(typeof mine_==='function'&&mine_()))return;return sw.apply(this,arguments)}}
  // ---------- la lancha: quien va dentro no se dibuja (se ve solo la lancha; las armas siguen funcionando) ----------
  function boteSinSoldados(){if(!vehs.length)return;for(const o of[...bots,...others.values()]){const s=seatOf(o.id);if(s&&s.t.boat&&o.m)o.m.visible=false}
   const m=mine_();if(m&&m.t.boat&&typeof myModelVisible!=='undefined'&&myModelVisible.m)myModelVisible.m.visible=false}

@@ -59,11 +59,14 @@ function ruin(x,z,w,d,side=1){const c=PLASTER[(x*3+z*5|0)&3];const heights=[0,.9
  wall(ex,z-d/2+7,1.8,2.9,4.6,shade(c,.93),undefined,'piso',2.6);
  deco([['b',w+.4,.04,d+.4,0,.03,0,0x8a7a66],...[...Array(8)].map(()=>['b',.3+rnd()*.5,.12,.3+rnd()*.5,(rnd()-.5)*(w-1),.1,(rnd()-.5)*(d-1),shade(STONE,.7+rnd()*.3),rnd(),rnd()*3,0])],x,0,z)}
 // ---- torres y bases ----
-function tower(x,z,dir=1){const H=4.8,L=[];for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.3,H,.3,sx*1.8,H/2,sz*1.8,0x5a3d22]);L.push(['b',4.6,.2,4.6,0,H+.1,0,0x6a4426],['b',4.8,.1,4.8,0,H+2.6,0,0x6a4426,0,0,0]);for(const s of[-1,1]){L.push(['b',4.6,1,.12,0,H+.7,s*2.2,0x7a5430],['b',.12,1,4.6,s*2.2,H+.7,0,0x7a5430])}
+function tower(x,z,dir=1){const H=4.8,L=[];for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.3,H,.3,sx*1.8,H/2,sz*1.8,0x5a3d22]);L.push(['b',4.6,.2,4.6,0,H+.1,0,0x6a4426],['b',4.8,.1,4.8,0,H+2.6,0,0x6a4426,0,0,0]);for(const s of[-1,1]){L.push(['b',4.6,1,.12,0,H+.7,s*2.2,0x7a5430]);if(s===dir)L.push(['b',.12,1,1.5,s*2.2,H+.7,-1.55,0x7a5430],['b',.12,1,1.5,s*2.2,H+.7,1.55,0x7a5430]);else L.push(['b',.12,1,4.6,s*2.2,H+.7,0,0x7a5430])}
  for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.12,2.6,.12,sx*2.2,H+1.4,sz*2.2,0x5a3d22]);L.push(['b',5.2,.08,5.2,0,H+2.7,0,0x8a8a5c]);deco(L,x,0,z);
  for(const sx of[-1,1])for(const sz of[-1,1])hit(x+sx*1.8,z+sz*1.8,.4,H,.4);wall(x,z,4.6,H+.2,4.6,0x6a4426,undefined,'piso',H-.1);
- let y=0;for(let i=0;i<12;i++){y+=.4;wall(x+dir*3.4,z-2.1+i*.5+.25,1.4,y,.5,0x7a5430,undefined,'escalon')}wall(x+dir*3.4,z+3.9,1.4,H+.2,.8,0x6a4426,undefined,'piso',H-.1);
- for(const zz of[-1,1])wall(x+dir*3.4+dir*.7,z+zz*.1,.1,.1,.1,0,undefined,'nada')}
+ // escalera de bombero pegada a la torre (reemplaza los escalones sueltos): dos rieles y peldaños, el jugador la trepa (escaleras.js)
+ {const lx=x+dir*2.38,LL=[];for(const sz of[-.32,.32])LL.push(['b',.07,H+1.1,.07,dir*.0,(H+1.1)/2,sz,0x8a8f96]);for(let i=0;i<14;i++)LL.push(['b',.06,.05,.64,0,.35+i*.33,0,0xb8813c]);
+  // soportes que la unen a la torre
+  for(const yy of[1,2.8,4.5])LL.push(['b',.2,.06,.06,-dir*.1,yy,-.32,0x5a5e62],['b',.2,.06,.06,-dir*.1,yy,.32,0x5a5e62]);
+  deco(LL,lx,0,z);(window.LADDERS=window.LADDERS||[]).push({x:lx,z,nx:dir,nz:0,y0:0,y1:H+.2})}}
 function base(s){const X=(x)=>x,Z=z=>z; // dibuja la base del equipo en z>0 y se refleja con s
  const P=(x,z)=>[x*s,z*s],mir=(f)=>(x,z,...a)=>f(x*s,z*s,...a);
  const w=mir(wall),pc=mir(piece);
@@ -97,7 +100,8 @@ function base(s){const X=(x)=>x,Z=z=>z; // dibuja la base del equipo en z>0 y se
 function island(){
  base(1);base(-1);
  // mar, playa y límite invisible
- const sea=new T.Mesh(new T.PlaneGeometry(6000,6000),window.aguaMat?aguaMat({opacity:.95}):new T.MeshLambertMaterial({color:0x2c82b4}));sea.rotation.x=-Math.PI/2;sea.position.y=-1.6;scene.add(sea);
+ // mar: 4 franjas alrededor de la isla (así las trincheras del interior ya no se llenan de agua)
+ {const E=WH+1,L=3000;for(const[cx,cz,w,d]of[[0,-(E+L/2),2*L,L],[0,E+L/2,2*L,L],[-(E+L/2),0,L,2*E],[E+L/2,0,L,2*E]]){const sea=new T.Mesh(new T.PlaneGeometry(w,d),window.aguaMat?aguaMat({opacity:.95}):new T.MeshLambertMaterial({color:0x2c82b4}));sea.rotation.x=-Math.PI/2;sea.position.set(cx,-1.6,cz);scene.add(sea)}}
  const B=[];for(const sx of[-1,1]){B.push(['b',16,.3,2*WH+34,sx*(WH+9),-.55,0,0xe6d3a0,0,0,sx*.17],['b',16,.3,2*WH+34,0,-.55,sx*(WH+9),0xe6d3a0,sx*-.17,0,0].map((v,i)=>i===3?2*WH+34:i===1?16:v));}
  B.length=0;for(const sx of[-1,1]){B.push(['b',14,.3,2*WH+40,sx*(WH+8.5),-.6,0,0xe8d6a4,0,0,sx*.2],['b',2*WH+40,.3,14,0,-.6,sx*(WH+8.5),0xe8d6a4,-sx*.2,0,0],['b',6,.2,2*WH+44,sx*(WH+15),-1.1,0,0xc8b280,0,0,sx*.2],['b',2*WH+44,.2,6,0,-1.1,sx*(WH+15),0xc8b280,-sx*.2,0,0])}
  deco(B);
@@ -237,7 +241,7 @@ defAsset('cartel_neon','Cartel luminoso',(x,z,r=0)=>{const L=[['b',.25,9,.25,0,4
 const GPAL=[0xdcb06a,0x6f9444,0x8a6a48,0xeef2f6,0x8c8f94,0x4a4d52,0xc2ae84,0x5f8aa6,0xb8603a,0x3f6a34];
 const NAVSTART=[0,0,8];
 function cmHeight(x,z){if(!CM)return 0;const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return 0;return(CM.h[j*N+i]||0)*.5}
-function lifted(dy,fn){const c0=scene.children.length,w0=walls.length,d0=doors.length;fn();if(!dy)return;for(let i=d0;i<doors.length;i++)doors[i].y+=dy;   // las puertas también suben con el edificio (si no, no se podían abrir)
+function lifted(dy,fn){const c0=scene.children.length,w0=walls.length,d0=doors.length,q0=(window.LADDERS||[]).length;fn();if(!dy)return;for(let i=q0;i<(window.LADDERS||[]).length;i++){LADDERS[i].y0+=dy;LADDERS[i].y1+=dy}for(let i=d0;i<doors.length;i++)doors[i].y+=dy;   // las puertas también suben con el edificio (si no, no se podían abrir)
  const kids=scene.children;for(let i=c0;i<kids.length;i++)kids[i].position.y+=dy;for(let i=w0;i<walls.length;i++){walls[i].y0+=dy;walls[i].h+=dy}}
 function buildCustom(){
  const N=CM.half*2,C=2,W=WH,H=CM.h,G=CM.g,e=CM.e||{};

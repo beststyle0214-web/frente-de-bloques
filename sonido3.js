@@ -6,9 +6,7 @@
  let lat=null,ligado=null;
  function engancha(){try{if(!ac||ac===ligado)return;ligado=ac;
   ac.addEventListener('statechange',()=>{if(ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{})});
-  // latido: ruido de amplitud 0,0003 en bucle (inaudible) para que Android no apague la salida por silencio
-  const n=ac.sampleRate,b=ac.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.0003;
-  lat=ac.createBufferSource();lat.buffer=b;lat.loop=true;const g=ac.createGain();g.gain.value=1;lat.connect(g).connect(ac.destination);lat.start()}catch(e){}}
+  }catch(e){}}
  setInterval(()=>{try{engancha();if(!ac)return;
   if(ac.state==='suspended'||ac.state==='interrupted')ac.resume().catch(()=>{});
   if(typeof aBusy!=='undefined'&&aBusy.length&&Math.max(...aBusy)>ac.currentTime+30)aBusy=[];
@@ -18,3 +16,4 @@
  try{const g0=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   if(g0)navigator.mediaDevices.getUserMedia=function(c){try{if(c&&c.audio&&typeof c.audio==='object'&&c.audio.noiseSuppression===false&&c.audio.autoGainControl===false)c.audio.echoCancellation=false}catch(e){}return g0(c)}}catch(e){}
 })();
+

@@ -4,7 +4,7 @@ const LK={inicio:['🎮','Preparando todo'],partida:['🗺️',''],reaparecer:['
 function mapName(){return CM?CM.name:MAPS[0].n}
 function emIndexSafe(){try{return JSON.parse(localStorage.getItem('fb_maps')||'[]')}catch(e){return[]}}
 let lastCarga=-1;
-function loading(text,steps,done,kind='inicio'){const c=$('carga');c.style.display='flex';c.dataset.k=kind;let n;do n=Math.random()*3|0;while(n===lastCarga);lastCarga=n;$('cfoto').style.backgroundImage='url(fotos/carga'+(n+1)+'.jpg)';$('cmapa').textContent=kind==='partida'?mapName()+' · '+MODES[mode].n:LK[kind][1];$('ctexto').textContent=text||'';$('consejo').innerHTML='<b>TIP:</b> '+TIPS[Math.random()*TIPS.length|0];$('cpct').textContent='0%';let i=0;
+function loading(text,steps,done,kind='inicio'){const c=$('carga');c.style.display='flex';c.dataset.k=kind;let n;do n=Math.random()*4|0;while(n===lastCarga);lastCarga=n;if(kind==='partida'&&window.OLE&&OLE.on())n=4;$('cfoto').style.backgroundImage='url(fotos/carga'+(n+1)+'.jpg)';$('cmapa').textContent=kind==='partida'?mapName()+' · '+MODES[mode].n:LK[kind][1];$('ctexto').textContent=text||'';$('consejo').innerHTML='<b>TIP:</b> '+TIPS[Math.random()*TIPS.length|0];$('cpct').textContent='0%';let i=0;
  const next=()=>{const p=Math.round(i/steps.length*100);$('cbarra').style.width=p+'%';$('cpct').textContent=p+'%';if(i<steps.length){const s=steps[i++];setTimeout(()=>{try{s()}catch(e){console.error(e)}next()},230)}else setTimeout(()=>{c.style.display='none';done&&done()},260)};next()}
 function wallet(){$('moles').textContent=S.coins}
 // ----- soldados del lobby y de la sala -----

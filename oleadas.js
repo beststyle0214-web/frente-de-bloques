@@ -102,7 +102,8 @@ const zi=zIdle;zIdle=window.zIdle=function(b,dt){if(!ON()||!b.win)return zi.appl
  const W=b.win,w=W.w,p=b.m.position;W.age+=dt;
  const ir=(q,sp)=>{const a=Math.atan2(q.x-p.x,q.z-p.z);sidestep(b,Math.sin(a)*sp,Math.cos(a)*sp,dt);b.m.rotation.y=a+Math.PI;pose(b.m,false,0)};
  const sp=2.0*(b.fast?1.2:1);
- if(W.age>30){b.win=null;b.al=12;return}
+ if(W.age>30&&!W.v){W.age=0;W.ph=0;if(hyp(w.out.x-p.x,w.out.z-p.z)>4){p.x=w.out.x;p.z=w.out.z}}// si se atasca, reintenta la ventana en vez de abandonarla
+ if(W.ph===2&&!W.v&&w.boards>0)W.ph=0;// reconstruyeron la ventana: vuelve a romper las tablas
  if(W.ph===0){if(w.boards===0)W.ph=2;else if(hyp(w.out.x-p.x,w.out.z-p.z)<.9){W.ph=1;W.t=1.2}else{ir(w.out,sp);return}}
  if(W.ph===1){b.m.rotation.y=Math.atan2(w.x-p.x,w.z-p.z)+Math.PI;pose(b.m,false,0);if(w.boards===0)W.ph=2;else{W.t-=dt;if(W.t<=0){W.t=2.2;setBoards(w,w.boards-1);tx({a:'win',i:w.i,b:w.boards});sound(.15,180,.5)}return}}
  if(W.ph===2){

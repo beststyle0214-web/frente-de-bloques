@@ -116,7 +116,15 @@ function variantApply(sk,name,a){const I=sk.info;sk.extra=[];if(!I||I.pistol||!s
 const og=gunModel;
 gunModel=function(i,a={},hands=false){if(i>=100||!loaded||!MAP[i])return og.apply(this,arguments);const name=MAP[i];if(!DAT[name])return og.apply(this,arguments);
  const w=WEAPONS[i];const sk=build(name,name.startsWith('Revolver')||name.startsWith('Pistol')?.21:.19,w&&w.wood);if(!sk)return og.apply(this,arguments);variantApply(sk,name,a||{});SKIN_ON=i;SKIN_G=sk.grip;let m;try{m=og.apply(this,arguments)}finally{SKIN_ON=-1;SKIN_G=null}
-sk.mesh.name='skin';m.add(sk.mesh);for(const e of sk.extra||[]){const c=new THREE.Mesh(new THREE.CylinderGeometry(e.r,e.r,e.len,8),new THREE.MeshLambertMaterial({color:e.col}));c.rotation.x=Math.PI/2;c.position.set(0,(sk.info&&sk.info.bore)||.018,(e.off!==undefined?sk.muzzle+e.off+(a.canon===1?0:0):sk.muzzle+e.len/2));c.name='acc';m.add(c)}
+sk.mesh.name='skin';m.add(sk.mesh);
+ // ENTREGA 115: en primera persona el cargador es una pieza aparte (para animar la recarga: sale, cae y entra uno nuevo)
+ let cargMesh=null;
+ if(hands&&w&&w.clip!=='tubo'&&w.cat!==7&&!w.launcher&&sk.info&&!sk.info.pistol&&sk.info.mag&&sk.grip){try{const I=sk.info,g0=sk.mesh.geometry,P=g0.attributes.position.array,C=g0.attributes.color.array,nT=P.length/9,PR=[],CR=[],PM=[],CM=[];
+  for(let t=0;t<nT;t++){const o=t*9,cz=(P[o+2]+P[o+5]+P[o+8])/3,cy=(P[o+1]+P[o+4]+P[o+7])/3,cx=(P[o]+P[o+3]+P[o+6])/3,esm=esMag(I,sk.grip.r,cx,cy,cz);
+   for(let q=0;q<9;q++){(esm?PM:PR).push(P[o+q]);(esm?CM:CR).push(C[o+q])}}
+  if(PM.length>=9*8&&PM.length<9*nT*.35){const mk=(PP,CC)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(PP,3));g.setAttribute('color',new THREE.Float32BufferAttribute(CC,3));g.computeVertexNormals();return g};
+   sk.mesh.geometry=mk(PR,CR);cargMesh=new THREE.Mesh(mk(PM,CM),sk.mesh.material);cargMesh.name='cargador';cargMesh.position.copy(sk.mesh.position);cargMesh.rotation.copy(sk.mesh.rotation);cargMesh.scale.copy(sk.mesh.scale);m.add(cargMesh)}}catch(e){}}
+for(const e of sk.extra||[]){const c=new THREE.Mesh(new THREE.CylinderGeometry(e.r,e.r,e.len,8),new THREE.MeshLambertMaterial({color:e.col}));c.rotation.x=Math.PI/2;c.position.set(0,(sk.info&&sk.info.bore)||.018,(e.off!==undefined?sk.muzzle+e.off+(a.canon===1?0:0):sk.muzzle+e.len/2));c.name='acc';m.add(c)}
  const bo=(a.boca|0);let mz=sk.muzzle;const am=ACC&&sk.info?addAcc(m,sk,a,name,w):undefined;if(am!==undefined)mz=am;
  if(am!==undefined){}else if(bo===1){const c=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.17,8),new THREE.MeshLambertMaterial({color:0x16171a}));c.rotation.x=Math.PI/2;c.position.set(0,.018,mz-.085);m.add(c);mz-=.17}
  else if(bo>=2){const c=new THREE.Mesh(new THREE.BoxGeometry(.045,.045,.06),new THREE.MeshLambertMaterial({color:0x16171a}));c.position.set(0,.018,mz-.03);m.add(c);mz-=.06}
@@ -126,7 +134,7 @@ sk.mesh.name='skin';m.add(sk.mesh);for(const e of sk.extra||[]){const c=new THRE
   else if(sk.info&&!sk.info.pistol){const I=sk.info,ry=I.rail-.004,o=dotSight(mira===2,ry);o.position.z=I.back-.4*I.len;m.add(o);sk.sight=ry+(mira===2?.052:.04)}
   else{const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.08),mm);b.name='optic';b.position.set(0,sy+.028,0);m.add(b);sk.sight=sy+.04}}
  if((a.camo|0)>0&&typeof CAMO!=='undefined'&&CAMO[a.camo|0]!==undefined){const c=new THREE.Color(CAMO[a.camo|0]),mx=Math.max(c.r,c.g,c.b,.01);c.multiplyScalar(1.15/mx);m.traverse(o=>{if(o.isMesh&&o.material===MAT){o.material=MAT.clone();o.material.color.copy(c)}})}
- m.userData={muzzle:mz,sight:sk.sight,dot:(mira===1||mira===2)&&!!(sk.info&&!sk.info.pistol)&&!SCOPED.has(name)};return m};
+ m.userData={mag:cargMesh||undefined,muzzle:mz,sight:sk.sight,dot:(mira===1||mira===2)&&!!(sk.info&&!sk.info.pistol)&&!SCOPED.has(name)};return m};
 // cargar modelos
 fetch('modelos/armas/armas.json').then(r=>r.json()).then(man=>{Object.assign(MAN,man);const names=[...new Set(Object.values(MAP))];return Promise.all(names.map(n=>fetch('modelos/armas/'+n+'.bin').then(r=>r.arrayBuffer()).then(b=>{DAT[n]=b})))}).then(()=>{loaded=true;if(typeof thumbs!=='undefined'&&thumbs.clear)thumbs.clear()}).catch(e=>console.warn('armas3d',e));
 window.ARMAS3D={MAP,build,ready:()=>loaded};

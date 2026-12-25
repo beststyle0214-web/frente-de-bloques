@@ -7,7 +7,7 @@ function smpMap(){if(!S.snd)S.snd=JSON.parse(JSON.stringify(SMP_DEF));return S.s
 function smpLoad(){if(smpLoaded||!ac)return;smpLoaded=true;const get=(n,fn)=>fetch('sonidos/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no))).then(fn).catch(()=>{});
  for(const i of SMP_IDS)get('s'+String(i).padStart(2,'0'),b=>{SB[i]=b});for(let i=1;i<=8;i++)get('paso'+i,b=>{SSTEP.push(b)})}
 function smpPlay(buf,p,vol=1,rate=1,wet=.25,prio=1){if(!buf||!aReady||!ac)return false;const o=aOut(p||null,vol,wet,prio);if(!o)return false;const s=ac.createBufferSource();s.buffer=buf;s.playbackRate.value=rate;s.connect(o.dst);s.start(o.t);o.end(buf.duration/rate+.1);return true}
-function smp(role,p,vol=1,wet=.25,prio=1){const l=(smpMap()[role]||[]).filter(i=>SB[i]);if(!l.length)return false;const i=l[(Math.random()*l.length)|0];return smpPlay(SB[i],p,vol,.97+Math.random()*.06,wet,prio)}
+function smp(role,p,vol=1,wet=.25,prio=1){const l=(smpMap()[role]||[]).filter(i=>SB[i]);if(!l.length)return false;const i=l[(Math.random()*l.length)|0];return smpPlay(SB[i],p,vol,(.97+Math.random()*.06)*(window.GPT||1),wet,prio)}
 function smpStep(spr){if(!SSTEP.length)return false;return smpPlay(SSTEP[(Math.random()*SSTEP.length)|0],null,spr?.7:.45,(spr?1.08:.96)+Math.random()*.06,.05,0)}
 {const ai=audioInit;audioInit=function(){ai.apply(this,arguments);smpLoad()};
  const sg=sfxGun;sfxGun=function(g,p){if(aReady){const role=g.quiet?'silenciada':({0:'fusil',1:'fusil',2:'smg',3:'ametra',4:'fusil',5:'franco',6:'pistola',7:'escopeta'})[g.cat];if(role&&smp(role,p,g.quiet?.6:1,.3,g.cat===5?2:1))return}return sg.apply(this,arguments)};

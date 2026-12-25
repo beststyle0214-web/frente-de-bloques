@@ -34,7 +34,7 @@ const GP=[ // 0 fusil, 1 subfusil, 2 tirador, 3 escopeta, 4 ametralladora, 5 fra
  {cr:[2800,.45,.045],bd:[900,.5,.1],th:[170,70,.1,.6],tl:[.3,.35]},
  {cr:[1100,.7,.08],bd:[380,.9,.24],th:[85,30,.32,1.2],tl:[.7,.55]},{cr:[900,.7,.1],bd:[300,.9,.3],th:[70,25,.4,1.2],tl:[.9,.6]}];
 const GPM=[0,0,1,4,2,5,6,3,8];
-function sfxGun(g,p){if(!aReady)return;const prof=GP[GPM[g.cat]]||GP[0],o=aOut(p,g.quiet?.45:.95,prof.tl[1]*(g.quiet?.3:1),g.cat===5?2:1);if(!o)return;const t=o.t,r=.94+Math.random()*.12;
+function sfxGun(g,p){if(!aReady)return;const prof=GP[GPM[g.cat]]||GP[0],o=aOut(p,g.quiet?.45:.95,prof.tl[1]*(g.quiet?.3:1),g.cat===5?2:1);if(!o)return;const t=o.t,r=(.94+Math.random()*.12)*(window.GPT||1);
  if(g.quiet){nHit(o,t,{d:.05,f:3500*r,type:'highpass',v:.5});nHit(o,t,{d:.09,f:800*r,f2:300,v:.5});tHit(o,t,{f:900,f2:300,d:.025,v:.12,type:'square'});o.end(.4);return}
  nHit(o,t,{d:prof.cr[2],f:prof.cr[0]*r,type:'highpass',v:prof.cr[1],a:.0008});
  nHit(o,t,{d:prof.bd[2],f:prof.bd[0]*r,f2:prof.bd[0]*.35,type:'bandpass',q:.9,v:prof.bd[1]});

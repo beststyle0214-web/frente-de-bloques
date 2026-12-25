@@ -25,7 +25,7 @@ function armory(c0){const c=openPanel('Carga'),ci=c0===undefined?next:c0,data=cl
  const g=el('div','arm',undefined,c),cats=el('div','lado',undefined,g),list=el('div','lista',undefined,g),det=el('div','det',undefined,g);
  CATS.forEach((n,i)=>{const b=el('button','lb'+(i===armCat?' on':''),n,cats);b.onclick=()=>{armCat=i;armory(ci)}});
  const ids=WEAPONS.map((w,i)=>i).filter(i=>WEAPONS[i].cat===armCat);
- for(const i of ids){const w=WEAPONS[i],ok=armCat===6||ALLOWED[ci].includes(i),on=armCat===6?lo.p===i:lo.w===i,k=el('div','wc'+(on?' act':'')+(ok?'':' lock'),undefined,list);const im=el('img','',undefined,k);im.src=thumb(i,on?lo.a:{});el('b','',w.n,k);el('small','',ok?'Nivel '+weaponLevel(i):'Otra clase',k);if(on)el('em','','Activo',k);
+ for(const i of ids){const w=WEAPONS[i],ok=(armCat===6||ALLOWED[ci].includes(i))&&armaOk(i),on=armCat===6?lo.p===i:lo.w===i,k=el('div','wc'+(on?' act':'')+(ok?'':' lock'),undefined,list);const im=el('img','',undefined,k);im.src=thumb(i,on?lo.a:{});el('b','',w.n,k);el('small','',ok?'Nivel '+weaponLevel(i):armaTxt(i,ci),k);if(on)el('em','','Activo',k);
   k.onclick=()=>{if(!ok)return;if(armCat===6)set.p=i;else set.w=i;again()}}
  const cur=armCat===6?lo.p:ALLOWED[ci].includes(lo.w)&&WEAPONS[lo.w].cat===armCat?lo.w:null;
  const shown=cur===null?(armCat===6?lo.p:ids[0]):cur,gs=gunStats(shown,armCat===6||shown!==lo.w?{}:lo.a),base=statRows(gunStats(shown,{}));

@@ -81,10 +81,10 @@ culata:{t:'Culata',o:[['Estándar',1,{}],['Ligera',1,{mob:1.07,ads:.9,kick:1.16}
 agarre:{t:'Empuñadura trasera',o:[['Estándar',1,{}],['Rugosa',1,{ads:.9,hip:1.12}],['Estable',1,{kick:.9,spread:.94,ads:1.08}]]},
 laser:{t:'Láser',o:[['Nada',1,{}],['Verde',1,{hip:.62,ads:.96,spread:1.06}],['Táctico',2,{hip:.8,mob:1.03,spread:1.1}]]},
 municion:{t:'Munición',o:[['Normal',1,{}],['Perforante',2,{dmg:1.1,mag:.85,kick:1.1}],['Alta velocidad',1,{range:1.35,dmg:.93}],['Subsónica',2,{quiet:1,kick:.85,range:.78}]]},
-camo:{t:'Pintura',o:[['Negro',1],['Arena',1],['Verde',1],['Gris',2],['Rojo',3],['Dorado',5]]}};
+camo:{t:'Pintura',o:[['Negro',1],['Arena',1],['Verde',1],['Gris',2],['Rojo',3],['Dorado',5],['Hielo · logro 100 bajas',1,{},1],['Púrpura · logro 50 tiros a la cabeza',1,{},1],['Diamante · logro 300 bajas y 20 victorias',1,{},1]]}};
 const MAXPARTS=5;
-const CAMO=[0x2b2e33,0xa8905c,0x55663f,0x838b94,0x8c2f28,0xd0a62e];
-function cleanParts(a={}){const o={};let n=0;for(const k in PARTS){let v=a[k]|0;const p=PARTS[k].o[v];if(!p||p[1]>level())v=0;if(k!=='camo'&&v){if(n>=MAXPARTS)v=0;else n++}o[k]=v}return o}
+const CAMO=[0x2b2e33,0xa8905c,0x55663f,0x838b94,0x8c2f28,0xd0a62e,0x4aa3c8,0x7a3fb0,0xe6f4ff];
+function cleanParts(a={}){const o={};let n=0;for(const k in PARTS){let v=a[k]|0;const p=PARTS[k].o[v];if(!p||p[1]>level()||(k==='camo'&&p[3]&&!S.owned['camo'+v]))v=0;if(k!=='camo'&&v){if(n>=MAXPARTS)v=0;else n++}o[k]=v}return o}
 function classSets(c){let l=S.loadout[c];if(!l||!Array.isArray(l.sets))l=S.loadout[c]={sel:0,sets:[0,1,2].map(i=>({w:ALLOWED[c][i%ALLOWED[c].length],a:{},p:PISTOLS[0]}))};l.sel=Math.max(0,Math.min(2,l.sel|0));return l}
 function loadout(c){const l=classSets(c),x=l.sets[l.sel];return{w:mode==='franco'?([4,5].includes(x.w)?x.w:4):ALLOWED[c].includes(x.w)?x.w:ALLOWED[c][0],p:PISTOLS.includes(x.p)?x.p:PISTOLS[0],a:cleanParts(x.a)}}
 function gunStats(i,a={}){const g={...WEAPONS[i],prone:1};if(!g.pistol)for(const k in PARTS){const m=k!=='camo'&&PARTS[k].o[a[k]|0]?.[2];if(!m)continue;for(const s in m){if(s==='quiet')g.quiet=true;else g[s]*=m[s]}}
@@ -120,7 +120,7 @@ function meleeModel(i,hands){const L=[],steel=0xc3c8cd,dark=0x24262a,wood=0x7a4a
  else if(i===3)L.push(['b',.025,.042,.38,0,-.07,-.02,0xb0322a],['b',.026,.044,.1,0,-.07,.14,dark],['b',.03,.1,.05,0,-.05,-.23,steel],['b',.03,.035,.09,0,.01,-.27,steel],['b',.03,.03,.07,0,-.09,-.28,steel],['c',.018,.034,0,-.045,-.215,0x8f959b,0,Math.PI/2]);
  else L.push(['b',.03,.045,.12,0,-.065,.1,dark],['b',.05,.07,.016,0,-.055,.03,0x777b80],['b',.012,.045,.21,0,-.05,-.08,steel],['b',.013,.015,.19,0,-.072,-.07,0x8f959b],['b',.012,.032,.07,0,-.043,-.2,steel,.55]);
  if(hands)arm(L,[.002,-.07,.11],[.2,-.3,.42],false);const mesh=merged(L);mesh.userData={muzzle:-.3,sight:.1};return mesh}
-var SKIN_G=null;function gunModel(i,a={},hands=false){if(i>=100)return meleeModel(i-100,hands);const w=WEAPONS[i]||WEAPONS[0],body=CAMO[a.camo|0]||CAMO[0],metal=0x16171a,dark=0x222428,LL=[],fur=w.wood||body,grip=(a.agarre|0)===1?0x4a3a2a:(a.agarre|0)===2?0x3a4250:dark,L=[];let muzzle,sight=.1,dot=false,laser=null;
+var SKIN_G=null;function gunModel(i,a={},hands=false){if(i>=100)return meleeModel(i-100,hands);const w=WEAPONS[i]||WEAPONS[0],body=CAMO[a.camo|0]||CAMO[0],metal=0x16171a,dark=0x222428,LL=[],fur=w.wood||body,grip=(a.agarre|0)===1?0x4a3a2a:(a.agarre|0)===2?0x3a4250:dark,L=[],MG=[];let muzzle,sight=.1,dot=false,laser=null;
  const mira=a.mira|0;
  if(w.pistol){const big=w.clip==='tambor'||w.dmg>30?1.18:1;L.push(['b',.055*big,.055*big,.24,0,.03,-.04,body],['b',.05,.03,.22,0,-.01,-.04,metal],['b',.05,.14,.07,0,-.09,.06,w.wood||0x2a2522,.25],['b',.012,.012,.07,0,-.055,-.01,metal],['b',.012,.04,.012,0,-.04,-.045,metal],['b',.012,.02,.012,0,.068,-.15,metal],['b',.04,.018,.015,0,.066,.065,metal],['c',.012*big,.03,0,.03,-.17,metal]);for(let k=0;k<4;k++)L.push(['b',.058*big,.04,.006,0,.03,.03+k*.013,metal]);
   if(w.clip==='tambor')L.push(['c',.045,.08,0,.012,-.02,0x8a8d92],['c',.016,.16,0,.045,-.2,metal],['b',.02,.03,.03,0,.06,.1,metal,.5]);if(w.clip==='largo')L.push(['b',.035,.12,.045,0,-.19,.085,metal,.25],['b',.05,.045,.06,0,0,-.19,metal]);muzzle=w.clip==='tambor'?-.29:-.2;sight=.078}
@@ -138,10 +138,10 @@ var SKIN_G=null;function gunModel(i,a={},hands=false){if(i>=100)return meleeMode
   for(let z=-.15;z<.16;z+=.035)L.push(['b',.044,.008,.014,0,.07,z,dark]);
   const cg=a.carg|0,ext=cg===1?.07:0,mz=w.bull?.22:-.07,mm=cg===3?0x6a5a30:metal;
   if(cg===2)L.push(['c',.085,.07,0,-.15,mz,mm,0,Math.PI/2],['b',.045,.07,.07,0,-.075,mz,mm],['c',.05,.08,0,-.15,mz,dark,0,Math.PI/2]);
-  else if(w.clip==='curvo')L.push(['b',.045,.09,.07,0,-.095,mz,mm,-.1],['b',.045,.08+ext,.068,0,-.165-ext/2,mz-.018,mm,-.35],['b',.05,.015,.075,0,-.208-ext,mz-.034-ext*.35,dark,-.35]);
-  else if(w.clip==='largo')L.push(['b',.038,.2+ext,.05,0,-.15-ext/2,mz,mm],['b',.044,.015,.058,0,-.255-ext,mz,dark]);
+  else if(w.clip==='curvo')(hands?MG:L).push(['b',.045,.09,.07,0,-.095,mz,mm,-.1],['b',.045,.08+ext,.068,0,-.165-ext/2,mz-.018,mm,-.35],['b',.05,.015,.075,0,-.208-ext,mz-.034-ext*.35,dark,-.35]);
+  else if(w.clip==='largo')(hands?MG:L).push(['b',.038,.2+ext,.05,0,-.15-ext/2,mz,mm],['b',.044,.015,.058,0,-.255-ext,mz,dark]);
   else if(w.clip==='tubo')L.push(['c',.014,bar*.8,0,-.028,end-bar*.4,metal],['b',.05,.025,.09,0,-.04,.02,dark]);
-  else if(w.clip==='corto')L.push(['b',.045,.08+ext,.075,0,-.09-ext/2,mz,mm,-.08]);
+  else if(w.clip==='corto')(hands?MG:L).push(['b',.045,.08+ext,.075,0,-.09-ext/2,mz,mm,-.08]);
   else{L.push(['b',.11,.13+ext,.12,.02,-.12-ext/2,mz,0x3d4a30],['b',.115,.02,.125,.02,-.085,mz,metal]);for(let k=0;k<5;k++)L.push(['c',.008,.035,-.045,-.04+k*.012,mz,0xc9a23c,Math.PI/2])}
   muzzle=end-bar;const boca=a.boca|0;
   if(boca===1){L.push(['c',.032,.17,0,.018,muzzle-.085,metal],['c',.034,.012,0,.018,muzzle-.02,dark],['c',.034,.012,0,.018,muzzle-.15,dark]);muzzle-=.17}
@@ -159,7 +159,7 @@ var SKIN_G=null;function gunModel(i,a={},hands=false){if(i>=100)return meleeMode
  if(typeof SKIN_ON!=='undefined'&&SKIN_ON===i){L.length=0;dot=false;laser=null}
  if(hands&&typeof SKIN_G!=='undefined'&&SKIN_G){const G=SKIN_G;arm(L,G.r,[.2,-.3,G.r[2]+.34],false);arm(LL,[G.l[0]-.03,G.l[1],G.l[2]],[-.3,-.33,.12],true)}
  else if(hands){arm(L,[.012,-.11,.125],[.2,-.3,.46],false);if(!w.pistol)arm(LL,[-.012,-.052,-.17-w.hg*.55],[-.3,-.33,.12],true);else arm(LL,[-.035,-.125,.1],[-.27,-.33,.38],true)}
- const mesh=merged(L);mesh.userData={muzzle,sight};if(LL.length){const aL=merged(LL);aL.name='armL';mesh.add(aL)}
+ const mesh=merged(L);mesh.userData={muzzle,sight};if(MG.length){const mm_=merged(MG);mm_.name='cargador';mesh.add(mm_);mesh.userData.mag=mm_}if(LL.length){const aL=merged(LL);aL.name='armL';mesh.add(aL)}
  const lamp=(r,x,y,z,c)=>{const d=new THREE.Mesh(new THREE.SphereGeometry(r,6,6),new THREE.MeshBasicMaterial({color:c}));d.position.set(x,y,z);mesh.add(d)};
  if(dot)lamp(.0035,0,sight,.02,0xff2a1a);if(laser)lamp(.007,...laser);
  return mesh}

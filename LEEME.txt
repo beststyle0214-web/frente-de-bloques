@@ -1018,3 +1018,93 @@ ENTREGA 109 — HUD y miras
 - Se quitó el botón de la X roja (no hacía nada).
 - El segundo botón de disparo (arriba a la derecha, icono de bala) ya está visible para disparar cómodo mientras apuntas. Se puede mover/achicar desde Editar HUD.
 - Miras (francotirador, tanque, 4x4, barco, artillería): se quitaron todas las palabras/etiquetas que eran explicaciones de las fotos; solo quedan cifras (alcance, munición, grados, zoom) y la brújula.
+
+ENTREGA 110 — Progresión (progreso.js)
+- ARMAS POR NIVEL: en cada categoría la primera arma es libre y las demás se desbloquean al subir de nivel de soldado (niveles 2, 3, 5, 7, 9, 12, 15, 18, 22). Las armas que ya tenías equipadas se quedan libres. En la armería las bloqueadas dicen "Se desbloquea en nivel N".
+- CAMUFLAJES POR LOGROS (Armería > Pintura): Hielo (100 bajas), Púrpura (50 tiros a la cabeza), Diamante (300 bajas y 20 victorias). Sale un aviso al ganarlos.
+- MISIONES DIARIAS: 4 misiones nuevas (larga distancia, sigilo, 25 bajas, 10 tiros a la cabeza). Cada día salen 3 al azar de 10.
+- Rachas de bajas: ya existían (3 bajas = humo, 5 = artillería, 7 = ataque aéreo, desde Mochila > Apoyo).
+
+ENTREGA 111 — Misiles guiados y aviones (misiles.js)
+- Lanzacohetes "LC Lanza AT": el misil es GUIADO. Después de salir gira hacia donde apunta tu mira (con suavidad, no instantáneo). Deja estela de humo y fuego; explota al tocar pared, suelo, soldado o vehículo, o a los 8 s. El "LC Cohete" sigue siendo el normal (recto).
+- Aviones de combate que cruzan el cielo cada 70-150 s en Conquista, Rey de la colina y Todos contra todos (decoración, sin daño). No salen en Oleadas ni si el juego va justo de FPS.
+- Pendiente: bots pilotos de helicóptero y avión.
+
+ENTREGA 112 — Bots pilotos de helicóptero (pilotos.js)
+- En Conquista, Colina, Bandera y modos por equipos, los bots que estén cerca de un helicóptero libre se suben (1 piloto + hasta 2 artilleros), despegan, vuelan a una zona enemiga y la rodean en círculos a ~16 m de altura; los artilleros disparan a los enemigos que ven. Tras ~110 s vuelven a su base, aterrizan y bajan.
+- Si el helicóptero te lo suben a ti, o lo derriban, el piloto bot se baja o muere como en cualquier vehículo.
+- Los bots ya conducían vehículos de tierra. Pendiente: pilotos del avión de combate y escuadras con líder (ya hay órdenes de voz).
+
+ENTREGA 112b — Ventanas reparadas en Oleadas
+- Si reconstruyes las tablas de una ventana mientras un zombi está afuera, el zombi vuelve a romperlas (antes se quedaba parado y había que reiniciar). Si se atasca más de 30 s, reintenta la ventana en vez de abandonarla.
+
+ENTREGA 113 — Granadas por agujeros, bots en escaleras, bots que rompen paredes y cristales
+- Granadas: ahora son más pequeñas al chocar (ya no rebotan en un agujero de bala de 16 cm o más) y pueden entrar por los huecos que dejan los disparos.
+- Bots y escaleras de bombero (botsescala.js): en mapas con garitas (Alcatraz, Sector 7B, Frontera...), los bots libres caminan a la base de una escalera, la trepan, vigilan arriba 25-50 s y bajan. Máximo 2 a la vez; no en Zombis.
+- Bots rompen paredes y cristales (botsrompen.js): si un bot sabe dónde está un enemigo (lo vio hace poco o está a menos de 14 m) pero hay una pared fina o cristal en medio, dispara una ráfaga corta al punto de la pared; abre agujeros del tamaño de balas o rompe el cristal, igual que los jugadores (se sincroniza con los demás móviles).
+
+ENTREGA 114 — Escuadras de bots con líder (botsescuadra.js)
+- En los modos por equipos (no Todos contra todos, no Zombis) los bots de cada equipo se agrupan en escuadras de hasta 4. El líder va a los objetivos como siempre; los demás lo siguen y, al llegar, se reparten vigilando cada uno un lado.
+- El líder de TU equipo lleva un rombo dorado sobre la cabeza. Si el líder cae, el siguiente toma el mando ("¡Yo tomo el mando!").
+- Tus órdenes (Seguir, Ir, Atacar, Defender, Bomba...) mandan sobre la escuadra: el bot que obedeces sale de ella; con "Libre" vuelve a una.
+- Si ven a un enemigo, pelean normal y luego retoman a su líder.
+
+ENTREGA 115 — Recarga con cargador animado (esqueleto.js, armas3d.js, datos.js)
+- El cargador del arma en primera persona ahora es una pieza aparte. Al recargar: el arma se inclina y sube un poco para que se vea el cargador; tu mano izquierda lo agarra y lo saca hacia abajo; el cargador viejo CAE al suelo; la mano va a la cartuchera (fuera de pantalla), trae uno nuevo, lo mete desde abajo (golpecito al encajar) y tira de la palanca para montar el arma. Los sonidos (sacar, meter, montar) coinciden con esos momentos.
+- Rifles, subfusiles y ametralladoras: sale su cargador real. Pistolas: sale un cargador por abajo de la empuñadura. Francotiradores, escopetas y lanzacohetes (sin cargador desmontable): solo se ve la mano trabajando.
+- Si algún arma se ve rara (un pedazo del cargador que no sale o sale de más), dime cuál para ajustarla.
+
+ENTREGA 115 — Recarga con cargador visible
+- Al recargar (fusiles, subfusiles, ametralladoras, francotiradores y pistolas): el arma se inclina de lado y sube hacia el centro de la pantalla para que se vea todo; la mano izquierda agarra el cargador, lo saca y lo suelta (cae al suelo), baja a buscar uno nuevo, lo mete con un golpecito y tira del cerrojo.
+- En las armas cuyo cargador no es una pieza separada (pistolas), se dibuja un cargador aparte solo durante la recarga.
+- La escopeta sigue cargando cartucho por cartucho.
+- Ajustes de la pose en esqueleto.js (RLP).
+
+ENTREGA 116 — Tono propio por arma (tonoarmas.js)
+- Cada arma suena con una afinación ligeramente distinta (±8 %, las pesadas más graves y las ligeras más agudas). Solo cambia el tono: el volumen, el eco y la mezcla NO se tocan. Es siempre el mismo tono para la misma arma.
+- Si no te gusta: borra la línea de tonoarmas.js en index.html y vuelve todo como antes.
+
+ENTREGA 117 — Medallas, cámara de muerte y órdenes nuevas (medallas.js, ordenes2.js)
+- Medallas: al abatir salen insignias arriba al centro: Primera sangre, Doble baja, Triple baja, Multibaja, Cabezazo, Largo alcance, Cuerpo a cuerpo, Sigilo, Imparable (racha 5), Leyenda (10) y Dios de la guerra (15).
+- Cámara de muerte: al morir a manos de otro soldado, durante unos 2,6 s ves la escena desde los ojos de quien te eliminó (con la etiqueta REPETICIÓN) y luego sigue el panel de reaparecer de siempre.
+- Órdenes nuevas en el panel 📢 (sección "Tácticas", sin botones nuevos en pantalla):
+  · Flanquear (donde miro): tus bots rodean el punto que miras por los dos lados.
+  · Lanzar humo (donde miro): el bot más cercano lanza una nube de humo (14 s) que además bloquea la vista de los bots.
+  · Reanimar herido: tus bots corren al compañero caído (bot o tú) y lo levantan; si no hay nadie herido te lo dicen.
+
+ENTREGA 118 — Arte nuevo (hecho con Gemini): medallas y casco
+- Las 11 medallas ahora usan los dibujos nuevos (fotos/medalla_*.png, fondo transparente). Si una imagen faltara, se dibuja la insignia vectorial de antes.
+- El casco es ahora el icono del juego: pantalla de carga (fotos/icono.png) e icono de la app Android (mipmap ic_launcher, redondo y adaptable). El icono anterior queda guardado fuera del juego.
+
+ENTREGA 119 — Arte nuevo: rachas y apoyo
+- Panel de apoyo (Mochila > Apoyo y menú de rachas): cada apoyo lleva su icono nuevo: cortina de humo, artillería y ataque aéreo (fotos/racha_*.png).
+- Rachas de bajas: cada 3 bajas seguidas sale una medalla con calavera (sencilla a las 3, con llamas a las 6, coronada con llamas desde las 9).
+
+ENTREGA 120 — Arte nuevo: botones del juego (botones.js)
+- Los botones principales usan los dibujos nuevos (fotos/btn_*.png): disparar (y el segundo botón de fuego), apuntar, recargar, saltar, agacharse, tumbarse, granada (lanzar), botiquín, órdenes, cambiar arma, inclinarse izquierda/derecha y mochila.
+- Al pulsarlos se iluminan. Dentro de vehículos se dejan los iconos de siempre (cambian: bajar, bomba...).
+- Los botones sin dibujo nuevo (deslizar, correr, gesto, golpe, etc.) conservan los iconos antiguos.
+- Para volver a lo anterior: borra la línea de botones.js en index.html.
+
+ENTREGA 121 — Arte nuevo: iconos de modos de juego (iconosmodo.js)
+- Cada modo muestra su icono (fotos/modo_*.png) en el panel "Modo de juego" y en el botón de modo del menú principal: Conquista, Todos contra todos, Rey de la colina, Combate por equipos, Capturar la bandera, Zombis y Battle Royale (solo, dúos y escuadras).
+- Francotiradores no tiene icono todavía. El icono de Oleadas (fotos/modo_oleadas.png) está guardado y listo, pero Oleadas se elige con el mapa Mansión (no es un modo aparte), así que aún no se muestra en ningún sitio.
+
+ENTREGA 122 — Arte nuevo: fondos (fondosui.js)
+- Menú principal: fondo nuevo (soldado mirando la ciudad en ruinas al atardecer). El anterior queda guardado fuera del juego.
+- Pantalla de carga: ahora hay 4 fondos al azar (se suma el campamento de noche); en Oleadas sale siempre el fondo de la mansión.
+- Fin de partida: fondo de victoria (soldados celebrando) o de derrota (campo humeante con tanques) detrás del resultado.
+- Tienda: fondo de la armería detrás de las tarjetas.
+- (ENTREGA 124) Los 6 fondos se reemplazaron por las versiones nítidas hechas una por una (1280x720).
+
+ENTREGA 123 — Arte nuevo: logo e icono de la app
+- Logo "FRENTE DE BLOQUES" (casco + letras de bloques, fotos/logo.png): sale grande en la pantalla de carga inicial, con los puntos animados debajo.
+- Icono de la app Android: ahora es el casco sobre un bloque de tierra con la mira dorada (normal, redondo y adaptable; fondo #2F3C29). También es el icono pequeño (fotos/icono.png). Se ve al compilar e instalar el APK nuevo. El icono anterior (solo casco) queda guardado fuera del juego.
+
+ENTREGA 124 — Fondos nítidos (reemplazan a los de la hoja de 6): menú, carga (campamento), carga de Oleadas (mansión), victoria, derrota y tienda, a 1280x720.
+
+ENTREGA 125 — Arte nuevo: botones deslizar, correr, gesto y golpe (botones.js)
+- Los cuatro botones que faltaban ya usan el dibujo nuevo (fotos/btn_*.png). Con esto todos los botones principales del juego tienen arte nuevo.
+
+ENTREGA 126 — Arte nuevo: icono de Francotiradores (iconosmodo.js)
+- El modo Francotiradores ya tiene su icono (torre de vigía con fusil y mira dorada) en el panel de modos y en el botón de modo del menú. Con esto todos los modos tienen icono (Oleadas está guardado, pero se elige con el mapa Mansión).

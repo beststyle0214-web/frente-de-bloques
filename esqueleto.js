@@ -61,13 +61,13 @@ function viewFeel(dt){const g=guns[gi],mx=jx+(keys.KeyD||0)-(keys.KeyA||0),mag=M
  const air=!!vy;if(wasAir&&!air)dip=.16;wasAir=air;dip=Math.max(0,dip-dt*.7);
  slash=Math.max(0,slash-dt*3.2);punchT=Math.max(0,punchT-dt);const cut=Math.sin(slash*Math.PI),ins=inspectT>0?Math.sin(Math.min(1,(2.4-inspectT)/.4,inspectT/.4)*Math.PI/2):0,jab=punchT>0?Math.sin((1-punchT/.35)*Math.PI):0;
  const rl=reload>0&&!g.melee&&g.rl?Math.min(1,1-reload/g.rl):-1,tl=!reload?0:rl<0?1:rl<.18?rl/.18:rl<.76?1:Math.max(0,1-(rl-.76)/.2);reloadAnim(rl);useAnim(dt);
- const sprintPose=spr&&!g.melee;{const aL=view&&view.getObjectByName&&view.getObjectByName('armL');if(aL)aL.visible=!sprintPose}const k=Math.min(1,dt*(fireT>0?20:sprintPose?7:Math.max(7,3.5/g.ads)));
+ const sprintPose=spr&&!g.melee;{const aL=view&&view.getObjectByName&&view.getObjectByName('armL');if(aL)aL.visible=!sprintPose&&!armHide}const k=Math.min(1,dt*(fireT>0?20:sprintPose?7:Math.max(7,3.5/g.ads)));
  const wd=wallDist(cam.position,cam.getWorldDirection(wdV),1.6),wp=Math.max(0,Math.min(1,(1.15-wd)/.85));wpS+=(wp-wpS)*Math.min(1,dt*14);
- const tx=(aim?0:sprintPose?.17:g.melee?.21:.19)+s*A+lagX-cut*.2-ins*.08,
-  ty=-wpS*.1-ul*.5+(aim&&!g.melee?-((view?view.userData.sight:.1)+((view&&view.userData.dot)?.0:(window.ADSY===undefined?.05:window.ADSY))):g.melee?-.13:-.19)-Math.abs(c)*A*.9+(aim?0:Math.sin(still)*.003)+lagY-.12*tl-(vault?.25:0)-dip*.35+(sprintPose?.05:0)+ins*.05,
-  tz=wpS*.42+(g.melee?-.6:aim?-(window.ADSZ||.58):-.5)-cut*.18+(mode_==='prone'?s*A*1.3:0)+(sprintPose?.06:0)-jab*.28-(rl>.74&&rl<.92?Math.sin((rl-.74)/.18*Math.PI)*.08:0);
+ const tx=(reload&&!g.melee?RLP.x*tl:0)+(aim?0:sprintPose?.17:g.melee?.21:.19)+s*A+lagX-cut*.2-ins*.08,
+  ty=-wpS*.1-ul*.5+(reload&&!g.melee?RLP.y*tl:0)+(aim&&!g.melee?-((view?view.userData.sight:.1)+((view&&view.userData.dot)?.0:(window.ADSY===undefined?.05:window.ADSY))):g.melee?-.13:-.19)-Math.abs(c)*A*.9+(aim?0:Math.sin(still)*.003)+lagY-.12*tl-(vault?.25:0)-dip*.35+(sprintPose?.05:0)+ins*.05,
+  tz=(reload&&!g.melee?RLP.z*tl:0)+wpS*.42+(g.melee?-.6:aim?-(window.ADSZ||.58):-.5)-cut*.18+(mode_==='prone'?s*A*1.3:0)+(sprintPose?.06:0)-jab*.28-(rl>.74&&rl<.92?Math.sin((rl-.74)/.18*Math.PI)*.08:0);
  gunMesh.position.x+=(tx-gunMesh.position.x)*k;gunMesh.position.y+=(ty-gunMesh.position.y)*k;gunMesh.position.z+=(tz-gunMesh.position.z)*k;
- const rx=g.melee?.25-cut*1.3:(reload?-.5*tl:sprintPose?.2+Math.abs(c)*A*1.2:0)+lagY*1.5+ins*.35,ry=g.melee?.15+cut*.9:(sprintPose?.5+s*A*2:0)+lagX*1.8+ins*1.1,rz=(reload?.5*tl:slide>0?.3:sprintPose?.2+s*A*2:0)+(mode_==='prone'?s*A*4:0)-leanA*.1-lagX+ins*.4+jab*.5;
+ const rx=g.melee?.25-cut*1.3:(reload?RLP.rx*tl:sprintPose?.2+Math.abs(c)*A*1.2:0)+lagY*1.5+ins*.35,ry=g.melee?.15+cut*.9:(sprintPose?.5+s*A*2:0)+lagX*1.8+ins*1.1,rz=(reload?RLP.rz*tl:slide>0?.3:sprintPose?.2+s*A*2:0)+(mode_==='prone'?s*A*4:0)-leanA*.1-lagX+ins*.4+jab*.5;
  gunMesh.rotation.x=g.melee?rx:gunMesh.rotation.x+(rx+wpS*.75-gunMesh.rotation.x)*k;gunMesh.rotation.y=g.melee?ry:gunMesh.rotation.y+(ry-gunMesh.rotation.y)*k;gunMesh.rotation.z+=(rz-gunMesh.rotation.z)*k;
  leanA+=((down||mine_()?0:lean)-leanA)*Math.min(1,dt*9);
  const H={prone:.045,crouch:.032,run:.085,walk:.04}[mode_]*moving*(aim?.25:1);
@@ -115,12 +115,43 @@ function useAnim(dt){const u=typeof use!=='undefined'&&use&&!down?use:null;ul+=(
  uHandR.position.set(.1,-.02+Math.sin(t*5)*.01,.03);uHandR.rotation.set(-.4,-.3,0);
  const ang=t*(kit?7:5);uHandL.position.set(-.1+(kit?Math.cos(ang)*.05:0),(kit?Math.sin(ang)*.025:Math.abs(Math.sin(ang))*-.07),.03);uHandL.rotation.set(-.4,.3,0)}
 
-// ----- recarga en primera persona: la mano saca el cargador, cae, mete otro y monta el arma -----
-let wpS=0;const wdV=new T.Vector3();const handV=box(.075,.075,.13,0x4a5a3a,-.045,-.5,-.1),magV=box(.036,.1,.07,0x2a2a2e,-.03,-.5,-.1);handV.visible=magV.visible=false;let magDropped=false;
-function reloadAnim(rl){if(handV.parent!==gunMesh){gunMesh.add(handV);gunMesh.add(magV)}
- if(rl<0||!view){handV.visible=magV.visible=false;magDropped=false;return}
- const e=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t)),z=-.09;let hy,mag=false;
- if(rl<.2){hy=e(-.34,-.12,rl/.2)}else if(rl<.4){hy=e(-.12,-.3,(rl-.2)/.2);mag=true}else if(rl<.55){hy=-.34;mag=false}else if(rl<.72){hy=e(-.34,-.12,(rl-.55)/.17);mag=true}else if(rl<.8){hy=-.12}else{hy=e(-.12,-.34,(rl-.8)/.12)}
- handV.visible=true;handV.position.set(-.05,hy,z);magV.visible=mag;magV.position.set(-.035,hy+.07,z);
- if(rl>=.4&&!magDropped){magDropped=true;scene.updateMatrixWorld();const p=new T.Vector3();magV.getWorldPosition(p);const m=box(.036,.1,.07,0x2a2a2e,p.x,p.y,p.z);fx.push({m,life:1.1,v:new T.Vector3((Math.random()-.5)*.6,-.5,(Math.random()-.5)*.6)})}
- if(rl<.4)magDropped=false}
+// ----- recarga en primera persona (ENTREGA 115) -----
+// La mano izquierda suelta el arma, saca el cargador (que cae al suelo), va a la cartuchera, trae uno nuevo, lo mete desde abajo,
+// da un golpecito y tira de la palanca de montar. El cargador es una pieza separada del modelo del arma.
+let wpS=0;const wdV=new T.Vector3();let armHide=false;
+const RAn={v:null,old:null,nw:null,C:new T.Vector3(0,-.12,-.05),size:[.04,.1,.06],fake:false,pend:false,dropped:false};
+const manoG=new T.Group();{const gl=0x3b4a33,sk=0xd9a679,tmp=new T.Group();
+ // palma, dedos, pulgar y antebrazo con manga
+ manoG.add(box(.075,.04,.09,gl,0,0,0,tmp),box(.07,.03,.045,gl,0,-.005,-.065,tmp),box(.03,.03,.06,gl,.045,.0,-.03,tmp),box(.07,.012,.09,sk,0,.024,.0,tmp));
+ const arm=box(.055,.055,.22,0x4a5a3a,-.03,-.03,.15,tmp);arm.rotation.set(.3,-.25,0);manoG.add(arm);manoG.visible=false}
+window.RLP=window.RLP||{x:-.05,y:.3,rx:.1,rz:.8,z:.05};
+const sm_=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function preparaReload(){
+ if(RAn.v===view)return;RAn.v=view;RAn.dropped=false;
+ for(const o of[RAn.old,RAn.nw])if(o&&o.parent&&o!==(view.userData&&view.userData.mag))o.parent.remove(o);
+ const mg=view.userData&&view.userData.mag,w=WEAPONS[gi]||{};
+ if(mg){mg.geometry.computeBoundingBox();const b=mg.geometry.boundingBox,c=b.getCenter(new T.Vector3()),sz=b.getSize(new T.Vector3());
+  RAn.C.copy(c);RAn.size=[sz.x,sz.y,sz.z];RAn.old=mg;RAn.nw=new T.Mesh(mg.geometry,mg.material);RAn.nw.visible=false;view.add(RAn.nw);RAn.fake=false;RAn.pend=true}
+ else if(w.pistol){const mk=()=>{const m=box(.04,.11,.05,0x2a2a2e,0,-.215,.06,view);m.visible=false;return m};RAn.old=mk();RAn.nw=mk();RAn.C.set(0,-.215,.06);RAn.size=[.04,.11,.05];RAn.fake=true;RAn.pend=true}
+ else{RAn.old=RAn.nw=null;RAn.C.set(0,-.1,-.05);RAn.pend=false}}
+function reloadAnim(rl){if(manoG.parent!==gunMesh)gunMesh.add(manoG);
+ if(rl<0||!view){manoG.visible=false;armHide=false;if(view)view.position.set(0,0,0);if(RAn.v===view&&view){if(RAn.old&&!RAn.fake){RAn.old.visible=true;RAn.old.position.set(0,0,0)}if(RAn.fake&&RAn.old){RAn.old.visible=RAn.nw.visible=false}if(RAn.nw&&!RAn.fake)RAn.nw.visible=false}RAn.dropped=false;return}
+ preparaReload();
+ const C=RAn.C,P=new T.Vector3(-.17,-.3,.08),grip=new T.Vector3(C.x-.04,C.y,C.z),B=new T.Vector3(C.x-.04,C.y-.2,C.z),K=new T.Vector3(-.04,.045,C.z>0?.0:-.02),F=new T.Vector3(-.07,-.07,-.27);
+ const h=new T.Vector3(),old=RAn.old,nw=RAn.nw,mv=!!old;let kick=0;
+ const slideOld=-.17;
+ if(rl<.10){h.lerpVectors(P,grip,sm_(rl/.10));if(mv){old.visible=!RAn.fake;if(!RAn.fake)old.position.set(0,0,0)}}
+ else if(rl<.22){const k=sm_((rl-.10)/.12);h.copy(grip);h.y=grip.y+slideOld*k;if(mv){old.visible=true;old.position.set(0,slideOld*k,-.01*k)}}
+ else if(rl<.30){const k=sm_((rl-.22)/.08);const g2=grip.clone();g2.y+=slideOld;h.lerpVectors(g2,P.clone().add(new T.Vector3(.05,.1,0)),k);if(mv){old.visible=true;old.position.set(h.x-grip.x,h.y-grip.y,h.z-grip.z)}}
+ else if(rl<.46){const k=sm_((rl-.30)/.16);h.lerpVectors(P.clone().add(new T.Vector3(.05,.1,0)),P,k);
+  if(mv&&!RAn.dropped){RAn.dropped=true;old.visible=false;scene.updateMatrixWorld();const wp=new T.Vector3(C.x,C.y+slideOld,C.z);old.parent.localToWorld(wp);const m=box(RAn.size[0],RAn.size[1],RAn.size[2],0x2a2a2e,wp.x,wp.y,wp.z);fx.push({m,life:1.2,v:new T.Vector3((Math.random()-.5)*.8,-.4,(Math.random()-.5)*.8)});try{sfx('magout')}catch(e){}}}
+ else if(rl<.62){const k=sm_((rl-.46)/.16);h.lerpVectors(P,B,k);if(mv){nw.visible=true;nw.position.set(h.x-grip.x,h.y-grip.y,h.z-grip.z)}}
+ else if(rl<.68){const k=sm_((rl-.62)/.06);h.lerpVectors(B,grip,k);if(mv){nw.visible=true;nw.position.set(h.x-grip.x,h.y-grip.y,h.z-grip.z)}kick=k}
+ else if(rl<.78){const k=sm_((rl-.68)/.10);h.lerpVectors(grip,P,k);if(mv){nw.position.set(0,0,0);if(RAn.fake){old.visible=nw.visible=false}else{old.visible=true;old.position.set(0,0,0);nw.visible=false}}}
+ else if(rl<.90){const k=(rl-.78)/.12,a=sm_(k*1.4);h.lerpVectors(P,K,a);const pull=k>.35&&k<.75?Math.sin((k-.35)/.4*Math.PI)*.08:0;h.z+=pull;if(pull>0&&view)view.position.z=pull*.5;if(mv&&RAn.fake){old.visible=nw.visible=false}}
+ else{const k=sm_((rl-.90)/.10);h.lerpVectors(K,F,k);if(view)view.position.z*=.7}
+ if(rl<.78||rl>.9){if(view&&rl>=.78)view.position.z=0}
+ manoG.visible=rl<.97;armHide=rl<.97;manoG.position.copy(h);manoG.rotation.set(-.2,.15,rl>.78&&rl<.9?.3:-.25);
+ if(!mv&&rl<.97){manoG.position.set(-.07,-.11+Math.sin(rl*20)*.03,-.08)}
+ if(kick>.9&&view)view.position.y=-.012;else if(view&&rl>.68)view.position.y*=.8;
+}

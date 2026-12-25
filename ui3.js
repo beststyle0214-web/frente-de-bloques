@@ -85,13 +85,13 @@ function drawEq(){
 }
 function drawMj(){
  const lo=loadout(ci),pist=wcat===6,ids=WEAPONS.map((w,i)=>i).filter(i=>WEAPONS[i].cat===wcat);if(!ids.includes(shown))shown=pist?lo.p:(ids.includes(lo.w)?lo.w:ids[0]);
- const isCur=pist?lo.p===shown:lo.w===shown,a=isCur&&!pist?lo.a:{},g=gunStats(shown,a),base=gunStats(shown,{}),W=WEAPONS[shown],lvl=weaponLevel(shown),ok=pist||ALLOWED[ci].includes(shown),cu=lo.a[part];
+ const isCur=pist?lo.p===shown:lo.w===shown,a=isCur&&!pist?lo.a:{},g=gunStats(shown,a),base=gunStats(shown,{}),W=WEAPONS[shown],lvl=weaponLevel(shown),ok=(pist||ALLOWED[ci].includes(shown))&&armaOk(shown),cu=lo.a[part];
  const rows=['Daño','Alcance','Precisión','Cadencia','Movilidad','Control'];
  const L=[1,2,3,4,5,6,7,8];
  const opts=pist?[]:PARTS[part].o;const used=Object.entries(lo.a).filter(([k,v])=>k!=='camo'&&v).length;
  root.innerHTML=head('CARGA /','MEJORA DE ARMAS')+`<div class="mj"><div class="tt">${W.n.toUpperCase()} <span>• ${CATS[W.cat].toUpperCase()}</span></div>
  <div class="cats">${CATS.map((n,i)=>WEAPONS.some(w=>w.cat===i)?`<button class="b2 ${i===wcat?'on':''}" data-c="${i}">${I(CI[i]||'pistola')}${n.toUpperCase().slice(0,12)}</button>`:'').join('')}</div>
- <div class="lst">${ids.map(i=>{const k=pist||ALLOWED[ci].includes(i);return `<div class="w ${i===shown?'on':''} ${k?'':'lk'}" data-w="${i}"><img src="${thumb(i,(!pist&&lo.w===i)?lo.a:{})}" alt="">${WEAPONS[i].n}</div>`}).join('')}</div>
+ <div class="lst">${ids.map(i=>{const k=(pist||ALLOWED[ci].includes(i))&&armaOk(i);return `<div class="w ${i===shown?'on':''} ${k?'':'lk'}" data-w="${i}"><img src="${thumb(i,(!pist&&lo.w===i)?lo.a:{})}" alt="">${WEAPONS[i].n}${k?'':'<br><small>'+armaTxt(i,ci)+'</small>'}</div>`}).join('')}</div>
  <div class="gr"><img src="${thumb(shown,a)}" alt=""><div class="nv">Nivel ${lvl}</div></div>
  <div class="es"><h4>ESTADÍSTICAS</h4>${bars(g,base,rows)}<div class="acc"><button class="verde" id="mEq" ${ok?'':'disabled'}>${isCur?'EQUIPADA':ok?'EQUIPAR':'OTRA CLASE'}</button></div></div>
  <div class="ab"><div class="lvs">${L.map((n,i)=>`<span class="${n<=lvl?'ok':n===lvl+1?'nx':''}">Lv ${n}</span>${i<7?'<i></i>':''}`).join('')}</div>

@@ -79,5 +79,5 @@
  function paneShow(o,on){if(!paneG)return;const a=paneG.attributes.position;if(!o.pbk)o.pbk=a.array.slice(o.pi,o.pi+o.pl);if(on)a.array.set(o.pbk,o.pi);else a.array.fill(0,o.pi,o.pi+o.pl);a.needsUpdate=true}
  function cristalRoto(o){paneShow(o,false);try{spark(o.m.position,0xbfe6ff,10);sound(.1,3600,.25)}catch(e){}}
  const uv=updateVehicles;updateVehicles=function(){try{if(typeof CM!=='undefined'&&phase==='juego'&&playing)ventanas()}catch(e){}return uv.apply(this,arguments)};
- window.DESTR={inicia,DST,NUEVAS,PANES,ventanas};
+ window.DESTR={impacto,inicia,DST,NUEVAS,PANES,ventanas};
 })();

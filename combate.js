@@ -41,7 +41,7 @@ function explosion(c,type,own,mine,big){if(type!=='flash'){blastFx(c,type);if(is
  for(const d of doors)if(d.open&&Math.hypot(d.x-c.x,d.y-c.y,d.z-c.z)<R+.8)ids.push(d.bid);
  if(ids.length){ids.forEach(breakWall);send({t:'romper',ids})}}
 function updateGrenades(dt){for(let i=flying.length-1;i>=0;i--){const g=flying[i],p=g.m.position;g.t-=dt;g.v.y-=14*dt;let hit=false,rest=false;
- const x=p.x+g.v.x*dt;if(blocked(x,p.z,p.y,.2,0,.12)){g.v.x*=-.1;g.v.z*=.4;hit=true}else p.x=x;const z=p.z+g.v.z*dt;if(blocked(p.x,z,p.y,.2,0,.12)){g.v.z*=-.1;g.v.x*=.4;hit=true}else p.z=z;p.y+=g.v.y*dt;
+ const x=p.x+g.v.x*dt;if(blocked(x,p.z,p.y-.05,.1,0,.07)){g.v.x*=-.1;g.v.z*=.4;hit=true}else p.x=x;const z=p.z+g.v.z*dt;if(blocked(p.x,z,p.y-.05,.1,0,.07)){g.v.z*=-.1;g.v.x*=.4;hit=true}else p.z=z;p.y+=g.v.y*dt;
  const low=floor(p.x,p.z,p.y,.25,.1)+.11;if(g.v.y>0&&ceiling(p.x,p.z,p.y-.4)<p.y+.15){g.v.y=0;hit=true}if(p.y<low){p.y=low;if(g.v.y<-1)hit=true;g.v.y*=-.3;g.v.x*=.55;g.v.z*=.55;rest=Math.abs(g.v.y)<1.3}
  // la de impacto también estalla al tocar a un enemigo
  if((g.type==='impacto'||g.type==='bomba')&&!hit)hit=everyone().some(a=>!a.down&&a.id!==g.own&&enemy(g.team,g.own,a.t,a.id)&&Math.hypot(a.p.x-p.x,a.p.y+1-p.y,a.p.z-p.z)<.9);

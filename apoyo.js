@@ -26,10 +26,12 @@ function apoyoFrame(dt){if(!playing||phase!=='juego'){return}{const s=streak;if(
  for(let i=AP.jets.length-1;i>=0;i--){const j=AP.jets[i];j.m.position.addScaledVector(j.d,j.sp*dt);j.life-=dt;if(j.life<=0){scene.remove(j.m);AP.jets.splice(i,1)}}
  for(let i=AP.sm.length-1;i>=0;i--){const s=AP.sm[i];s.left-=dt;s.next-=dt;if(s.next<=0){s.next=.45;smoke.burst(s.c,22,3.2,2.4,6)}if(s.left<=0)AP.sm.splice(i,1)}}
 function apoyoPanel(c){el('h3','','Apoyo (apunta antes de pedirlo)',c);
- for(const k of['art','air','hum']){const b=el('button','chip'+(AP.cd[k]<=0?' verde':''),undefined,c);b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0';b.innerHTML='<b>'+AP_N[k]+'</b> · '+(AP.cd[k]<=0?'LISTA':'faltan '+AP.cd[k]+' bajas')+'<br><small>'+AP_D[k]+'</small>';b.onclick=()=>apCall(k)}}
+ for(const k of['art','air','hum']){const b=el('button','chip'+(AP.cd[k]<=0?' verde':''),undefined,c);b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0';b.innerHTML='<img class="apic" src="fotos/racha_'+({art:'artilleria',air:'ataque_aereo',hum:'humo'})[k]+'.png" alt="">'+'<b>'+AP_N[k]+'</b> · '+(AP.cd[k]<=0?'LISTA':'faltan '+AP.cd[k]+' bajas')+'<br><small>'+AP_D[k]+'</small>';b.onclick=()=>apCall(k)}}
 
 // botón directo de Apoyo: abre un mini menú con las 3 opciones
 function apoyoMenu(){let m=$('apmenu');if(m){m.remove();return}m=document.createElement('div');m.id='apmenu';m.style.cssText='position:fixed;right:14%;top:30%;z-index:60;background:#000c;border:1px solid #fff4;border-radius:10px;padding:6px;width:220px';document.body.appendChild(m);
- for(const k of['art','air','hum']){const b=document.createElement('button');b.className='chip'+(AP.cd[k]<=0?' verde':'');b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0';b.innerHTML='<b>'+AP_N[k]+'</b> · '+(AP.cd[k]<=0?'LISTA':'faltan '+AP.cd[k]+' bajas');b.onclick=()=>{m.remove();apCall(k)};m.appendChild(b)}
+ for(const k of['art','air','hum']){const b=document.createElement('button');b.className='chip'+(AP.cd[k]<=0?' verde':'');b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0';b.innerHTML='<img class="apic" src="fotos/racha_'+({art:'artilleria',air:'ataque_aereo',hum:'humo'})[k]+'.png" alt="">'+'<b>'+AP_N[k]+'</b> · '+(AP.cd[k]<=0?'LISTA':'faltan '+AP.cd[k]+' bajas');b.onclick=()=>{m.remove();apCall(k)};m.appendChild(b)}
  setTimeout(()=>{if(m.parentNode)m.remove()},6000)}
 {const b=$('apoyo');if(b)b.onpointerdown=e=>{if(typeof editing!=='undefined'&&editing||!playing)return;if(down||isZ(team))return say('No puedes pedir apoyo ahora');apoyoMenu()}}
+
+{const st=document.createElement('style');st.textContent='.apic{width:36px;height:36px;vertical-align:middle;margin-right:8px;image-rendering:pixelated}';document.head.appendChild(st)}

@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def frenteVersion = Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
+
 android {
     namespace "com.frentebloques.juego"
     compileSdk rootProject.ext.compileSdkVersion
@@ -8,8 +10,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // ENTREGA 138: el número de versión sube solo en cada compilación (lo da GitHub con VERSION_CODE), así cada APK instala SOBRE la anterior
-        versionCode (System.getenv('VERSION_CODE') ?: '1').toInteger()
-        versionName "1." + (System.getenv('VERSION_CODE') ?: '0')
+        versionCode frenteVersion
+        versionName "1." + frenteVersion
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

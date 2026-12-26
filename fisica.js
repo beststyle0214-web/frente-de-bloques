@@ -37,9 +37,16 @@
   const m=mine_();if(m&&m.t.boat&&typeof myModelVisible!=='undefined'&&myModelVisible.m)myModelVisible.m.visible=false}
  // ---------- nadar en primera persona: brazadas alternas delante de la cámara ----------
  const piel=new T.MeshLambertMaterial({color:0xd9a679}),manga=new T.MeshLambertMaterial({color:0x3b4a32});
- const nb=[];for(const s of[-1,1]){const g=new T.Group(),a=new T.Mesh(new T.BoxGeometry(.1,.1,.5),piel),b=new T.Mesh(new T.BoxGeometry(.13,.13,.3),manga);a.position.z=-.25;b.position.z=.05;g.add(a,b);g.position.set(s*.26,-.32,-.5);g.visible=false;cam.add(g);nb.push(g)}
+ const cj=(w,h,d,m,x,y,z,pa,rx,rz)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(rz)o.rotation.z=rz;pa.add(o);return o};
+ // ENTREGA 127: brazo con forma real: manga, antebrazo, muñeca, palma abierta, 4 dedos y pulgar (ya no son bloques)
+ const nb=[];for(const s of[-1,1]){const g=new T.Group(),h=new T.Group();h.position.z=-.3;g.add(h);
+  cj(.095,.095,.7,manga,0,0,.4,h);cj(.085,.075,.3,piel,0,0,-.1,h);cj(.065,.05,.05,piel,0,0,-.25,h);
+  cj(.1,.035,.1,piel,0,0,-.31,h);
+  for(let k=0;k<4;k++){const x=-.036+k*.024,l=k===1||k===2?.09:.075;cj(.021,.026,l,piel,x,0,-.36-l/2+.04,h)}
+  cj(.03,.028,.07,piel,s*.065,-.004,-.3,h,0,s*-.6);
+  g.scale.setScalar(.7);g.position.set(s*.18,-.42,-.45);g.visible=false;cam.add(g);nb.push(g)}
  const or=ren.render;ren.render=function(){try{const nad=swimming&&playing&&!down&&!third&&!enAire()&&!(typeof mine_==='function'&&mine_());const t=performance.now()/1000,mv=Math.min(1,Math.hypot(jx,jy)+(keys.KeyW?1:0));
-  nb.forEach((g,i)=>{g.visible=nad;if(nad){const f=t*(2.2+mv*2.2)+i*Math.PI,s=Math.sin(f);g.rotation.x=-.5+s*(.6+mv*.5);g.rotation.z=(i?-1:1)*(.12+Math.max(0,Math.cos(f))*.25);g.position.y=-.34+Math.max(0,s)*.18*(1+mv);g.position.z=-.5-Math.max(0,-s)*.1*mv}});
+  nb.forEach((g,i)=>{g.visible=nad;if(nad){const f=t*(2.2+mv*2.2)+i*Math.PI,s=Math.sin(f);g.rotation.x=-.02+s*(.3+mv*.25);g.rotation.z=(i?-1:1)*(.12+Math.max(0,Math.cos(f))*.25);g.position.y=-.36+Math.max(0,s)*.12*(1+mv);g.position.z=-.5-Math.max(0,-s)*.1*mv}});
   if(nad&&typeof gunMesh!=='undefined')gunMesh.visible=false;
   if(nad){cam.rotation.z+=Math.sin(t*2.2)*.012;cam.position.y+=Math.sin(t*1.6)*.015}
  }catch(e){}return or.apply(this,arguments)};

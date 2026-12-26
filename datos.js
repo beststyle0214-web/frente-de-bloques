@@ -72,7 +72,7 @@ const PRIMARY=cats=>WEAPONS.map((w,i)=>i).filter(i=>cats.includes(WEAPONS[i].cat
 const ALLOWED=[[0,1,4,7],[0,1,2,7],[1,2,7],[3,0,8],[1,2,7,8],[4,5]].map(PRIMARY);
 // Aditamentos: [nombre, nivel, cambios]. En los cambios: valores que multiplican cada estadística
 const PARTS={
-mira:{t:'Mira',o:[['De hierro',1,{}],['Punto rojo',1,{spread:.9,ads:1.04}],['Holográfica',1,{spread:.84,ads:1.08,mob:.99}],['Aumento 4x',2,{spread:.7,ads:1.22,hip:1.1}],['Aumento 8x',3,{spread:.55,ads:1.4,mob:.96,hip:1.15}]]},
+mira:{t:'Mira',o:[['De hierro',1,{}],['Punto rojo',1,{spread:.9,ads:1.04}],['Holográfica',1,{spread:.84,ads:1.08,mob:.99}],['Aumento 4x',2,{spread:.7,ads:1.22,hip:1.1}],['Aumento 6x',3,{spread:.55,ads:1.4,mob:.96,hip:1.15}],['Aumento 2x',1,{spread:.8,ads:1.12,hip:1.05}]]},
 boca:{t:'Boca del cañón',o:[['Sin pieza',1,{}],['Silenciador',2,{kick:.92,range:.88,ads:1.05,quiet:1}],['Compensador',1,{kick:.78,hip:1.14}],['Apagallamas',1,{kick:.9,spread:.93,ads:1.04}],['Freno de boca',3,{kick:.72,spread:1.12}]]},
 canon:{t:'Cañón',o:[['Estándar',1,{}],['Largo',1,{range:1.3,spread:.86,ads:1.14,mob:.95}],['Corto',1,{ads:.86,mob:1.06,range:.74,spread:1.14}],['Pesado',2,{dmg:1.08,kick:.92,rate:1.1,mob:.95}]]},
 bajo:{t:'Bajo el cañón',o:[['Nada',1,{}],['Empuñadura vertical',1,{kick:.82,ads:1.07}],['Empuñadura angular',1,{ads:.88,kick:1.09}],['Bípode',2,{prone:.5,mob:.95,ads:1.04}]]},
@@ -88,7 +88,8 @@ function cleanParts(a={}){const o={};let n=0;for(const k in PARTS){let v=a[k]|0;
 function classSets(c){let l=S.loadout[c];if(!l||!Array.isArray(l.sets))l=S.loadout[c]={sel:0,sets:[0,1,2].map(i=>({w:ALLOWED[c][i%ALLOWED[c].length],a:{},p:PISTOLS[0]}))};l.sel=Math.max(0,Math.min(2,l.sel|0));return l}
 function loadout(c){const l=classSets(c),x=l.sets[l.sel];return{w:mode==='franco'?([4,5].includes(x.w)?x.w:4):ALLOWED[c].includes(x.w)?x.w:ALLOWED[c][0],p:PISTOLS.includes(x.p)?x.p:PISTOLS[0],a:cleanParts(x.a)}}
 function gunStats(i,a={}){const g={...WEAPONS[i],prone:1};if(!g.pistol)for(const k in PARTS){const m=k!=='camo'&&PARTS[k].o[a[k]|0]?.[2];if(!m)continue;for(const s in m){if(s==='quiet')g.quiet=true;else g[s]*=m[s]}}
- g.mag=Math.max(1,Math.round(g.mag));g.dmg=Math.round(g.dmg);const m=g.pistol?0:a.mira|0;g.scope=m===4?20:m===3?32:g.snipe?24:0;g.zoom=g.scope||(m===2?44:m===1?49:54);return g}
+ g.mag=Math.max(1,Math.round(g.mag));g.dmg=Math.round(g.dmg);const m=g.pistol?0:a.mira|0;g.scope=m===4?20:m===3?32:g.snipe?24:0;g.zoom=g.scope||(m===5?40:m===2?44:m===1?49:54);
+ g.opt=m===1?'punto':m===2?'holo':m===3?'x4':m===4?'x6':m===5?'x2':g.snipe?'sniper':null;return g}   // g.opt = imagen de la mira nueva (fotos/mira_*.png, ver miras.js)
 // Barras de la armería: nombre, valor de 0 a 1, texto
 function statRows(g){const c=v=>Math.max(.03,Math.min(1,v));return[['Daño',c(g.dmg/130),g.dmg],['Alcance',c(g.range/200),Math.round(g.range)+' m'],['Cadencia',c(60/g.rate/1100),Math.round(60/g.rate)],['Precisión',c(1-g.spread/.06),''],['Control',c(1-g.kick/.12),''],['Desde la cadera',c(1-g.hip/.11),''],['Apuntado',c(1-(g.ads-.08)/.75),g.ads.toFixed(2)+' s'],['Movilidad',c((g.mob-.65)/.65),Math.round(g.mob*100)],['Recarga',c(1-(g.rl-.7)/6),g.rl.toFixed(1)+' s'],['Cargador',c(g.mag/150),g.mag]]}
 // Une muchas piezas pequeñas en un solo objeto (rinde mejor en el teléfono)

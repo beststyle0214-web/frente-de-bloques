@@ -45,10 +45,22 @@ const huesos=(m,f,amp)=>{const g=n=>m.getObjectByName(n);
 function enEscalera(o){const p=o.m.position;for(const l of L()){const d=Math.hypot(p.x-(l.x+l.nx*.4),p.z-(l.z+l.nz*.4));if(d<.6&&p.y>l.y0+.5&&p.y<l.y1-.1){const g=floor(p.x,p.z,p.y);if(p.y-g>.6)return l}}return null}
 // primera persona: dos manos que se turnan delante de la cámara
 const piel=new THREE.MeshLambertMaterial({color:0xd9a679}),guante=new THREE.MeshLambertMaterial({color:0x2c3a2a});
-const manos=[];for(const s of[-1,1]){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(.06,.06,.3),piel),h=new THREE.Mesh(new THREE.BoxGeometry(.09,.07,.09),guante);b.position.z=.08;h.position.z=-.1;g.add(b,h);g.visible=false;cam.add(g);manos.push(g)}
+// ENTREGA 127: manos con forma de mano (antebrazo con manga, muñeca, palma, 4 dedos y pulgar enrollados en el peldaño), no bloques sueltos
+const manga=new THREE.MeshLambertMaterial({color:0x4a5a3a});
+const caja=(w,h,d,m,x,y,z,pa,rx,rz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(rz)o.rotation.z=rz;pa.add(o);return o};
+function mano(lado){const g=new THREE.Group();
+ caja(.075,.075,.34,manga,0,0,.27,g);                 // antebrazo (manga)
+ caja(.085,.085,.05,manga,0,0,.1,g);                  // puño de la manga
+ caja(.062,.05,.06,piel,0,0,.06,g);                   // muñeca
+ caja(.095,.045,.1,guante,0,.004,-.005,g);            // palma con guante
+ for(let k=0;k<4;k++){const x=-.036+k*.024;            // 4 dedos: primero hacia delante y luego doblados sobre el peldaño
+  caja(.021,.026,.05,guante,x,.012,-.075,g,.15);caja(.02,.024,.04,guante,x,-.018,-.1,g,1.1)}
+ caja(.03,.03,.06,guante,lado*.058,-.008,-.03,g,0,lado*.5);   // pulgar
+ g.visible=false;cam.add(g);return g}
+const manos=[mano(-1),mano(1)];
 const or=ren.render;ren.render=function(){try{
   const t=fase;
-  manos.forEach((g,i)=>{g.visible=!!C&&!third;if(C&&!third){const s=Math.sin(t+i*Math.PI);g.position.set((i?1:-1)*.17,-.2+s*.12,-.6);g.rotation.set(-.8-s*.2,0,0)}});
+  manos.forEach((g,i)=>{g.visible=!!C&&!third;if(C&&!third){const s=Math.sin(t+i*Math.PI);g.position.set((i?1:-1)*.2,-.26+s*.13,-.5);g.rotation.set(.55+s*.15,(i?-1:1)*.12,0)}});
   if(C&&typeof gunMesh!=='undefined')gunMesh.visible=false;
  }catch(e){}return or.apply(this,arguments)};
 // el esqueleto se sincroniza dentro de soldados.js: ahí se llama a POSE_EXTRA justo antes de copiar los huesos

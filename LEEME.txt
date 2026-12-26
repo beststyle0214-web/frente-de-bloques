@@ -1108,3 +1108,72 @@ ENTREGA 125 — Arte nuevo: botones deslizar, correr, gesto y golpe (botones.js)
 
 ENTREGA 126 — Arte nuevo: icono de Francotiradores (iconosmodo.js)
 - El modo Francotiradores ya tiene su icono (torre de vigía con fusil y mira dorada) en el panel de modos y en el botón de modo del menú. Con esto todos los modos tienen icono (Oleadas está guardado, pero se elige con el mapa Mansión).
+
+ENTREGA 127 — Arreglos tras probar en el teléfono (oleadasbots.js, opticas.js, escaleras.js, rendimiento.js, carga.js, ia.js, index.html)
+- Mansión de Oleadas: los 3 bots aliados ya NO se quedan en un bulto. Cada uno recibe su propia ventana que vigilar (se colocan a unos metros dentro de la sala, repartidos), y cada 40 s rotan de puesto. Si les das una orden, esa orden manda.
+- Pantalla negra "CARGANDO...0%": eliminada. Desde el primer instante sale el logo con los tres puntos (ya no se ve la barra negra).
+- Mira del francotirador: se dibuja más ligera (el oscurecido exterior pasa a ser un degradado normal en vez de un trazo enorme), por si el teléfono fallaba al pintarla y quedaba en blanco. [No pude probarlo en un móvil: si vuelve a salir en blanco, avísame con el nombre del arma y el mapa.]
+- Subir escalera: las manos ahora tienen forma de mano (manga, muñeca, palma con guante, 4 dedos y pulgar sobre el peldaño) en vez de dos bloques.
+- Rendimiento (Q5): el ajuste automático de calidad ahora comprueba si bajar un escalón de verdad mejora los FPS. Si no mejora (el teléfono va justo de procesador, no de imagen), lo deshace y NO baja más: así no se queda siempre en Q5 (borroso, sin vegetación) sin ganar nada. Se reinicia en cada partida.
+
+ENTREGA 128 — Buque de guerra con cañón + bots pilotos de avión (buque.js, pilotos.js, naval.js intacto)
+- BUQUE DE GUERRA (buque.js): vehículo grande (26 m, 3600 de vida) con cañón naval 127 mm. Nace uno por equipo en los mapas con agua (Alcatraz). También sale en "Crea tu mapa" → Vehículos → Buque (solo en agua).
+  Asiento del puente: conduces y disparas el cañón (como el tanque, con el panel militar). Otros 2 asientos de cubierta.
+  Los bots lo tripulan (naval.js lo conduce) y el bot del puente dispara el cañón a enemigos o vehículos que ve entre 40 y 150 m (cada 7-10 s, con algo de error).
+  Probado: nacen los 2 buques, los bots suben y navegan, se disparan entre sí (9 obuses en 90 s), el jugador sube y dispara el cañón.
+- AVIÓN CON PILOTO BOT (pilotos.js): despega, sube a 30-40 m, vuela a una zona enemiga, suelta hasta 6 bombas, vuelve a la base y aterriza. Esquiva el borde del mapa y obstáculos.
+  Probado en simulador (despegue, vuelo, bombas, aterrizaje, sin choques). NOTA: ningún mapa de serie trae aviones ni helicópteros; solo aparecen en "Crea tu mapa" (o en el modo por defecto sin mapa).
+
+ENTREGA 129 — MIRAS NUEVAS (miras.js, datos.js, lobby.js, opticas.js, menus.js, fotos/mira_*.png)
+- 6 miras nuevas (imágenes de Gemini con la lente recortada para que se vea el mundo): sniper, 6x, 4x, 2x, punto rojo y holográfica. Al apuntar se muestra la mira y se oculta el arma.
+- Se eligen en Armería → Mira: De hierro / Punto rojo / Holográfica / Aumento 4x / Aumento 6x (antes "8x", mismos números) / Aumento 2x (nueva, al final de la lista). Los 7 francotiradores traen la mira sniper de serie (con mira de hierro elegida); si les pones otra, usan esa.
+- Sniper, 6x y 4x tapan con negro todo lo de fuera del visor. Punto rojo, holográfica y 2x dejan ver el mundo alrededor del marco.
+- Zoom por mira: punto rojo 49, holográfica 44, 2x 40, 4x 32, 6x 20, sniper 24 (grados de campo de visión; menor = más cerca).
+- La mira SVG antigua del sniper (con brújula y distancia) ya no se usa.
+- (129b) Las miras ya no quedan "cortadas y flotando" abajo: la imagen ahora llega hasta el borde inferior de la pantalla y el soporte sale por el borde. El centro de la lente sigue en el centro exacto de la pantalla.
+
+ENTREGA 130 — MEDIR RENDIMIENTO (diagnostico.js)
+- Ajustes (dentro de una partida) → al final del panel: botón "Medir rendimiento". Dura ~35 s, no toques nada.
+- Mide 5 situaciones (normal, sin interfaz, mitad de resolución, sin soldados, sin decorado) y dice si frena el procesador, la imagen, la interfaz, los soldados o el decorado.
+- Al final sale un informe: pulsa "Copiar informe" o haz captura y mándamelo. Con eso decido si unir árboles/rocas o bajar el detalle lejano.
+- Otros cambios sin nota previa: brazos al nadar (fisica.js) con forma real de brazo.
+
+ENTREGA 131 — PULIDO VISUAL
+- Solo sale UN contador de FPS (el del panel superior derecho) y únicamente si "Mostrar fotogramas (FPS)" está activo en Ajustes.
+- Al apuntar con mira, ya no aparecen avisos de texto (p. ej. "Rendimiento bajo") sobre la mira.
+
+ENTREGA 132 — CALIDAD FIJA
+- Ajustes → Gráficos → "Ajuste de calidad en partida": Automático (como antes) / Q0 máxima / Q2 media / Q5 mínima.
+- Si eliges una fija, el juego NO la cambia solo (útil si el automático te baja a Q5 sin necesidad). Se guarda en tu cuenta.
+- "Medir rendimiento" ahora sí pausa el ajuste automático mientras mide.
+
+ENTREGA 133 — MINIMAPA MÁS CLARO (minimapa.js)
+- Cono amarillo suave de hacia dónde miras y dos anillos de distancia.
+- Compañeros caídos (que puedes revivir) aparecen con una cruz blanca con borde rojo.
+- Vehículos de tu equipo con una flecha blanca que indica hacia dónde apuntan.
+- (La brújula N/E/S/O del borde ya existía en el HUD.)
+
+ENTREGA 134 — AVIONES, HELICÓPTEROS Y BUQUE
+- aeronaves.js: en bosque, nieve, ciudad, alcatraz y sector 7B ahora nace 1 avión + 1 helicóptero por equipo cerca de su base (no en mansión ni en Zombis; la isla de serie ya los traía). Los bots los pilotean.
+- pilotos.js: el avión bot ahora aterriza en SU base (antes usaba coordenadas fijas de la isla), con senda de planeo, y el piloto baja al parar.
+- buque.js: el asiento de popa (2.º) tiene ametralladora para el jugador; el asiento del puente maneja el cañón.
+
+ENTREGA 135 — BUQUE YA NO SE ATASCA EN LA COSTA (naval.js)
+- El buque (26 m) mira la costa más lejos al navegar (antes la miraba a la altura de su proa y chocaba).
+- Si avanza y no se mueve, da marcha atrás girando unos segundos.
+- Si sigue encajado (ni adelante ni atrás), se recoloca en el agua libre más cercana.
+- Las lanchas pequeñas se comportan como antes.
+
+ENTREGA 136 — TORRETA AUTOMÁTICA EN OLEADAS (torreta.js)
+- Mansión, sala principal (cerca de "Daño extra"): cartel "Torreta automática · 1500 pts". Pulsa el botón de acción para comprarla.
+- Se coloca delante de ti, dispara sola a los zombis a menos de 16 m que vea (no a través de paredes ni tablones), dura 80 s. Máximo 3 a la vez.
+- En partida con varios móviles, los demás la ven colocarse, apuntar y disparar; el daño lo calcula el anfitrión.
+
+ENTREGA 137 — ICONOS Y DESPEGUE DE AVIONES
+- iconosextra.js: los 32 objetos que no tenían icono en "Crea tu mapa" (iglesia, comisaría, gasolinera, coches destruidos, barricada, generador, fogata, rocas, cactus, palmera…) ya lo tienen. Ahora ningún objeto queda sin icono.
+- pilotos.js: el avión bot despega mucho antes: espera inicial 3–8 s (antes 8–18) y, si no hay soldado cerca, el más próximo (hasta 150 m) corre al avión. Entre salidas espera 15–30 s (antes 30–60).
+
+ENTREGA 138 — APK POR VERSIONES, SIN DESINSTALAR
+- Antes cada APK se firmaba con una llave distinta (la crea GitHub al azar) y Android obligaba a desinstalar la anterior.
+- Ahora: llave fija apk/android/app/frente.keystore (NO borrar), versionCode = número de ejecución de Actions (sube solo), nombre del archivo FrenteDeBloques-v1.N.apk.
+- Solo la primera vez con esta llave hay que desinstalar la APK vieja; después se instala encima y conserva los datos.

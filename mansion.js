@@ -86,6 +86,7 @@ window.MANSION_BUILD=function(ox,oz){
   {k:'perk',x:X(-8),z:Z(-12),id:'resist',cost:2500,room:'cocina',n:'Resistencia'},
   {k:'perk',x:X(18),z:Z(8),id:'recarga',cost:1500,room:'comedor',n:'Recarga rápida'},
   {k:'perk',x:X(-8),z:Z(14),id:'dano',cost:3000,room:'sala',n:'Daño extra'},
+  {k:'torreta',x:X(-14),z:Z(14.5),cost:1500,room:'sala',n:'Torreta automática'},
   // piso 2
   {k:'arma',x:X(-14),z:Z(-15.5),y:FL[0],w:'LP Halcón',cost:1500,room:'piso2'},
   {k:'caja',x:X(8),z:Z(-13),y:FL[0],cost:950,room:'piso2'},

@@ -38,3 +38,9 @@ NOTAS
 - Chat de voz y comandos de voz dentro de la APK: usan el microfono; Android pedira permiso la primera vez.
   Es lo mas incierto de probar (depende de la version de WebView del telefono).
 - El archivo apk/java/Relay.java y apk/android/app/src/main/java/.../Relay.java deben ser iguales.
+
+=== ACTUALIZAR SIN DESINSTALAR (desde la entrega 138) ===
+- La APK ahora se firma SIEMPRE con la misma llave (apk/android/app/frente.keystore). No la borres ni la cambies.
+- Cada compilación en GitHub lleva un número de versión que sube solo: el archivo se llama FrenteDeBloques-v1.N.apk (N = número de la ejecución en Actions).
+- Para actualizar: descarga la APK nueva e instálala ENCIMA de la anterior (sin desinstalar). Se conservan tus datos.
+- UNA SOLA VEZ (al pasar a esta primera versión con llave fija) hay que desinstalar la APK vieja, porque estaba firmada con otra llave. Después ya no.

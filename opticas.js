@@ -5,7 +5,7 @@
 (function(){
 const NS='http://www.w3.org/2000/svg',FONT="font-family:'Rajdhani','Roboto Condensed','Arial Narrow',sans-serif;font-weight:600";
 const st=document.createElement('style');st.textContent=`#opt{position:fixed;inset:0;z-index:5;pointer-events:none;display:none}#opt svg{width:100%;height:100%;display:block}
-#opt text{${FONT};fill:#fff;letter-spacing:.02em}#opt .tint{position:absolute;inset:0}
+#opt text{${FONT};fill:#fff;letter-spacing:.02em}#opt .tint{position:absolute;inset:0}#opt .surr{position:absolute;inset:0;--r:calc(390*min(100vw/2200,100vh/900));background:radial-gradient(circle at 50% 50%,transparent 0,transparent calc(var(--r) - 1px),rgba(0,0,0,.97) var(--r))}#opt svg{position:relative}
 body.opts #lente,body.opts #vmira,body.opts #mira{display:none!important}`;document.head.appendChild(st);
 const root=document.createElement('div');root.id='opt';document.body.appendChild(root);
 let cur=null,refs={},tAct=0,nvT=0,nvInfo=null;
@@ -30,7 +30,6 @@ function pintaCinta(g,b){const c=+g.dataset.c,w=+g.dataset.w,col=g.dataset.col,s
 const DIR=['N','NE','E','SE','S','SW','W','NW'],dirTxt=b=>DIR[Math.round(b/45)%8];
 // ---------- 1. FRANCOTIRADOR ----------
 function sn(){const C='#0b0b0b',cy='#7fe6ff';let t='';
- t+=`<path fill="#000" fill-opacity=".97" fill-rule="evenodd" d="M-600 -300H2200V1200H-600Z M800 450m-390 0a390 390 0 1 0 780 0a390 390 0 1 0-780 0Z"/>`;
  t+=circ(800,450,402,'#17181a',40)+circ(800,450,384,'#3a3c40',5)+circ(800,450,424,'#0a0a0b',10);
  // perilla lateral (torreta de ajuste)
  t+=rect(1196,400,58,110,'#17181a','#34363a',3,14)+[0,1,2,3,4,5,6].map(i=>line(1204,412+i*14,1246,412+i*14,'#2a2c30',2)).join('');
@@ -164,12 +163,12 @@ function quien(){try{
  if(window.OPTICA&&OPTICA.f)return OPTICA.f;
  if(nvT>0)return 'nv';
  if(document.body.classList.contains('zoomveh')){const m=mine_();if(m){if(m.t.cannon)return 'tk';if(m.t.boat)return 'bt';return 'mg'}}
- if(playing&&!down&&aim&&guns[gi]&&guns[gi].scope>=20&&adsT>.9&&!mine_())return 'sn';
+ // (la mira de francotirador ahora es la imagen de miras.js)
  }catch(e){}return null}
 const T=(id,v)=>{v=String(v).replace(/\s*\[[^\]]*\]/g,'');if(/[A-Za-zÁ-ú]{3,}/.test(v))return;const n=refs[id]||(refs[id]=root.querySelector('#o_'+id));if(n&&n.textContent!==String(v))n.textContent=v};
 const bearing=()=>{let b=(-yaw*180/Math.PI)%360;return b<0?b+360:b};
 function rango(){try{const d=new THREE.Vector3();cam.getWorldDirection(d);const w=wallDist(cam.position.clone(),d,900);return w<900?Math.round(w):null}catch(e){return null}}
-function pinta(k){if(k!==cur){cur=k;refs={};root.innerHTML=k?MAKE[k]().replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>'font-size="'+Math.round(n*1.4)+'"'):'';root.style.display=k?'block':'none';document.body.classList.toggle('opts',!!k)}}
+function pinta(k){if(k!==cur){cur=k;refs={};root.innerHTML=k?(k==='sn'?'<div class="surr"></div>':'')+MAKE[k]().replace(/font-size="(\d+(?:\.\d+)?)"/g,(m,n)=>'font-size="'+Math.round(n*1.4)+'"'):'';root.style.display=k?'block':'none';document.body.classList.toggle('opts',!!k)}}
 function upd(dt){const k=quien();pinta(k);if(!k)return;tAct-=dt;if(tAct>0)return;tAct=.1;
  const b=bearing();root.querySelectorAll('[id^="o_cinta"]').forEach(g=>{pintaCinta(g,b)});
  // las cintas necesitan su posición vertical: se leen del id (x+y)

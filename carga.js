@@ -8,9 +8,9 @@
  @keyframes sal{0%,100%{transform:translateY(0);opacity:.55}45%{transform:translateY(-14px);opacity:1}}
  @keyframes spl{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}`;
  document.head.appendChild(css);
- let sp=null,vis=false,t0=0;
+ let sp=document.getElementById('splash'),vis=!!sp,t0=performance.now();if(vis)document.body.classList.add('cargando');
  const css2=document.createElement('style');css2.textContent='body.cargando>*:not(#splash):not(#carga):not(script):not(style){visibility:hidden!important}#carga #cfoto,#carga #cpie{display:none!important}#panel{z-index:110!important}';document.head.appendChild(css2);
- function crea(){if(!sp){sp=document.createElement('div');sp.id='splash';sp.innerHTML='<img src="fotos/logo.png" alt="Frente de Bloques"><div class="pt"><i></i><i></i><i></i></div>';document.body.appendChild(sp)}return sp}
+ function crea(){if(!sp)sp=document.getElementById('splash');if(!sp){sp=document.createElement('div');sp.id='splash';sp.innerHTML='<img src="fotos/logo.png" alt="Frente de Bloques"><div class="pt"><i></i><i></i><i></i></div>';document.body.appendChild(sp)}return sp}
  // el icono se muestra SIEMPRE que la pantalla de carga antigua (barra) esté activa, en cualquier lugar donde salga; así no queda ninguna barra inmóvil.
  // mientras carga, todo lo demás (marcador del battle royale, chat, botones...) queda oculto.
  function tick(){try{const c=document.getElementById('carga'),on=!!c&&getComputedStyle(c).display!=='none';

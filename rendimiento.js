@@ -7,19 +7,27 @@
 (function(){
  window.GOB={nivel:0,dk:1,veg:1};window.GOB_ON=true;
  const NIV=[{s:1,dk:1,v:1,sh:1},{s:.9,dk:1,v:1,sh:1},{s:.8,dk:.9,v:.7,sh:1},{s:.7,dk:.8,v:.5,sh:0},{s:.62,dk:.7,v:.3,sh:0},{s:.55,dk:.6,v:0,sh:0}];
- let tPrev=0,acc=0,n=0,okWin=0,cool=0,lockUp=0,lastDown=-99,lastUp=-99,sombraUser=null;
+ let tPrev=0,acc=0,n=0,okWin=0,cool=0,lockUp=0,lastDown=-99,lastUp=-99,sombraUser=null,antes=0,chk=false,tope=NIV.length-1,salta=0;
  const ahora=()=>performance.now()/1000;
  const objetivoMs=()=>1000/Math.min(60,S.opt.cap||60);
  function aplica(){const N=NIV[GOB.nivel];dynScale=N.s;GOB.dk=N.dk;GOB.veg=N.v;
   try{if(window.GRN){GRN.cx=1e9}}catch(e){}
   try{if(N.sh===0){if(ren.shadowMap.enabled){sombraUser=true;shadows(false)}}else if(sombraUser&&S.opt.shad){shadows(true);sombraUser=null}}catch(e){}
   try{applyOpt()}catch(e){}}
+ // ENTREGA 132: calidad fija elegida por el jugador (S.opt.qfix: 0 = automática, 1..6 = nivel Q0..Q5 fijo; el gobernador no la cambia)
+ window.GOB_FIJA=function(){const q=S.opt.qfix|0;if(q>0&&GOB.nivel!==q-1){GOB.nivel=Math.min(NIV.length-1,q-1);aplica()}else if(!q&&GOB.nivel){GOB.nivel=0;aplica()}};
  function paso(ms){const T0=objetivoMs(),t=ahora();
+  if(S.opt.qfix>0){if(GOB.nivel!==S.opt.qfix-1)GOB_FIJA();return}
+  if(window.GOB_ON===false)return;
+  if(salta>0){salta--;return}      // las primeras imágenes tras un cambio de calidad no cuentan (el cambio mismo da un tirón)
   acc+=ms;n++;if(n<45)return;const media=acc/n;acc=n=0;
-  if(media>T0*1.15&&GOB.nivel<NIV.length-1&&t-lastDown>2.2){
+  // ENTREGA 127: si bajar la calidad NO mejoró los FPS (el móvil se limita por el procesador, no por la imagen), se deshace y no se baja más:
+  // así no se queda siempre en Q5 (borroso, sin vegetación y sin lejanía) sin ganar nada.
+  if(chk){chk=false;if(GOB.nivel>0&&media>antes*.93){GOB.nivel--;tope=GOB.nivel;lastUp=t;lastDown=t;lockUp=t+120;salta=12;aplica();return}}
+  if(media>T0*1.15&&GOB.nivel<tope&&t-lastDown>2.2){
     if(t-lastUp<15)lockUp=t+40;      // subió hace poco y volvió a fallar: se queda abajo un buen rato
-    GOB.nivel++;lastDown=t;okWin=0;aplica();return}
-  if(media<T0*1.04&&GOB.nivel>0&&t>lockUp&&t-lastDown>8&&t-lastUp>4){if(++okWin>=4){okWin=0;GOB.nivel--;lastUp=t;aplica()}}else if(media>=T0*1.04)okWin=0}
+    antes=media;chk=true;GOB.nivel++;lastDown=t;okWin=0;salta=12;aplica();return}
+  if(media<T0*1.04&&GOB.nivel>0&&t>lockUp&&t-lastDown>8&&t-lastUp>4){if(++okWin>=4){okWin=0;GOB.nivel--;lastUp=t;salta=12;aplica()}}else if(media>=T0*1.04)okWin=0}
  // ---- recorte de personajes fuera de cámara ----
  const fr=new T.Frustum(),mx=new T.Matrix4(),sp=new T.Sphere(new T.Vector3(),1.7);
  function recorta(){cam.updateMatrixWorld();mx.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);fr.setFromProjectionMatrix(mx);
@@ -35,7 +43,7 @@
     tPrev=t}else{tPrev=0;acc=n=0}}catch(e){}
   return or.apply(this,arguments)};
  // al empezar partida el gobernador parte desde la mejor calidad
- const nm=newMatch;newMatch=function(){try{if(GOB.nivel){GOB.nivel=0;aplica()}acc=n=0;okWin=0;lockUp=0}catch(e){}return nm.apply(this,arguments)};
+ const nm=newMatch;newMatch=function(){try{if(S.opt.qfix>0)GOB_FIJA();else if(GOB.nivel){GOB.nivel=0;aplica()}tope=NIV.length-1;chk=false;salta=0;acc=n=0;okWin=0;lockUp=0}catch(e){}return nm.apply(this,arguments)};
  // nivel en el contador de FPS
  setInterval(()=>{try{const e=document.getElementById('fps');if(e&&S.opt.fps&&!/ Q\d/.test(e.textContent))e.textContent+=' Q'+GOB.nivel;else if(e&&/ Q\d/.test(e.textContent))e.textContent=e.textContent.replace(/ Q\d/,' Q'+GOB.nivel)}catch(x){}},500);
 })();

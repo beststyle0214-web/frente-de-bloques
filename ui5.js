@@ -49,7 +49,7 @@ const pcss=document.createElement('style');pcss.textContent=`#perfilhud{position
 #perfilhud .nm b{font-size:17px;font-weight:700;letter-spacing:.5px;display:block;line-height:1}#perfilhud .nm small{font-size:11px;color:#cfd8e1;letter-spacing:.5px;text-transform:uppercase}
 #perfilhud .hp{width:min(30vw,260px);height:9px;background:#0008;border:1px solid #ffffff44;margin-top:3px}#perfilhud .hp u{display:block;height:100%;background:linear-gradient(#59e07a,#2ea84e)}
 #perfilhud .sh{display:flex;gap:3px;margin-top:2px}#perfilhud .sh i{flex:1;height:5px;background:#0008;border:1px solid #ffffff22}#perfilhud .sh i.on{background:#2fa8e8}
-#fps{right:150px!important;top:16px!important;color:#cfd8e1;font-family:var(--tit);font-size:13px!important}
+#fps{display:none!important;right:150px!important;top:16px!important;color:#cfd8e1;font-family:var(--tit);font-size:13px!important}
 #modohud{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:4;display:none;font-family:var(--tit);color:#fff;text-align:center;pointer-events:none;background:linear-gradient(#0009,#000a);clip-path:polygon(0 0,100% 0,92% 100%,8% 100%);padding:2px 28px 3px;text-shadow:0 1px 3px #000}body.jugando #modohud{display:block}body.editando #modohud{display:none}
 #modohud b{font-size:clamp(12px,3vh,16px);letter-spacing:1px;text-transform:uppercase;display:block;line-height:1.1}
 #zonas{top:calc(var(--u)*92)!important}`;document.head.appendChild(pcss);

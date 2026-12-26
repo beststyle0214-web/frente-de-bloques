@@ -42,7 +42,8 @@ function compra(a){const o=a.o,m=M();
  if(a.tipo==='arma'){const w=idx(o.w);if(w<0)return;if(mainW===w){const c=Math.round(o.cost/2);if(!paga(c))return;reserve=guns[w].mag*6;ammo=guns[w].mag;say('Munición llena');return}if(!paga(o.cost))return;darArma(w);return}
  if(a.tipo==='caja'){if(O.cajaOcupada)return;if(!paga(o.cost))return;O.cajaOcupada=true;const lista=WEAPONS.map((w,i)=>i).filter(i=>WEAPONS[i].cat!==6&&WEAPONS[i].cat!==8);let n=0;const t=setInterval(()=>{const k=lista[R()*lista.length|0];say('📦 '+WEAPONS[k].n+'…');if(++n>=8){clearInterval(t);O.cajaOcupada=false;darArma(k)}},300);return}
  if(a.tipo==='pap'){const g=guns[gi];if(!g||g.pap){say('Esta arma ya está mejorada');return}if(!paga(o.cost))return;g.pap=1;g.dmg*=2.2;g.mag=Math.round(g.mag*1.5);ammo=g.mag;clip[gi]=ammo;reserve=g.mag*6;g.n=(g.n||'')+' ★';tinte();say('¡Arma mejorada!');return}
- if(a.tipo==='perk'){if(!paga(o.cost))return;O.perks[o.id]=1;say('Ventaja: '+o.n);return}}
+ if(a.tipo==='perk'){if(!paga(o.cost))return;O.perks[o.id]=1;say('Ventaja: '+o.n);return}
+ if(a.tipo==='torreta'){if(!window.TORRETA||TORRETA.list.length>=3){say('Ya hay 3 torretas');return}if(!paga(o.cost))return;TORRETA.compra();say('Torreta colocada (80 s)');return}}
 // ---------- zombis y oleadas (anfitrión) ----------
 const vivosH=()=>{const a=[];if(hp>0&&team===0&&!down)a.push(pos);for(const o of others.values())if(o.t===0&&!o.down)a.push(o.m.position);for(const b of bots)if(b.t===0&&!b.down)a.push(b.m.position);return a};
 const zs=()=>bots.filter(b=>isZ(b.t)&&!b.down);

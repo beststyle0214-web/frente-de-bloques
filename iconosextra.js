@@ -1,0 +1,4 @@
+// ENTREGA 137 — iconos que faltaban en "Crea tu mapa" (lista de objetos y mapa del editor). Se añaden sin pisar los que ya existen.
+(function(){const X={mansion_oleadas:'🏚️',iglesia:'⛪',comisaria:'🏢',apartamentos:'🏬',gasolinera:'⛽',sedan_destruido:'🚗',patrulla:'🚓',camioneta:'🛻',autobus:'🚌',banco_parque:'🪑',valla_madera:'🚧',barricada_madera:'🪵',barrera_new_jersey:'🚧',generador:'🔌',fogata:'🔥',cabina_control:'🎛️',contenedor_basura:'🗑️',escudo_antidisturbios:'🛡️',estanteria:'🗄️',mesa_silla:'🪑',botiquin_suelo:'🩹',caja_militar_verde:'📦',arma_hierba_muerta:'🥀',acceso_metro:'🚇',tocon:'🪵',cartel_madera:'🪧',lena_piedras:'🪨',matorral_seco:'🌾',roca_roja:'🧱',palmera_dorada:'🌴',cactus_grande:'🌵',arbusto_bayas:'🫐'};
+ const poner=()=>{try{if(typeof EICO==='undefined')return;for(const k in X)if(!EICO[k])EICO[k]=X[k]}catch(e){}};
+ poner();window.addEventListener('load',poner)})();

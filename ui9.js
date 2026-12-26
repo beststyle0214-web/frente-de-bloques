@@ -109,7 +109,7 @@ setInterval(()=>{if(!playing)return;try{
  else if(CQ()){t=MODES[mode].n;l=`<span class="az">${Math.round(score[0])}</span> / <span class="ro">${Math.round(score[1])}</span>`;b=[Math.max(1,score[0]),Math.max(1,(score[0]+score[1])*.15),Math.max(1,score[1])]}
  else{t=MODES[mode].n;l=`<span class="ro">BAJAS: ${match.k}</span> / <span class="az">VIVOS: ${alive}</span>`}
  q('.tc .t').textContent=t;q('.tc .l').innerHTML=l;hd.querySelectorAll('.tc .bar i').forEach((e,i)=>e.style.flex=b[i]);q('.tm div').textContent=fmt(tleft);
- q('.cn .fp').textContent=($$('fps')&&$$('fps').textContent)||'';
+ q('.cn .fp').textContent=(S.opt.fps&&$$('fps')&&$$('fps').textContent)||'';
  // armas
  const g=guns[gi],cw=q('.cw');cw.querySelector('.n span').textContent=g.melee?g.n:ammo;cw.querySelector('.n small').textContent=g.melee?'':'/ '+(gi===sideW?'∞':reserve);cw.querySelector('.r').textContent=g.melee?'':reload?'[RECARGANDO]':ammo<=Math.ceil(g.mag*.3)?'[RELOAD]':(semi||forcedSemi(g))?'[TIRO A TIRO]':'[AUTO]';
  const a=thumb(gi,gi===mainW?myLoad:{});if(a!==img1){img1=a;cw.querySelector('img').src=a}

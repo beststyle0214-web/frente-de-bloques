@@ -131,7 +131,7 @@ let last0=0,capT=0,dynT=0,dynN=0,dynSum=0;function frame(t){if(S.opt.cap&&t-capT
   if(reload){reload-=dt;if(reload<=0){reload=0;if(gi===sideW)ammo=guns[gi].mag;else{const n=Math.min(guns[gi].mag-ammo,reserve);ammo+=n;reserve-=n}}}else if(firing&&cool<=0&&!vault&&!gunSeat&&!((semi||forcedSemi(guns[gi]))&&pressShot&&!guns[gi].melee)){pressShot=true;if(guns[gi].melee)swing();else if(ammo>0)shoot();else doReload()}}
  else if(crawl())crawlStep(dt);
  eyeH+=((prone?.42:slide>0?.8:duck?1.1:1.65)-eyeH)*Math.min(1,dt*12);if(down)eyeH=.5;const g=guns[gi],base=S.opt.fov;adsT=Math.max(0,Math.min(1,adsT+(aim&&!reload?dt:-dt)/g.ads));const fov=aim?base+((g.zoom||54)-base)*adsT:slide>0?base+10:sprinting()?base+8:base;if(Math.abs(cam.fov-fov)>.1){cam.fov+=(fov-cam.fov)*Math.min(1,dt*12);cam.updateProjectionMatrix()}
- const scoped=aim&&g.scope&&adsT>.9&&!down;$('lente').style.display=scoped?'block':'none';gunMesh.visible=!scoped&&(!down||crawl());
+ const scoped=aim&&(g.scope||g.opt)&&adsT>.9&&!down;$('lente').style.display='none';gunMesh.visible=!scoped&&(!down||crawl());if(window.MIRAS)MIRAS.show(scoped?(g.opt||null):null);
  for(const b of bots)animate(b.m,dt,b.shot);for(const o of others.values())animate(o.m,dt,o.shot);
  for(let i=fx.length-1;i>=0;i--){const q=fx[i];q.life-=dt;q.v.y-=10*dt;q.m.position.addScaledVector(q.v,dt);if(q.life<=0){scene.remove(q.m);q.m.geometry.dispose();q.m.material.dispose();fx.splice(i,1)}}
  recoverRecoil(dt);placeCamera(dt);audioListen();sunFollow();

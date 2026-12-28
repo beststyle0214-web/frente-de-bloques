@@ -33,5 +33,10 @@ window.aguaMat=function(opts={}){
     #include <fog_fragment>
    }`})};
 // reloj del agua (una sola vez por cuadro)
-(function tick(){U.t.value=performance.now()/1000;requestAnimationFrame(tick)})();
+(function(){
+ let raf=0;
+ function tick(){if(document.hidden){raf=0;return}U.t.value=performance.now()/1000;raf=requestAnimationFrame(tick)}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(raf)cancelAnimationFrame(raf);raf=0}else if(!raf)tick()});
+ if(!document.hidden)tick();
+})();
 })();

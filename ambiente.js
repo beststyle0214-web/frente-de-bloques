@@ -30,6 +30,7 @@ function pool(n,color,size,opacity,grav=0){const P=new Float32Array(n*3).fill(-9
  return{m,emit(x,y,z,vx,vy,vz,life){const i=at=(at+1)%n;P.set([x,y,z],i*3);const a=q[i];a.l=life;a.v[0]=vx;a.v[1]=vy;a.v[2]=vz},burst(p,k,spread,up,life){k=Math.max(1,Math.round(k*(S.opt.part||1)));for(let i=0;i<k;i++)this.emit(p.x+(Math.random()-.5)*spread*.4,p.y+Math.random()*.4,p.z+(Math.random()-.5)*spread*.4,(Math.random()-.5)*spread,Math.random()*up,(Math.random()-.5)*spread,life*(.6+Math.random()*.7))},
   step(dt){for(let i=0;i<n;i++){const a=q[i];if(a.l<=0)continue;a.l-=dt;const j=i*3;P[j]+=(a.v[0]+storm*9)*dt;P[j+1]+=a.v[1]*dt;P[j+2]+=a.v[2]*dt;a.v[0]*=1-dt;a.v[2]*=1-dt;a.v[1]*=1-dt*1.5;a.v[1]-=grav*dt;if(a.l<=0)P[j+1]=-999}g.attributes.position.needsUpdate=true},clear(){for(const a of q)a.l=0;P.fill(-999);g.attributes.position.needsUpdate=true}}}
 const dust=pool(380,0xd9b98a,.85,.5),smoke=pool(360,0x4a4640,2.6,.55),fire=pool(200,0xff8a20,1.7,.9),motes=pool(120,0xfff0cc,.07,.7),blood=pool(160,0xa00c0c,.2,.95,9),ember=pool(80,0xffd060,.12,1,6);
+const PARTICLE_POOLS=PARTICLE_POOLS;
 // sangre al herir: salpica en la dirección del tiro
 function bloodFx(p,dir,n=9){if(!S.opt.blood)return;const k=Math.max(2,Math.round(n*(S.opt.part||1)));for(let i=0;i<k;i++){const s=1.5+Math.random()*3.5;blood.emit(p.x,p.y,p.z,(dir?dir.x*s:0)+(Math.random()-.5)*2.2,(Math.random()*2.2)+.3,(dir?dir.z*s:0)+(Math.random()-.5)*2.2,.35+Math.random()*.4)}}
 // bola de fuego y columnas de humo que se quedan ardiendo
@@ -72,7 +73,7 @@ let pcull=0;function updateProps(dt){if((pcull-=dt)<0){pcull=.4;const R2=(typeof
   if(p.hp<=0){p.gone=p.k==='tanque'?90:40;p.m.visible=false;if(p.wall){p.wall.w=0;p.wall.d=0}const c=q.clone();if(p.k==='tanque')c.y+=1.8;const own={id:p.by,t:-1},kk=p.k==='tanque'?'obus':'barril';debris(c,0x7a2a1c,p.k==='tanque'?16:8);explosion(c,kk,own,true,p.k==='tanque');send({t:'boom',k:kk,x:c.x,y:c.y,z:c.z})}}}
 const propState=()=>props.map(p=>[+p.m.position.x.toFixed(2),+p.m.position.y.toFixed(2),+p.m.position.z.toFixed(2),p.gone>0?1:0]);
 function applyProps(l){if(!l)return;l.forEach(([x,y,z,g],i)=>{const p=props[i];if(!p)return;const q=p.m.position;p.m.rotation.x+=(z-q.z)*1.8;p.m.rotation.z-=(x-q.x)*1.8;q.set(x,y,z);p.gone=g;p.m.visible=!g})}
-function resetAmbient(){clearHoles();resetProps();for(const m of scorch.splice(0))removeMesh(m);for(const c of chunks.splice(0))removeMesh(c.m);for(const p of[dust,smoke,fire,motes,blood,ember])p.clear();for(const b of balls.splice(0))removeMesh(b.m);cols.length=0;lastAt.clear()}
+function resetAmbient(){clearHoles();resetProps();for(const m of scorch.splice(0))removeMesh(m);for(const c of chunks.splice(0))removeMesh(c.m);for(const p ofPARTICLE_POOLS)p.clear();for(const b of balls.splice(0))removeMesh(b.m);cols.length=0;lastAt.clear()}
 // ----- sonido del viento -----
 let wind=null;
 function windSound(){if(!ac)return;if(!wind){const n=ac.sampleRate*2,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=ac.createBufferSource();s.buffer=buf;s.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=420;f.Q.value=.6;const g=ac.createGain();g.gain.value=0;s.connect(f).connect(g).connect(ac.destination);s.start();wind={f,g}}
@@ -100,8 +101,8 @@ function updateAmbient(dt){clock+=dt;updatePrecip(dt);skyFollow(dt);if(isHost&&p
  for(const b of birds){b.g.visible=!night&&storm<.4;b.a+=dt*(.22+.002*b.r);b.g.position.set(Math.cos(b.a)*b.r+(b.r>35?25:-10),b.h+Math.sin(clock+b.r)*.8,Math.sin(b.a)*b.r);b.g.rotation.y=-b.a+Math.PI;const f=Math.sin(clock*7+b.r*3)*.55;b.w[0].rotation.z=-f;b.w[1].rotation.z=f}
  for(const z of zones)z.flag.rotation.y=Math.sin(clock*(3+storm*6)+z.x)*(.18+storm*.2);
  for(let i=chunks.length-1;i>=0;i--){const c=chunks[i];c.life-=dt;if(c.v.lengthSq()>.04||c.m.position.y>floor(c.m.position.x,c.m.position.z,c.m.position.y,.1,.05)+c.k){bounce(c.m.position,c.v,c.k*.4,dt,.35);c.m.rotation.x+=c.spin*dt;c.m.rotation.z+=c.spin*dt*.7}if(c.life<=0){removeMesh(c.m);chunks.splice(i,1)}}
- updateProps(dt);for(const p of[dust,smoke,fire,motes,blood,ember])p.step(dt);updateBlasts(dt)}
-function ambientOff(){if(wind)wind.g.gain.value=0;if(!skyN)return;skyN=false;setSky(false,0);sand.m.visible=false;precip.m.visible=false;for(const p of[dust,smoke,fire,motes,blood,ember])p.clear();for(const b of balls.splice(0))removeMesh(b.m);cols.length=0}
+ updateProps(dt);for(const p ofPARTICLE_POOLS)p.step(dt);updateBlasts(dt)}
+function ambientOff(){if(wind)wind.g.gain.value=0;if(!skyN)return;skyN=false;setSky(false,0);sand.m.visible=false;precip.m.visible=false;for(const p ofPARTICLE_POOLS)p.clear();for(const b of balls.splice(0))removeMesh(b.m);cols.length=0}
 setSky(false,0);
 
 // ----- balas trazadoras y casquillos -----

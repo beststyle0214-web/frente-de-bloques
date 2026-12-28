@@ -3,7 +3,7 @@
 // Mantiene el tamaño CSS del canvas y respeta los ajustes manuales del jugador.
 (function(){
  'use strict';
- if(!window.THREE||!window.ren||!ren.setPixelRatio||!ren.setSize)return;
+ if(!window.THREE||typeof ren==='undefined'||!ren.setPixelRatio||!ren.setSize)return;
  const mobile=('ontouchstart' in window)||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
  if(!mobile)return;
  const rawMem=Number(navigator.deviceMemory),memKnown=Number.isFinite(rawMem)&&rawMem>0;

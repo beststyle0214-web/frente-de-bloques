@@ -12,7 +12,7 @@ function audioListen(){if(!aReady||!ac)return;const l=ac.listener,t=ac.currentTi
  if(l.positionX){l.positionX.setValueAtTime(p.x,t);l.positionY.setValueAtTime(p.y,t);l.positionZ.setValueAtTime(p.z,t);l.forwardX.setValueAtTime(f.x,t);l.forwardY.setValueAtTime(f.y,t);l.forwardZ.setValueAtTime(f.z,t);l.upX.setValueAtTime(u.x,t);l.upY.setValueAtTime(u.y,t);l.upZ.setValueAtTime(u.z,t)}
  else{l.setPosition(p.x,p.y,p.z);l.setOrientation(f.x,f.y,f.z,u.x,u.y,u.z)}}
 // salida de un sonido: volumen -> (aire: filtro por distancia) -> panner 3D -> mezcla + eco
-function aOut(p,vol,wet,prio=1){if(!aReady||!ac)return null;const now=ac.currentTime;aBusy=aBusy.filter(t=>t>now);
+function aOut(p,vol,wet,prio=1){if(!aReady||!ac)return null;const now=ac.currentTime;let live=0;for(let i=0;i<aBusy.length;i++)if(aBusy[i]>now)aBusy[live++]=aBusy[i];aBusy.length=live;
  let dist=0,delay=0;if(p){dist=p.distanceTo(cam.position);if(dist>230)return null;delay=Math.min(1.2,dist/343)}
  if(aBusy.length>14&&dist>20&&prio<2)return null;if(aBusy.length>30)return null;
  const g=ac.createGain();g.gain.value=vol*S.opt.vol;let tail=g;

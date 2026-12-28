@@ -3,7 +3,7 @@
 // No elimina objetos ni modifica sus colisiones, posición, densidad o modelos.
 (function(){
  'use strict';
- const R=window.ren,T=window.THREE;
+ const R=typeof ren!=='undefined'?ren:null,T=window.THREE;
  // El editor se protege dentro de update(), incluso si se abre al iniciar la aplicación.
  if(!R||!T||!window.FB_ANDROID_GFX||!window.FB_NAT_OBJECTS)return;
  const A=window.FB_ANDROID_GFX,baseDistance={entrada:132,medio:154,alto:172}[A.tier()]||154;

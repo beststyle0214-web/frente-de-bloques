@@ -152,7 +152,7 @@ function updateVehicles(dt){if(!vehs.length)return;for(const v of vehs)if(VTYPES
  for(const v of vehs){const t=VTYPES[v.type];
   if(isHost){if(v.hp<=0){v.gone-=dt;if(v.gone<=0){Object.assign(v,{vy:0,x:v.home[0],z:v.home[1],y:0,r:v.home[2],tr:v.home[2],s:0,hp:t.hp})}}
    const all=everyone();v.seats.forEach((o,k)=>{if(o===null)return;const a=all.find(a=>a.id===o);if(!a||a.down||isZ(a.t)){v.seats[k]=null;if(a?.b)a.b.veh=false}});
-   if(v.hp>0){if(t.fly){if((v.seats[0]===null||typeof v.seats[0]==='string')&&(v.y>.01||v.s))fly(v,dt,0,0,0)}else if(v.seats[0]===null&&v.s){steer(v,dt,0,0);if(Math.abs(v.s)<.2)v.s=0}}
+   if(v.hp>0){if(t.fly){if(v.seats[0]===null&&(v.y>.01||v.s))fly(v,dt,0,0,0)}else if(v.seats[0]===null&&v.s){steer(v,dt,0,0);if(Math.abs(v.s)<.2)v.s=0}}
    if(isHost&&!t.fly)botDrive(v,dt);crew(v,dt)}
   if(!t.fly&&v.hp>0&&(v.seats[0]===id||(isHost&&(v.seats[0]===null||typeof v.seats[0]==='string')))){const under=floor(v.x,v.z,v.y,.45,Math.max(.85,t.w*.4));if(v.y>under+.01){v.vy-=15*dt;v.y=Math.max(under,v.y+v.vy*dt)}else{v.y=under;v.vy=0}}
   placeVeh(v)}

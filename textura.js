@@ -43,12 +43,16 @@ const im=new Image();im.onload=()=>{try{const N=128,cv=document.createElement('c
  const data=new Uint8Array(N*N*4*16);
  for(let l=0;l<16;l++){const d=x.getImageData((l%8)*N,(l>>3)*N,N,N).data;data.set(d,l*N*N*4);let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const k=1/(N*N*255);U.uAvg.value[l].set(Math.max(.05,r*k),Math.max(.05,g*k),Math.max(.05,b*k))}
  const tx=new T.DataArrayTexture(data,N,N,16);tx.format=T.RGBAFormat;tx.type=T.UnsignedByteType;tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.minFilter=T.LinearMipmapLinearFilter;tx.magFilter=T.LinearFilter;tx.generateMipmaps=true;tx.needsUpdate=true;
- try{tx.anisotropy=Math.min(4,ren.capabilities.getMaxAnisotropy())}catch(e){}
+ try{
+  const tier=window.FB_ANDROID_GFX&&window.FB_ANDROID_GFX.tier?window.FB_ANDROID_GFX.tier():'medio';
+  const cap={entrada:1,medio:2,alto:4}[tier]||2;
+  tx.anisotropy=Math.min(cap,ren.capabilities.getMaxAnisotropy());
+ }catch(e){}
  U.uTx.value=tx;ready=true;apply()}catch(e){console.error('texturas',e)}};
 im.src='fotos/texturas.jpg';
 const on=()=>ready&&S.opt.tex!==false&&!EDIT3D;
 function apply(){U.uTexOn.value=0}
-const rr=ren.render.bind(ren);let last=-1;ren.render=function(s,c){if(s===scene){const v=on()?1:0;if(v!==last){last=v;U.uTexOn.value=v;MAT.needsUpdate=true}}return rr(s,c)};
+const rr=ren.render.bind(ren);let last=-1;ren.render=function(s,c){if(s===scene){const v=on()?1:0;if(v!==last){last=v;U.uTexOn.value=v}}return rr(s,c)};
 window.TEX={U,on};
 // opción en Gráficos
 const op=options;options=function(){op.apply(this,arguments);if(optTab===0){const b=document.querySelector('#pcuerpo .cont');if(b){onoff(b,'Texturas realistas (ladrillo, pasto, madera)','tex');b.insertBefore(b.lastChild,b.firstChild)}}};

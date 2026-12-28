@@ -1,13 +1,13 @@
 // ---------- Sonido 3D: armas y explosiones sintetizadas en capas, con eco, retraso por distancia y posición en el espacio ----------
 let aMaster=null,aRev=null,aNoise=null,aReady=false,aBusy=[];
-function audioInit(){if(!ac||aReady)return;aReady=true;
+function audioInit(){if(!ac||aReady)return;
  // mezcla suave + limitador final: antes todo se sumaba y se saturaba (sonido comprimido y con ruido)
  const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=24;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
  const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.1;
  aMaster=ac.createGain();aMaster.gain.value=.6;aMaster.connect(comp).connect(lim).connect(ac.destination);
  const sr=ac.sampleRate;aNoise=ac.createBuffer(1,sr*3,sr);const d=aNoise.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){const w=Math.random()*2-1;b=b*.35+w*.65;d[i]=b*1.4}
  const L=Math.floor(sr*1.3),ir=ac.createBuffer(2,L,sr);for(let c=0;c<2;c++){const x=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const k=i/L;lp+=((Math.random()*2-1)-lp)*(.5-.42*k);x[i]=lp*(1-k)**2.6*(i<sr*.02?i/(sr*.02):1)}}
- aRev=ac.createConvolver();aRev.buffer=ir;const rg=ac.createGain();rg.gain.value=.4;aRev.connect(rg).connect(aMaster)}
+ aRev=ac.createConvolver();aRev.buffer=ir;const rg=ac.createGain();rg.gain.value=.4;aRev.connect(rg).connect(aMaster);aReady=true}
 function audioListen(){if(!aReady||!ac)return;const l=ac.listener,t=ac.currentTime;scene.updateMatrixWorld();const p=cam.getWorldPosition(new T.Vector3()),f=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),u=new T.Vector3(0,1,0).applyQuaternion(cam.quaternion);
  if(l.positionX){l.positionX.setValueAtTime(p.x,t);l.positionY.setValueAtTime(p.y,t);l.positionZ.setValueAtTime(p.z,t);l.forwardX.setValueAtTime(f.x,t);l.forwardY.setValueAtTime(f.y,t);l.forwardZ.setValueAtTime(f.z,t);l.upX.setValueAtTime(u.x,t);l.upY.setValueAtTime(u.y,t);l.upZ.setValueAtTime(u.z,t)}
  else{l.setPosition(p.x,p.y,p.z);l.setOrientation(f.x,f.y,f.z,u.x,u.y,u.z)}}
@@ -64,3 +64,19 @@ const SF={
  whoosh:o=>{nHit(o,o.t,{d:.7,f:500,f2:2800,type:'bandpass',q:1,v:.8,a:.05});tHit(o,o.t,{f:90,f2:50,d:.4,v:.7})},
  launch:o=>{nHit(o,o.t,{d:.12,f:1200,type:'highpass',v:.8,a:.001});tHit(o,o.t,{f:110,f2:35,d:.5,v:1.2});nHit(o,o.t,{d:.9,f:1800,f2:300,v:.7,a:.02})}};
 function sfx(name,p,vol=1,wet=.25){if(!aReady||!SF[name])return;const o=aOut(p||null,vol*.9,wet,name==='launch'?2:1);if(!o)return;SF[name](o);o.end(1)}
+
+// Inicialización WebAudio: crear el contexto solo tras un gesto real del usuario
+// (requisito de autoplay de Android/WebView) y construir la mezcla una sola vez.
+function audioWake(){
+ try{
+  if(!ac){
+   const C=window.AudioContext||window.webkitAudioContext;
+   if(!C)return;
+   ac=new C();
+  }
+  if(ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{});
+  if(!aReady)audioInit();
+ }catch(e){console.warn('No se pudo iniciar el audio',e)}
+}
+['pointerdown','touchstart','keydown'].forEach(type=>document.addEventListener(type,audioWake,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)audioWake()});

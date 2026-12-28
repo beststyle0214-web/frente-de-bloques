@@ -7,7 +7,7 @@
  if(!R||!T||!window.FB_ANDROID_GFX||!window.FB_NAT_OBJECTS)return;
  const A=window.FB_ANDROID_GFX,baseDistance={entrada:132,medio:154,alto:172}[A.tier()]||154;
  const CELL=24,grid=new Map(),visible=new Set();
- let indexedCount=-1,last=0,eye=new T.Vector3(),lastCellX=NaN,lastCellZ=NaN;
+ let indexedCount=-1,last=0,eye=new T.Vector3(),lastCellX=NaN,lastCellZ=NaN,lastGovernor=-1;
  const key=(x,z)=>x+','+z;
  function hide(g){
   if(g.userData.fbCullHidden)return;
@@ -40,9 +40,9 @@
   cam.getWorldPosition(eye);
   const cx=Math.floor(eye.x/CELL),cz=Math.floor(eye.z/CELL);
   // Recalcular candidatos al cambiar de celda; evita escanear todo el mundo por fotograma.
-  if(cx===lastCellX&&cz===lastCellZ)return;
-  lastCellX=cx;lastCellZ=cz;
-  const governor=typeof window.dynScale==='number'?Math.max(.85,Math.min(1,window.dynScale)):1;
+  const governor=typeof dynScale==='number'?Math.max(.85,Math.min(1,dynScale)):1;
+  if(cx===lastCellX&&cz===lastCellZ&&Math.abs(governor-lastGovernor)<.02)return;
+  lastCellX=cx;lastCellZ=cz;lastGovernor=governor;
   const max=baseDistance*governor,restore=max+10,r=Math.ceil(restore/CELL)+1,next=new Set();
   for(let x=cx-r;x<=cx+r;x++)for(let z=cz-r;z<=cz+r;z++){
    const bucket=grid.get(key(x,z));if(!bucket)continue;

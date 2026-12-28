@@ -19,7 +19,7 @@ const DEF={
  barrera_camino:['Barrera de carretera','gas',1,1.06,.72]};
 const ICO={mg_nido:'🪖',caja_steel:'📦',barracas:'🏕️',torre_vigia:'🗼',puesto_avanzado:'🏚️',garaje_militar:'🏭',valla_militar:'🚧',barril_metal:'🛢️',caja_herramientas:'🧰',farola_militar:'💡',transformador:'⚡',deposito_combustible:'⛽',bidon_gas:'⛽',palets_grandes:'🪵',barrera_camino:'🚧'};
 const TEX={},MAT={},DAT={};
-function tex(k){if(TEX[k])return TEX[k];const im=new Image();const t=new T.Texture(im);t.flipY=false;t.anisotropy=2;im.onload=()=>{t.needsUpdate=true};im.src='/modelos/decor/t_'+k+'.jpg';return TEX[k]=t}
+function tex(k){if(TEX[k])return TEX[k];const im=new Image();const t=new T.Texture(im);t.flipY=false;let cap=2;try{const A=window.FB_ANDROID_GFX,tier=A&&A.tier?A.tier():'medio';cap=({entrada:1,medio:2,alto:4}[tier]||2);if(window.ren&&ren.capabilities)cap=Math.min(cap,ren.capabilities.getMaxAnisotropy())}catch(e){}t.anisotropy=cap;im.onload=()=>{t.needsUpdate=true};im.src='/modelos/decor/t_'+k+'.jpg';return TEX[k]=t}
 function mat(k){return MAT[k]||(MAT[k]=new T.MeshLambertMaterial({map:tex(k)}))}
 function get(key){if(!DAT[key])DAT[key]=fetch('/modelos/decor/'+key+'.json').then(r=>r.json()).then(d=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(d.n,3));g.setAttribute('uv',new T.Float32BufferAttribute(d.u,2));g.setIndex(d.i);return g}).catch(()=>null);return DAT[key]}
 window.DECOR_INIT=function(defAsset,hit){

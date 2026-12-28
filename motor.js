@@ -137,7 +137,7 @@ function sound(dur,freq,vol,pan=0){vol*=S.opt.vol;if(!ac||vol<.005)return;const 
  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;fl.type='lowpass';fl.frequency.value=freq;g.gain.value=vol;s.connect(fl).connect(g);
  if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(ac.destination)}else g.connect(ac.destination);s.start()}
 function farSound(p,dur,freq,vol){const dx=p.x-pos.x,dz=p.z-pos.z,l=Math.hypot(dx,dz)||1;sound(dur,freq/(1+l/25),vol/(1+l/8),(dx*Math.cos(yaw)-dz*Math.sin(yaw))/l)}
-function spark(p,c,n=6){for(let i=0;i<n;i++){const f=fx[sparkAt=(sparkAt+1)%SPARK_MAX];f.life=.35;f.v.set(Math.random()-.5,Math.random(),Math.random()-.5).multiplyScalar(4);f.m.position.copy(p);f.m.material.color.setHex(c);f.m.scale.setScalar(1);f.m.visible=true}}
+function spark(p,c,n=6){for(let i=0;i<n;i++){sparkAt=(sparkAt+1)%SPARK_MAX;const f=fx[sparkAt];if(!f||!f.m||!f.v)continue;f.life=.35;f.v.set(Math.random()-.5,Math.random(),Math.random()-.5).multiplyScalar(4);f.m.position.copy(p);f.m.material.color.setHex(c);f.m.scale.setScalar(1);f.m.visible=true}}
 const sparkRender=ren.render.bind(ren);
 ren.render=function(s,c){if(s===scene&&c===cam){const now=performance.now(),dt=sparkStamp?Math.min(.05,(now-sparkStamp)/1000):0;sparkStamp=now;if(dt)for(const f of fx){if(f.life<=0)continue;f.life-=dt;if(f.life<=0){f.life=0;f.m.visible=false;continue}f.v.y-=9*dt;f.m.position.addScaledVector(f.v,dt);f.m.scale.setScalar(.55+.45*f.life/.35)}}return sparkRender(s,c)};
 const flash=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial({color:0xffd34d}));flash.visible=false;gunMesh.add(flash);

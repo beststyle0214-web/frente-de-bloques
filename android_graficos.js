@@ -2,7 +2,7 @@
 // Se carga al final de index.html para que motor.js ya haya creado sun y shadows().
 (function(){
  'use strict';
- const A=window.FB_ANDROID_GFX,T=window.THREE,R=window.ren;
+ const A=window.FB_ANDROID_GFX,T=window.THREE,R=typeof ren!=='undefined'?ren:null;
  if(!A||!T||!R||!R.shadowMap)return;
  const tier=A.tier(),limits={alto:1536,medio:1024,entrada:768};
  const sunRef=typeof sun!=='undefined'?sun:null;

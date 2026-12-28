@@ -3,7 +3,7 @@
 name: Fabricar APK
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, mejora/android-graficos-adaptativos]
   workflow_dispatch:
 jobs:
   apk:

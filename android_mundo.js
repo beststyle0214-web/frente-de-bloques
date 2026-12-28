@@ -1,24 +1,64 @@
-// ENTREGA ANDROID — distancia de dibujado para vegetación del mundo.
-// Se ejecuta después del gobernador y del optimizador existentes; no modifica densidad ni colocación.
+// ENTREGA ANDROID — culling espacial de vegetación del mundo.
+// Indexa la vegetación en celdas para no recorrer miles de grupos en cada actualización.
+// No elimina objetos ni modifica sus colisiones, posición, densidad o modelos.
 (function(){
  'use strict';
  const R=window.ren,T=window.THREE;
  if(!R||!T||!window.FB_ANDROID_GFX||!window.FB_NAT_OBJECTS)return;
- const A=window.FB_ANDROID_GFX,limits={entrada:132,medio:154,alto:172};
- let last=0,eye=new T.Vector3();
- const base=limits[A.tier()]||154;
+ const A=window.FB_ANDROID_GFX,baseDistance={entrada:132,medio:154,alto:172}[A.tier()]||154;
+ const CELL=24,grid=new Map(),visible=new Set();
+ let indexedCount=-1,last=0,eye=new T.Vector3(),lastCellX=NaN,lastCellZ=NaN;
+ const key=(x,z)=>x+','+z;
+ function hide(g){
+  if(g.userData.fbCullHidden)return;
+  g.userData.fbCullBaseVisible=g.visible;
+  g.userData.fbCullHidden=true;
+  g.visible=false;
+ }
+ function show(g){
+  if(!g.userData.fbCullHidden)return;
+  g.visible=g.userData.fbCullBaseVisible!==false;
+  g.userData.fbCullHidden=false;
+ }
+ function index(){
+  grid.clear();visible.clear();
+  for(const g of FB_NAT_OBJECTS){
+   if(!g||!g.position)continue;
+   const cx=Math.floor(g.position.x/CELL),cz=Math.floor(g.position.z/CELL),k=key(cx,cz);
+   if(!grid.has(k))grid.set(k,[]);
+   grid.get(k).push(g);
+   // El primer estado visible se conserva para no interferir con objetos desactivados por el juego.
+   if(g.userData.fbCullBaseVisible===undefined)g.userData.fbCullBaseVisible=g.visible;
+   hide(g);
+  }
+  indexedCount=FB_NAT_OBJECTS.size;lastCellX=lastCellZ=NaN;
+ }
  function update(now){
   if(document.hidden||!window.cam||!window.scene)return;
-  if(now-last<250)return;last=now;
+  if(now-last<350)return;last=now;
+  if(indexedCount!==FB_NAT_OBJECTS.size)index();
   cam.getWorldPosition(eye);
-  const fog=scene.fog&&Number.isFinite(scene.fog.far)?scene.fog.far:170;
-  const max=Math.min(base,fog),restore=max+9;
-  for(const g of FB_NAT_OBJECTS){
-   if(!g||!g.parent)continue;
-   const d=Math.hypot(g.position.x-eye.x,g.position.z-eye.z);
-   if(g.visible&&d>restore)g.visible=false;
-   else if(!g.visible&&d<max)g.visible=true;
+  const cx=Math.floor(eye.x/CELL),cz=Math.floor(eye.z/CELL);
+  // Recalcular candidatos al cambiar de celda; evita escanear todo el mundo por fotograma.
+  if(cx===lastCellX&&cz===lastCellZ)return;
+  lastCellX=cx;lastCellZ=cz;
+  const governor=typeof window.dynScale==='number'?Math.max(.85,Math.min(1,window.dynScale)):1;
+  const max=baseDistance*governor,restore=max+10,r=Math.ceil(restore/CELL)+1,next=new Set();
+  for(let x=cx-r;x<=cx+r;x++)for(let z=cz-r;z<=cz+r;z++){
+   const bucket=grid.get(key(x,z));if(!bucket)continue;
+   for(const g of bucket){
+    if(!g||!g.parent)continue;
+    const d=Math.hypot(g.position.x-eye.x,g.position.z-eye.z);
+    if(d<=restore)next.add(g);
+   }
   }
+  for(const g of visible)if(!next.has(g))hide(g);
+  for(const g of next){
+   const d=Math.hypot(g.position.x-eye.x,g.position.z-eye.z);
+   if(d<max)show(g);
+   else if(!g.userData.fbCullHidden)hide(g);
+  }
+  visible.clear();for(const g of next)visible.add(g);
  }
  const old=R.render.bind(R);
  R.render=function(){
@@ -29,6 +69,6 @@
   }
   return old.apply(this,arguments);
  };
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)last=0});
- window.FB_ANDROID_WORLD={tier:A.tier(),vegetationDistance:base};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=0;lastCellX=lastCellZ=NaN}});
+ window.FB_ANDROID_WORLD={tier:A.tier(),vegetationDistance:baseDistance,cellSize:CELL};
 })();

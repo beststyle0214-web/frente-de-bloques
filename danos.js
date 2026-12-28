@@ -1,5 +1,5 @@
 // ENTREGA 140 — NÚMEROS DE DAÑO FLOTANTES (como los juegos modernos): al golpear a un enemigo sale encima de él el daño que le haces.
-//  · BLANCO = daño a la vida · AMARILLO = daño al chaleco (placa) · más grande si es tiro a la cabeza
+//  · BLANCO = daño al blindaje · AMARILLO = daño a la vida · más grande si es tiro a la cabeza
 //  · los golpes seguidos al mismo enemigo (escopeta, ráfaga) se suman en un solo número
 (function(){
  const box=document.createElement('div');box.id='danos';box.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden';document.body.appendChild(box);
@@ -12,7 +12,7 @@
  // cuánto daño hizo cada golpe mío a un soldado/zombi: se mide antes y después
  const d0=damageBot;damageBot=function(b,d,by,i){const mine=(typeof id!=='undefined'&&by===id);if(!mine||!b||b.down)return d0.apply(this,arguments);
   const hp0=b.hp,pl0=b.plate||0;const r=d0.apply(this,arguments);
-  try{const hs=!!(i&&i.hs);pon(b,pl0-(b.plate||0),'#ffd23c',hs);pon(b,Math.min(hp0,hp0)-Math.max(0,b.hp),'#ffffff',hs)}catch(e){}return r};
+  try{const hs=!!(i&&i.hs);pon(b,pl0-(b.plate||0),'#ffffff',hs);pon(b,hp0-Math.max(0,b.hp),'#ffd23c',hs)}catch(e){}return r};
  // golpes a otros jugadores (red): solo se sabe el daño enviado
  const s0=strike;strike=function(o,dmg,i){const r=s0.apply(this,arguments);try{if(o&&o.m&&!(o.hp!==undefined&&false)&&bots.indexOf(o)<0)pon(o,dmg,'#ffffff',!!(i&&i.hs))}catch(e){}return r};
  const uv=updateVehicles;updateVehicles=function(dt){uv.apply(this,arguments);if(!L.length)return;const now=performance.now();

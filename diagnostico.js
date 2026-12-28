@@ -7,6 +7,8 @@
  const f0=frame;frame=function(t){if(!D.rec)return f0.apply(this,arguments);const n0=D.rd.length,s=performance.now();
   try{return f0.apply(this,arguments)}finally{if(D.rd.length>n0){D.js.push(performance.now()-s);D.pt.push(t)}}};
  const r0=ren.render;ren.render=function(){if(!D.rec)return r0.apply(this,arguments);const s=performance.now();const x=r0.apply(this,arguments);D.rd.push(performance.now()-s);return x};
+ D.t={};const crono=(n,fn)=>function(){if(!D.rec)return fn.apply(this,arguments);const s0=performance.now();try{return fn.apply(this,arguments)}finally{D.t[n]=(D.t[n]||0)+performance.now()-s0}};
+ try{updateBots=crono('ia',updateBots)}catch(e){}try{updateMatch=crono('partida',updateMatch)}catch(e){}try{updateVehicles=crono('veh',updateVehicles)}catch(e){}
  const st=document.createElement('style');
  st.textContent='body.dgnh *{visibility:hidden!important}body.dgnh canvas,body.dgnh #diag,body.dgnh #diag *{visibility:visible!important}#diag{position:fixed;z-index:99999;left:50%;top:8px;transform:translateX(-50%);background:#000c;color:#fff;font:600 13px/1.35 monospace;padding:8px 12px;border-radius:8px;max-width:92vw;text-align:center}#diag.rep{top:2vh;bottom:2vh;overflow:auto;text-align:left;white-space:pre-wrap;pointer-events:auto;background:#05080dee;font-size:12px;width:min(92vw,720px)}#diag button{font:700 13px sans-serif;margin:6px 6px 0 0;padding:8px 14px;border-radius:6px;border:0;background:#f2c230;color:#111}';
  document.head.appendChild(st);
@@ -14,9 +16,9 @@
  const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
  const dormir=ms=>new Promise(r=>setTimeout(r,ms));
  const box=()=>{let e=document.getElementById('diag');if(!e){e=document.createElement('div');e.id='diag';document.body.appendChild(e)}return e};
- async function medir(nombre,seg){D.js=[];D.rd=[];D.pt=[];D.rec=true;await dormir(1000);D.js=[];D.rd=[];D.pt=[];await dormir(seg*1000);D.rec=false;
+ async function medir(nombre,seg){D.js=[];D.rd=[];D.pt=[];D.rec=true;await dormir(1000);D.js=[];D.rd=[];D.pt=[];D.t={};await dormir(seg*1000);D.rec=false;const nf=Math.max(1,D.js.length),tt={ia:(D.t.ia||0)/nf,partida:(D.t.partida||0)/nf,veh:(D.t.veh||0)/nf};
   const dl=[];for(let i=1;i<D.pt.length;i++)dl.push(D.pt[i]-D.pt[i-1]);
-  const per=avg(dl)||1;return{n:nombre,fps:1000/per,per,jsAvg:avg(D.js),jsP95:pct(D.js,.95),rdAvg:avg(D.rd),p95:pct(dl,.95),frames:D.pt.length}}
+  const per=avg(dl)||1;return{n:nombre,tt,fps:1000/per,per,jsAvg:avg(D.js),jsP95:pct(D.js,.95),rdAvg:avg(D.rd),p95:pct(dl,.95),frames:D.pt.length}}
  let corriendo=false;
  async function correr(){if(corriendo)return;corriendo=true;const e=box();e.className='';
   const gob=window.GOB_ON,q0=GOB.nivel;window.GOB_ON=false;      // el ajuste automático de calidad se apaga durante la prueba
@@ -45,6 +47,8 @@
   L.push('Objetos en escena '+n+' ('+nv+' visibles, '+mesh+' mallas) · dibujos por imagen '+calls+' · triángulos '+tris);L.push('');
   L.push('Situación                          FPS   ms/img  JS ms  dibujo ms  peor 5%');
   R.forEach(r=>L.push(r.n.padEnd(34).slice(0,34)+' '+f(r.fps).padStart(5)+'  '+f(r.per).padStart(6)+'  '+f(r.jsAvg).padStart(5)+'  '+f(r.rdAvg).padStart(8)+'  '+f(r.p95).padStart(7)));
+  {const t=b0.tt,resto=Math.max(0,b0.jsAvg-t.ia-t.partida-t.veh-b0.rdAvg);L.push('');L.push('Dentro del JS (partida normal, ms por imagen): preparar el dibujo '+f(b0.rdAvg)+' · IA de soldados '+f(t.ia)+' · reglas de partida '+f(t.partida)+' · vehículos '+f(t.veh)+' · resto (HUD, físicas, sonido) '+f(resto));
+   L.push('La IA ocupa el '+Math.round(t.ia/Math.max(.1,b0.jsAvg)*100)+' % del tiempo de JS.')}
   L.push('');L.push('CONCLUSIÓN:');
   const g=k=>R[k].fps/b0.fps-1;
   if(b0.jsAvg>b0.per*.6)L.push('• El PROCESADOR (lógica JS + preparar dibujo) ocupa el '+Math.round(b0.jsAvg/b0.per*100)+' % de cada imagen: es el cuello de botella.');

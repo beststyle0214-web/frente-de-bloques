@@ -146,7 +146,7 @@ function vehicleFire(m){const v=m.v;if(vcool>0)return;const w=weaponOf(m);if(w==
 function updateVehicles(dt){if(!vehs.length)return;for(const v of vehs)if(VTYPES[v.type].medic&&v.hp>0&&!down&&hp<100&&Math.hypot(v.x-pos.x,v.z-pos.z)<5)hp=Math.min(100,hp+7*dt);enterLeave();updateChute();vcool-=dt;bombCool-=dt;bombT+=dt;if(bombT>5){bombT=0;bombs=Math.min(4,bombs+1)}const m=mine_();
  if(m&&down){askSeat(-1);}
  if(m&&!down){const v=m.v;
-  if(m.s===0){const mx=jx+(keys.KeyD||0)-(keys.KeyA||0),my=jy+(keys.KeyS||0)-(keys.KeyW||0);const gas=Math.max(-1,Math.min(1,-my*1.25)),tn=Math.abs(mx)>.15?Math.max(-1,Math.min(1,mx)):0;if(m.t.fly)fly(v,dt,gas,tn,(lift||keys.Space?1:0)-(liftDown||keys.KeyC?1:0));else steer(v,dt,gas,tn);runOver(v);if(!isHost){vnet-=dt;if(vnet<=0){vnet=.1;send({t:'veh',i:v.i,x:v.x,y:v.y,z:v.z,r:v.r,s:v.s,tr:v.tr})}}}
+  if(m.s===0){const mx=jx+(keys.KeyD||0)-(keys.KeyA||0),my=jy+(keys.KeyS||0)-(keys.KeyW||0);const gas=(!m.t.fly&&!m.t.boat&&window.VBTN)?VBTN.gas(keys):Math.max(-1,Math.min(1,-my*1.25)),tn=Math.abs(mx)>.15?Math.max(-1,Math.min(1,mx)):0;if(m.t.fly)fly(v,dt,gas,tn,(lift||keys.Space?1:0)-(liftDown||keys.KeyC?1:0));else steer(v,dt,gas,tn);runOver(v);if(!isHost){vnet-=dt;if(vnet<=0){vnet=.1;send({t:'veh',i:v.i,x:v.x,y:v.y,z:v.z,r:v.r,s:v.s,tr:v.tr})}}}
   if(weaponOf(m)){let d=((yaw-v.tr+9.425)%6.283)-3.1416;const sp=m.t.cannon?1.5:8;v.tr+=Math.max(-dt*sp,Math.min(dt*sp,d));if(!isHost&&m.s===1){vnet-=dt;if(vnet<=0){vnet=.1;send({t:'veh',i:v.i,tr:v.tr})}}}
   if(firing&&weaponOf(m))vehicleFire(m)}
  for(const v of vehs){const t=VTYPES[v.type];

@@ -7,7 +7,7 @@ function crea(){if(el)return;el=document.createElement('div');el.style.cssText='
  const s=document.createElement('b');s.style.cssText='position:absolute;left:-12px;top:-34px;font-size:22px;display:none';s.textContent='💀';el.appendChild(s);el.skull=s;document.body.appendChild(el)}
 const TIPOS={n:['#ffffff',1,880,.06],p:['#ffa030',1,700,.07],h:['#ff3a2a',1.45,1500,.1],c:['#ffd34a',1.3,1200,.09],k:['#ff2a2a',1.7,420,.18]};
 function marca(t){try{crea();const T=TIPOS[t]||TIPOS.n,m=document.getElementById('mira'),r=m?m.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};
- el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px';el.style.color=T[0];el.style.transform='scale('+T[1]+')';el.style.display='block';el.skull.style.display=t==='k'?'block':'none';
+ const ok=r.width>0;el.style.left=(ok?r.left+r.width/2:innerWidth/2)+'px';el.style.top=(ok?r.top+r.height/2:innerHeight/2)+'px';/* ENTREGA 143: al apuntar la mira normal está oculta y el marcador salía en la esquina: ahora va al centro */el.style.color=T[0];el.style.transform='scale('+T[1]+')';el.style.display='block';el.skull.style.display=t==='k'?'block':'none';
  clearTimeout(tm);tm=setTimeout(()=>el.style.display='none',t==='k'?420:160);
  if(typeof sound==='function')sound(T[3],T[2],.35);if(t==='h'||t==='k'){if(S.opt&&S.opt.vibrate)navigator.vibrate?.(t==='k'?60:25)}}catch(e){}}
 window.HITFB={marca};

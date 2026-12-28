@@ -34,7 +34,7 @@
  const uv=updateVehicles;updateVehicles=function(dt){uv.apply(this,arguments);
   try{if(G.length)paso(dt);
    for(let i=J.length-1;i>=0;i--){const j=J[i];j.m.position.addScaledVector(j.d,j.sp*dt);j.life-=dt;if(j.life<=0){scene.remove(j.m);J.splice(i,1)}}
-   if(playing&&phase==='juego'&&typeof mode!=='undefined'&&['conquista','colina','dm','tdm','equipos'].includes(mode)&&!(window.OLE&&OLE.on&&OLE.on())){tJet-=dt;if(tJet<=0){tJet=70+Math.random()*80;if(J.length<1&&(!window.GOB||GOB.nivel<3))pasaAvion()}}
+   if(playing&&phase==='juego'&&typeof mode!=='undefined'&&['conquista','colina','domina','dm','tdm','equipos'].includes(mode)&&!(window.OLE&&OLE.on&&OLE.on())){tJet-=dt;if(tJet<=0){tJet=70+Math.random()*80;if(J.length<1&&(!window.GOB||GOB.nivel<3))pasaAvion()}}
   }catch(e){}};
  // al empezar otra partida desaparecen
  const nm=newMatch;newMatch=function(){try{for(const r of G)scene.remove(r.m);G.length=0;for(const j of J)scene.remove(j.m);J.length=0}catch(e){}return nm.apply(this,arguments)};

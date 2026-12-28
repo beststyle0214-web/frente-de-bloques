@@ -37,7 +37,7 @@ function findCover(b,eye){const p=b.m.position;for(let k=0;k<18;k++){const a=Mat
   const to=new T.Vector3(x,p.y+.9,z);if(!sees(eye,to)&&sees(p.clone().setY(p.y+.6),to.clone().setY(p.y+.6)))return{x,z}}return null}
 function everyone(){const l=[...bots.map(b=>({b,id:b.id,t:b.t,down:b.down,p:b.m.position,h:1.2}))];for(const o of others.values())l.push({o,id:o.id,t:o.t,down:o.down,p:o.m.position,h:o.m.rotation.x?.15:1.2});
  l.push({me:true,id,t:team,down,p:new T.Vector3(pos.x+Math.cos(yaw)*leanA*.45,py,pos.z-Math.sin(yaw)*leanA*.45),h:eyeH-.35});for(const a of l)a.in=armored(a.id);return l}
-function attack(b,f,d,info){if(f.me)hurt(d,b.id,info);else if(f.o)send({t:'dano',to:f.id,d,bot:1,by:b.id});else damageBot(f.b,d,b.id,info)}
+function attack(b,f,d,info){if(isZ(b.t)&&isZ(f.t))return;if(f.me)hurt(d,b.id,info);else if(f.o)send({t:'dano',to:f.id,d,bot:1,by:b.id});else damageBot(f.b,d,b.id,info)}
 
 function botInvestigate(b,dt){const p=b.m.position;b.invCrouch=0;
  if(b.pk){if(b.memory>0){const q=b.pk;q.t-=dt;const tg=q.ph===0?b.cover:b.home;if(tg){const dx=tg.x-p.x,dz=tg.z-p.z,l=Math.hypot(dx,dz);if(l>.3)sidestep(b,dx/l*5.8,dz/l*5.8,dt);else if(q.ph===0)b.invCrouch=1}if(q.t<=0){q.ph^=1;q.t=1.2+Math.random()*1.2}return true}b.pk=null}
@@ -55,14 +55,14 @@ function updateBots(dt){fieldT-=dt;if(!nav||(fieldT<=0&&fieldDirty)){fieldT=5;fi
  for(const d of doors)if(!d.open&&!broken.has(d.bid)&&bots.some(b=>!b.down&&Math.abs(b.m.position.y-d.y+1.22)<1.2&&Math.hypot(d.x-b.m.position.x,d.z-b.m.position.z)<1.7))useDoor(d);
  const all=everyone();const hum=all.filter(a=>a.me||a.o).map(a=>a.p);FOC={};for(const b of bots)if(b.seen!=null&&!b.down)FOC[b.t+':'+b.seen]=(FOC[b.t+':'+b.seen]||0)+1;bfsBudget=Math.min(2,bfsBudget+dt*4);
  if(mode==='zombis'){huntT-=dt;if(huntT<=0){huntT=.8;{const ap=zAlertPts(all);hunt=ap.length?field(ap):null}}}
- zFrame();for(const b of bots){b.fast=(+b.id.slice(1))%3===0;b.m.userData.boost=isZ(b.t)?(b.fast?1.1:.8):1.4;if(b.down){b.veh=false;downBot(b,dt);continue}if(b.veh)continue;if(b.stun>0){b.stun-=dt;b.seen=null;b.m.rotation.y+=Math.sin(b.stun*7)*dt*4;b.c=1;pose(b.m,false,1);continue}
+ zFrame();for(const b of bots){b.fast=(+b.id.slice(1))%3===0;b.m.userData.boost=isZ(b.t)?(b.fast?.85:.6):1.4;if(b.down){b.veh=false;downBot(b,dt);continue}if(b.veh)continue;if(b.stun>0){b.stun-=dt;b.seen=null;b.m.rotation.y+=Math.sin(b.stun*7)*dt*4;b.c=1;pose(b.m,false,1);continue}
   let under=floor(b.m.position.x,b.m.position.z,b.m.position.y,.1,.3);{const sw=swimLvl(under);if(sw!==null)under=sw-1.1}if(b.m.position.y-under>1)b.m.position.y=Math.max(under,b.m.position.y-8*dt);const p=b.m.position,zom=isZ(b.t),eye=p.clone().setY(p.y+1.55),n=+b.id.slice(1);
-  const foes=all.filter(a=>a.id!==b.id&&(!a.down||(a.me&&crawl()))&&!a.in&&enemy(b.t,b.id,a.t,a.id)).sort((a,c)=>a.p.distanceToSquared(p)-c.p.distanceToSquared(p));
+  const foes=all.filter(a=>a.id!==b.id&&(!a.down||(a.me&&crawl()))&&!a.in&&enemy(b.t,b.id,a.t,a.id)&&!(isZ(b.t)&&isZ(a.t))).sort((a,c)=>a.p.distanceToSquared(p)-c.p.distanceToSquared(p));
   b.look=(b.look||0)-dt;if(b.look<=0){const dH=zom?0:hum.reduce((m,h)=>Math.min(m,Math.hypot(h.x-p.x,h.z-p.z)),1e9);b.look=(.22+Math.random()*.12)*(zom?1:DIFR[dif()])*(dH>120?6:dH>70?3:1);const cand=foes.slice(0,6).filter(f=>f.p.distanceTo(p)<(zom?30:46*DIFV[dif()]*(1-.6*storm)*(night?.75:1))&&sees(eye,f.p.clone().setY(f.p.y+f.h)));const v=zom?cand[0]:cand.sort((a,c)=>(a.p.distanceTo(p)-7*(FOC[b.t+':'+a.id]||0))-(c.p.distanceTo(p)-7*(FOC[b.t+':'+c.id]||0)))[0];b.seen=v?v.id:null;if(v){b.memory=4;b.last=v.p.clone()}}
   const f=b.seen!=null&&foes.find(f=>f.id===b.seen);b.cool-=dt;b.memory=(b.memory||0)-dt;b.act=(b.act||0)-dt;let crouch=0;
   if(zom){const t=f||foes[0];if(!t)continue;if(!zAware(b,t,f,dt)){zIdle(b,dt);continue}const d=Math.hypot(t.p.x-p.x,t.p.z-p.z),dy=Math.abs(t.p.y-p.y);
    if(d<1.7&&dy<1.3&&(()=>{const o=new T.Vector3(p.x,p.y+1.2,p.z),v=new T.Vector3(t.p.x-p.x,t.p.y+1.1-p.y-1.2,t.p.z-p.z),L=v.length()||1;v.divideScalar(L);return wallDist(o,v,L)>=L-.2})()){b.m.rotation.y=Math.atan2(p.x-t.p.x,p.z-t.p.z);if(b.cool<=0){b.cool=.95;b.shot=performance.now();send({t:'tirobot',i:b.id,z:1});sfx('swipe',p);attack(b,t,34,{mel:1})}}
-   else{const speed=(b.fast?1.0:.65)*(d<18?6:4.4);
+   else{const speed=(b.jefe?.75:1)*(b.fast?.72:.48)*(d<18?6:4.4);   /* ENTREGA 141: zombis ~28 % más lentos (antes 1.0 / .65) */
     if(f&&dy<.6&&d<14){const zig=Math.sin(performance.now()/260+n*2)*(d>4?.8:0),a=Math.atan2(t.p.x-p.x,t.p.z-p.z)+zig;const x=p.x,z=p.z;sidestep(b,Math.sin(a)*speed,Math.cos(a)*speed,dt);b.m.rotation.y=a+Math.PI;if(Math.hypot(p.x-x,p.z-z)<speed*dt*.3)follow(b,hunt,speed,dt);else if(d>9&&Math.sin(performance.now()/900+n)>.8)crouch=1}
     else if(!follow(b,hunt,speed,dt)){const q=zTgt(b,t,f),dd=Math.hypot(q.x-p.x,q.z-p.z)||1;sidestep(b,(q.x-p.x)/dd*speed,(q.z-p.z)/dd*speed,dt);b.m.rotation.y=Math.atan2(p.x-q.x,p.z-q.z);if(dd<1.6&&!f&&b.al>1.5)b.al=1.5}}}
   else if(f){const fe=f.p.clone().setY(f.p.y+f.h),d=fe.distanceTo(eye),face=Math.atan2(p.x-f.p.x,p.z-f.p.z);if(b.nades>0&&d>9&&d<24&&Math.random()<dt*.09)botThrow(b,f);
@@ -79,7 +79,10 @@ function updateBots(dt){fieldT-=dt;if(!nav||(fieldT<=0&&fieldDirty)){fieldT=5;fi
   else if(botInvestigate(b,dt)){crouch=b.invCrouch||0}
   else{const down_=CQ()&&b.cls===2&&all.find(a=>a.id!==b.id&&a.t===b.t&&a.down&&a.p.distanceTo(p)<20);
    if(down_){if(down_.p.distanceTo(p)<1.8){crouch=1;b.help+=dt;if(b.help>2){b.help=0;if(down_.me)revived();else if(down_.o)send({t:'revive',to:down_.id});else upBot(down_.b)}}else{const l=down_.p.distanceTo(p);sidestep(b,(down_.p.x-p.x)/l*4.6,(down_.p.z-p.z)/l*4.6,dt);b.m.rotation.y=Math.atan2(p.x-down_.p.x,p.z-down_.p.z)}}
-   else{if(b.goal===undefined||b.act<=-14){b.act=0;if(CQ()){const list=mode==='colina'?[1]:[0,1,2].filter(k=>zones[k].o!==b.t);b.goal=list.length?list[(n+(Math.random()*2|0))%list.length]:Math.random()*3|0}else b.goal=Math.random()*(3+hideF.length)|0}
+   else{if(b.goal===undefined||b.act<=-14){b.act=0;if(CQ()){const list=HILL()?[1]:[0,1,2].filter(k=>zones[k].o!==b.t);b.goal=list.length?list[(n+(Math.random()*2|0))%list.length]:Math.random()*3|0}else b.goal=Math.random()*(3+hideF.length)|0}
     const g=(mode==='bandera'&&ctfGoal(b,n))||(b.goal<3?zoneF[b.goal]:hideF[b.goal-3]),m=nodeAt(p.x,p.y,p.z),far=m>=0&&g&&g[m]>40;
     if(!follow(b,g,far?5.8:3.8,dt)){if(!CQ())b.goal=undefined;else{b.roam=(b.roam||0)-dt;if(b.roam<=0){b.roam=1+Math.random()*2.5;b.dir=Math.random()*7;b.still=Math.random()<.4}if(b.still)crouch=1;else{sidestep(b,-Math.sin(b.dir)*2.5,-Math.cos(b.dir)*2.5,dt);b.m.rotation.y=b.dir}if(zones[b.goal]&&zones[b.goal].o===b.t&&b.roam<.05)b.goal=undefined}}}}
   b.c=crouch;pose(b.m,false,crouch)}}
+
+// ENTREGA 140: si ya eres zombi, el daño que venga de un zombi (bot) se ignora (por si un mensaje de red llega con tu equipo viejo)
+{const h0=hurt;hurt=function(d,from,i){try{if(mode==='zombis'&&isZ(team)&&from!=null){const b=bots.find(b=>b.id===from);if(b&&isZ(b.t))return}}catch(e){}return h0.apply(this,arguments)}}

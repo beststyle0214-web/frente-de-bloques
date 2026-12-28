@@ -62,6 +62,8 @@ function ruin(x,z,w,d,side=1){const c=PLASTER[(x*3+z*5|0)&3];const heights=[0,.9
 function tower(x,z,dir=1){const H=4.8,L=[];for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.3,H,.3,sx*1.8,H/2,sz*1.8,0x5a3d22]);L.push(['b',4.6,.2,4.6,0,H+.1,0,0x6a4426],['b',4.8,.1,4.8,0,H+2.6,0,0x6a4426,0,0,0]);for(const s of[-1,1]){L.push(['b',4.6,1,.12,0,H+.7,s*2.2,0x7a5430]);if(s===dir)L.push(['b',.12,1,1.5,s*2.2,H+.7,-1.55,0x7a5430],['b',.12,1,1.5,s*2.2,H+.7,1.55,0x7a5430]);else L.push(['b',.12,1,4.6,s*2.2,H+.7,0,0x7a5430])}
  for(const sx of[-1,1])for(const sz of[-1,1])L.push(['b',.12,2.6,.12,sx*2.2,H+1.4,sz*2.2,0x5a3d22]);L.push(['b',5.2,.08,5.2,0,H+2.7,0,0x8a8a5c]);deco(L,x,0,z);
  for(const sx of[-1,1])for(const sz of[-1,1])hit(x+sx*1.8,z+sz*1.8,.4,H,.4);wall(x,z,4.6,H+.2,4.6,0x6a4426,undefined,'piso',H-.1);
+ // ENTREGA 140: barandas con colisión (antes eran solo dibujo y el jugador/bots se caían por los lados); queda libre el hueco de la escalera
+ for(const s of[-1,1]){hit(x,z+s*2.2,4.6,H+1.3,.2,H+.2);if(s===dir)hit(x+s*2.2,z-1.55,.2,H+1.3,1.5,H+.2),hit(x+s*2.2,z+1.55,.2,H+1.3,1.5,H+.2);else hit(x+s*2.2,z,.2,H+1.3,4.6,H+.2)}
  // escalera de bombero pegada a la torre (reemplaza los escalones sueltos): dos rieles y peldaños, el jugador la trepa (escaleras.js)
  {const lx=x+dir*2.38,LL=[];for(const sz of[-.32,.32])LL.push(['b',.07,H+1.1,.07,dir*.0,(H+1.1)/2,sz,0x8a8f96]);for(let i=0;i<14;i++)LL.push(['b',.06,.05,.64,0,.35+i*.33,0,0xb8813c]);
   // soportes que la unen a la torre

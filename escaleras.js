@@ -47,15 +47,15 @@ function enEscalera(o){const p=o.m.position;for(const l of L()){const d=Math.hyp
 const piel=new THREE.MeshLambertMaterial({color:0xd9a679}),guante=new THREE.MeshLambertMaterial({color:0x2c3a2a});
 // ENTREGA 127: manos con forma de mano (antebrazo con manga, muñeca, palma, 4 dedos y pulgar enrollados en el peldaño), no bloques sueltos
 const manga=new THREE.MeshLambertMaterial({color:0x4a5a3a});
-const caja=(w,h,d,m,x,y,z,pa,rx,rz)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(rz)o.rotation.z=rz;pa.add(o);return o};
+const caja=(w,h,d,m,x,y,z,pa,rx,rz,red)=>{const o=red?new THREE.Mesh(new THREE.SphereGeometry(.5,10,8),m):new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);if(red)o.scale.set(w*1.1,h*1.1,d*1.1);o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(rz)o.rotation.z=rz;pa.add(o);return o};
 function mano(lado){const g=new THREE.Group();
  caja(.075,.075,.34,manga,0,0,.27,g);                 // antebrazo (manga)
  caja(.085,.085,.05,manga,0,0,.1,g);                  // puño de la manga
  caja(.062,.05,.06,piel,0,0,.06,g);                   // muñeca
- caja(.095,.045,.1,guante,0,.004,-.005,g);            // palma con guante
+ caja(.095,.045,.1,guante,0,.004,-.005,g,0,0,1);            // palma con guante
  for(let k=0;k<4;k++){const x=-.036+k*.024;            // 4 dedos: primero hacia delante y luego doblados sobre el peldaño
-  caja(.021,.026,.05,guante,x,.012,-.075,g,.15);caja(.02,.024,.04,guante,x,-.018,-.1,g,1.1)}
- caja(.03,.03,.06,guante,lado*.058,-.008,-.03,g,0,lado*.5);   // pulgar
+  caja(.021,.026,.05,guante,x,.012,-.075,g,.15,0,1);caja(.02,.024,.04,guante,x,-.018,-.1,g,1.1,0,1)}
+ caja(.03,.03,.06,guante,lado*.058,-.008,-.03,g,0,lado*.5,1);   // pulgar
  g.visible=false;cam.add(g);return g}
 const manos=[mano(-1),mano(1)];
 const or=ren.render;ren.render=function(){try{

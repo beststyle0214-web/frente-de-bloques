@@ -1,10 +1,10 @@
 // Modos de juego, puntuación, experiencia, monedas Mole, zombis, minimapa y podio
-const MODES={conquista:{n:'Conquista',d:'Dos equipos pelean por las zonas A, B y C.',time:720},dm:{n:'Todos contra todos',d:'Sin equipos. Gana quien llegue a 20 bajas.',time:480},colina:{n:'Rey de la colina',d:'Solo cuenta la zona central B: el equipo que la domina suma puntos.',time:600},franco:{n:'Francotiradores',d:'Todos contra todos, solo con rifles de francotirador. Gana quien llegue a 15 bajas.',time:480},equipos:{n:'Combate por equipos',d:'Dos equipos, sin zonas. Gana el equipo que llegue primero a las bajas indicadas.',time:600},bandera:{n:'Capturar la bandera',d:'Roba la bandera enemiga y llévala a tu base. Tu bandera debe estar en casa para capturar.',time:600},zombis:{n:'Zombis',d:'Sobrevive hasta que se acabe el tiempo. Si un zombi te derriba, te conviertes.',time:240}};
+const MODES={conquista:{n:'Conquista',d:'Dos equipos pelean por las zonas A, B y C.',time:720},dm:{n:'Todos contra todos',d:'Sin equipos. Gana quien llegue a 20 bajas.',time:480},domina:{n:'Dominación',d:'Una sola zona activa que cambia de sitio cada 60 s. El equipo que la domina suma puntos.',time:600},colina:{n:'Rey de la colina',d:'Solo cuenta la zona central B: el equipo que la domina suma puntos.',time:600},franco:{n:'Francotiradores',d:'Todos contra todos, solo con rifles de francotirador. Gana quien llegue a 15 bajas.',time:480},equipos:{n:'Combate por equipos',d:'Dos equipos, sin zonas. Gana el equipo que llegue primero a las bajas indicadas.',time:600},bandera:{n:'Capturar la bandera',d:'Roba la bandera enemiga y llévala a tu base. Tu bandera debe estar en casa para capturar.',time:600},zombis:{n:'Zombis',d:'Sobrevive hasta que se acabe el tiempo. Si un zombi te derriba, te conviertes.',time:240}};
 const BOTNAMES=['Lince','Roca','Búho','Trueno','Zorro','Puma','Halcón','Toro','Cobra','Nube','Jaguar','Faro','Rayo','Lobo'];
-const CQ=()=>mode==='conquista'||mode==='colina'||mode==='bandera'||mode==='equipos',ffOn=()=>!!(S.opt&&S.opt.ff)&&mode!=='zombis'&&!DM(),DM=()=>mode==='dm'||mode==='franco'||mode==='royale'||mode==='royaled'||mode==='royalec';
+const HILL=()=>mode==='colina'||mode==='domina',CQ=()=>mode==='conquista'||mode==='colina'||mode==='domina'||mode==='bandera'||mode==='equipos',ffOn=()=>!!(S.opt&&S.opt.ff)&&mode!=='zombis'&&!DM(),DM=()=>mode==='dm'||mode==='franco'||mode==='royale'||mode==='royaled'||mode==='royalec';
 let mode=MODES[S.mode]?S.mode:'conquista',fillOn=S.fill!==false,tleft=0,infected=false,board=new Map(),result=null,streak=0,match={k:0,hs:0,xp:0},lastReward=null;
 // ajustes de la partida (los manda quien dirige)
-const DEFPTS={equipos:40,conquista:200,colina:100,bandera:3,dm:20,franco:15},remote={pl:null};
+const DEFPTS={equipos:40,conquista:200,colina:100,domina:100,bandera:3,dm:20,franco:15},remote={pl:null};
 const matchTime=m=>(S.mo.time[m]||MODES[m].time/60)*60,ptsLim=()=>isHost||remote.pl==null?(S.mo.pts[mode]||DEFPTS[mode]||0):remote.pl,botCount=()=>Math.max(0,Math.min(32,S.mo.bots??12));
 const teamBots=t=>{const n=botCount(),share=.5+(t===0?1:-1)*S.mo.bal*.15;return Math.round(n*share)};
 const enemy=(t,i,u,j)=>(window.ROYALE&&window.ROYALE.isD())?window.ROYALE.sq(i)!==window.ROYALE.sq(j):DM()?i!==j:t!==u;
@@ -36,9 +36,9 @@ function startOutbreak(){infected=true;const hs=[id,...people.keys()],bs=bots.fi
 function becomeZombie(){team=1;respawn(spawn(1));say('¡Eres un zombi! Caza a los supervivientes')}
 function updateMatch(dt){tleft-=dt;fillT-=dt;if(fillT<=0){fillT=1;fillBots()}
  const all=everyone();
- if(CQ()){const alive=all.filter(a=>!a.down);for(const z of zones){if(mode==='bandera'||mode==='equipos'||(mode==='colina'&&z!==zones[1]))continue;const here=alive.filter(a=>Math.hypot(a.p.x-z.x,a.p.z-z.z)<7),n=here.filter(a=>a.t===0).length-here.filter(a=>a.t===1).length;
+ if(CQ()){const alive=all.filter(a=>!a.down);for(const z of zones){if(mode==='bandera'||mode==='equipos'||(HILL()&&z!==zones[1]))continue;const here=alive.filter(a=>Math.hypot(a.p.x-z.x,a.p.z-z.z)<7),n=here.filter(a=>a.t===0).length-here.filter(a=>a.t===1).length;
    if(n){const was=z.o;z.p=Math.max(-1,Math.min(1,z.p+Math.sign(n)*Math.min(3,Math.abs(n))*dt/8));if(z.p===1)z.o=0;else if(z.p===-1)z.o=1;else if((z.o===0&&z.p<=0)||(z.o===1&&z.p>=0))z.o=-1;if(z.o>=0&&z.o!==was)for(const a of here)if(a.t===z.o)entry(a.id).pts+=60}}
-  if(mode==='bandera')ctfUpdate(dt,all);paint();pointT+=dt;if(pointT>=2){pointT-=2;if(mode!=='equipos')for(const z of zones)if(z.o>=0&&(mode!=='colina'||z===zones[1]))score[z.o]+=mode==='colina'?2:1}
+  if(mode==='bandera')ctfUpdate(dt,all);paint();pointT+=dt;if(pointT>=2){pointT-=2;if(mode!=='equipos')for(const z of zones)if(z.o>=0&&(!HILL()||z===zones[1]))score[z.o]+=HILL()?2:1}
   if(score.some(s=>s>=ptsLim())||tleft<=0)finish()}
  else if(mode==='zombis'){if(!infected&&tleft<=matchTime('zombis')-12)startOutbreak();const left=all.filter(a=>a.t===0).length;score[0]=left;score[1]=all.length-left;if(infected&&(!left||tleft<=0))finish()}
  else if(tleft<=0)finish()}

@@ -57,7 +57,7 @@ const menu=$$('menu');if(!menu)return;
 const root=document.createElement('div');root.id='mp';menu.querySelector('.caja').appendChild(root);
 const click=id=>()=>{const b=$$(id);if(b)b.click()};
 const TAB=[['MULTIJUGADOR',()=>{if(mode==='zombis'){mode=S.mode=(S.lastMp&&S.lastMp!=='zombis'&&MODES[S.lastMp]?S.lastMp:'conquista');save();modeLabel();draw()}}],['ZOMBIS',()=>{if(mode!=='zombis')S.lastMp=mode;mode=S.mode='zombis';save();modeLabel();draw()}],['CARGA',click('barmeria')],['SOLDADO',click('bsoldado')],['INVENTARIO',click('binventario')],['EVENTOS',()=>window.openEventos&&openEventos()],['TIENDA',()=>shop()]];
-const MI=[['conquista','bandera','CONQUISTA'],['dm','mira','TODOS VS TODOS'],['colina','monte','REY COLINA'],['franco','visor','FRANCOTIRADOR'],['bandera','pin','BANDERA'],['equipos','bandera','POR EQUIPOS']];
+const MI=[['conquista','bandera','CONQUISTA'],['dm','mira','TODOS VS TODOS'],['colina','monte','REY COLINA'],['domina','monte','DOMINACIÓN'],['franco','visor','FRANCOTIRADOR'],['bandera','pin','BANDERA'],['equipos','bandera','POR EQUIPOS']];
 const mapName0=null;function draw(){
  const q=(()=>{try{return dailyInit().q[0]}catch(e){return null}})(),m=q&&MPOOL.find(x=>x.id===q.id);
  const lv=($$('pnivel')||{}).textContent||'';const xpw=($$('xp')||{style:{}}).style.width||'0%';

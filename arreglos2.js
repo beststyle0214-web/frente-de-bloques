@@ -82,7 +82,7 @@ try{for(let i=100;i<110;i++)if(guns[i])guns[i].mob=1.22}catch(e){}
   try{let h='';
    if(CQ()&&mode!=='equipos'){
     if(mode==='bandera')h=FL.map(f=>`<span style="background:${f.t?'#c9462f':'#2f62c9'};${f.c!=null?'box-shadow:0 0 10px #fff':''}">${f.c!=null?'!':f.pos.distanceTo(f.home)<.6?'B':'↺'}</span>`).join('');
-    else h=zones.filter(q=>mode!=='colina'||q===zones[1]).map(q=>`<span style="background:conic-gradient(${q.p>0?'#2f62c9':'#c9462f'} ${Math.abs(q.p)*100}%,#000a 0);${q.o>=0?'box-shadow:0 0 12px '+(q.o?'#ff6a50':'#5a90ff'):''}">${q.n}</span>`).join('')}
+    else h=zones.filter(q=>!HILL()||q===zones[1]).map(q=>`<span style="background:conic-gradient(${q.p>0?'#2f62c9':'#c9462f'} ${Math.abs(q.p)*100}%,#000a 0);${q.o>=0?'box-shadow:0 0 12px '+(q.o?'#ff6a50':'#5a90ff'):''}">${q.n}</span>`).join('')}
    if(zr.dataset.h!==h){zr.dataset.h=h;zr.innerHTML=h}}catch(e){}},150);
 })();
 

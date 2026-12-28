@@ -57,7 +57,7 @@ if(window.speechSynthesis){const sp=speechSynthesis.speak.bind(speechSynthesis);
   ac2=ac2||((typeof ac!=='undefined'&&ac)||new(window.AudioContext||window.webkitAudioContext)());const n=ac2.createBuffer(1,ac2.sampleRate*.12,ac2.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(R()*2-1)*.25*(1-i/d.length);const s=ac2.createBufferSource(),g=ac2.createGain(),f=ac2.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;g.gain.value=.5*(u.volume||1);s.buffer=n;s.connect(f);f.connect(g);g.connect(ac2.destination);s.start()}catch(e){}return sp(u)}}
 
 // ---------- refugio con defensores (opción en Opciones > bots) ----------
-function refugio(){try{if(!S.opt.refu||!isHost||!['conquista','colina','puntos'].includes(mode)||!zones||zones.length<2)return;const z=zones[1],def=bots.filter(b=>b.t!==team&&!isZ(b.t)&&!b.down);if(!def.length)return;if(!nav)buildFields();AIW.refu++;
+function refugio(){try{if(!S.opt.refu||!isHost||!['conquista','colina','domina','puntos'].includes(mode)||!zones||zones.length<2)return;const z=zones[1],def=bots.filter(b=>b.t!==team&&!isZ(b.t)&&!b.down);if(!def.length)return;if(!nav)buildFields();AIW.refu++;
  const pt=(i,n,r)=>({x:z.x+Math.cos(i/n*6.28)*r,y:z.y||0,z:z.z+Math.sin(i/n*6.28)*r});
  let turn=0;
  def.forEach((b,i)=>{const p=pt(i,def.length,10);b.ord={k:'ir',f:field([p]),x:p.x,z:p.z,hold:1,own:id,refu:1}});

@@ -13,14 +13,15 @@ function apJet(){const g=new T.Group(),M=new T.MeshLambertMaterial({color:0x6b70
  b(1.8,1.6,14,0,0,0,M);b(1,.8,4,0,0,8.5,M);b(16,.25,3.2,0,-.2,-.5,D);b(6,.2,2,0,.1,6.5,D);b(.2,2.6,2.4,0,1.5,6.3,D);b(1.2,.7,3,0,.95,-2.5,D);g.scale.setScalar(1.5);scene.add(g);return g}
 function apCall(k){if(down||!playing||phase!=='juego'||isZ(team))return say('No puedes pedir apoyo ahora');if(AP.cd[k]>0)return say(AP_N[k]+' pide '+AP.cost[k]+' bajas seguidas (faltan '+AP.cd[k]+')');
  const p=apTarget();if(!p)return say('Apunta a un punto del suelo o una pared');if(Math.hypot(p.x-pos.x,p.z-pos.z)<22)return say('Objetivo demasiado cerca: apunta más lejos');
- AP.pts-=AP.cost[k];AP.cd[k]=Math.max(0,AP.cost[k]-AP.pts);closePanel&&closePanel();say(AP_N[k]+' en camino');send({t:'aviso',x:myName+' pide '+AP_N[k].toLowerCase()});
+ AP.pts=0;AP.cd[k]=AP.cost[k];   // ENTREGA 140: al usar una racha se gasta TODO el avance: hay que volver a ganar bajas seguidas para otra (antes quedaban acumuladas y siempre disponibles)
+ closePanel&&closePanel();say(AP_N[k]+' en camino');send({t:'aviso',x:myName+' pide '+AP_N[k].toLowerCase()});
  for(let i=0;i<5;i++)AP.q.push({t:i*.7,mk:p.clone()});
  if(k==='art'){for(let i=0;i<7;i++){const a=Math.random()*6.28,r=Math.sqrt(Math.random())*14;AP.q.push({t:4.5+i*.85+Math.random()*.4,sh:new T.Vector3(p.x+Math.cos(a)*r,0,p.z+Math.sin(a)*r)})}}
  else if(k==='air'){let dx=p.x-pos.x,dz=p.z-pos.z;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const sp=120,t0=4;
   AP.q.push({t:t0,jet:{from:new T.Vector3(p.x-dx*260,62,p.z-dz*260),d:new T.Vector3(dx,0,dz),sp}});
   for(let i=0;i<5;i++){const s=-24+i*12;AP.q.push({t:t0+(260+s)/sp+.7,bomb:new T.Vector3(p.x+dx*s,0,p.z+dz*s)})}}
  else{for(let i=0;i<3;i++){const a=i*2.09,c=new T.Vector3(p.x+Math.cos(a)*5,p.y,p.z+Math.sin(a)*5);AP.sm.push({c,left:25,next:1.5+i*.2})}}}
-function apoyoFrame(dt){if(!playing||phase!=='juego'){return}{const s=streak;if(s>AP.ls)AP.pts+=s-AP.ls;else if(s<AP.ls)AP.pts=0;AP.ls=s;for(const k in AP.cost){const was=AP.cd[k]<=0;AP.cd[k]=Math.max(0,AP.cost[k]-AP.pts);if(!was&&AP.cd[k]<=0)say('¡'+AP_N[k]+' disponible!')}}
+function apoyoFrame(dt){if(!playing||phase!=='juego'){return}{const s=streak;if(s>AP.ls)AP.pts+=s-AP.ls;else if(s<AP.ls)AP.pts=0;AP.ls=s;for(const k in AP.cost){const was=AP.cd[k]<=0;AP.cd[k]=Math.max(0,AP.cost[k]-AP.pts);if(!was&&AP.cd[k]<=0&&(!window.RACHAS||RACHAS.eq().includes(k)))say('¡'+AP_N[k]+' disponible!')}}
  for(let i=AP.q.length-1;i>=0;i--){const e=AP.q[i];e.t-=dt;if(e.t>0)continue;AP.q.splice(i,1);
   if(e.mk){smoke.burst(e.mk,14,1.2,5,3.2)}else if(e.sh)apShell(e.sh);else if(e.bomb)apBomb(e.bomb);else if(e.jet){const m=apJet();m.position.copy(e.jet.from);m.rotation.y=Math.atan2(e.jet.d.x,e.jet.d.z);AP.jets.push({m,d:e.jet.d,sp:e.jet.sp,life:6});sound(1.4,90,.5)}}
  for(let i=AP.jets.length-1;i>=0;i--){const j=AP.jets[i];j.m.position.addScaledVector(j.d,j.sp*dt);j.life-=dt;if(j.life<=0){scene.remove(j.m);AP.jets.splice(i,1)}}

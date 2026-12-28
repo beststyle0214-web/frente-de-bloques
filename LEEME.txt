@@ -1177,3 +1177,71 @@ ENTREGA 138 — APK POR VERSIONES, SIN DESINSTALAR
 - Antes cada APK se firmaba con una llave distinta (la crea GitHub al azar) y Android obligaba a desinstalar la anterior.
 - Ahora: llave fija apk/android/app/frente.keystore (NO borrar), versionCode = número de ejecución de Actions (sube solo), nombre del archivo FrenteDeBloques-v1.N.apk.
 - Solo la primera vez con esta llave hay que desinstalar la APK vieja; después se instala encima y conserva los datos.
+
+ENTREGA 139 — UNIR OBJETOS ESTÁTICOS (unir.js) — rendimiento
+- Medición en un móvil real (Mali-G57): el cuello de botella era el PROCESADOR (78 % de cada imagen), por el número de objetos (5586) y de dibujos (138–500 por imagen).
+- Al empezar la primera partida (2,5 s después) se unen en pocas mallas grandes (zonas de 36 m) los objetos que no se mueven ni se rompen: árboles, rocas, vallas, props con textura y cajas de color.
+- NO se unen: muros destruibles, puertas, ventanas/tablones, tienda de la mansión, soldados, vehículos, arma en mano, lo que se mueve.
+- En la prueba (isla, PC): objetos 5580 → 2600, dibujos 540 → 276, tiempo de dibujo -30 %. Imagen idéntica en comparación.
+- Ajustes → Gráficos → "Unir objetos del mapa": Sí/No (se aplica al reabrir el juego), por si algo se ve raro.
+- "Medir rendimiento" (entrega 130) sirve para comprobar la mejora en tu móvil.
+
+ENTREGA 140 — ARREGLOS DE LA LISTA DEL 26 DIC
+1) Pantalla "demasiada información" al apuntar: ya no existe en las miras (las reemplazan las imágenes de la entrega 129; el visor viejo solo queda en visión nocturna y en vehículos con zoom).
+2) Torres de vigilancia (mapa.js): las barandas ahora tienen colisión; no se cae por los lados. Queda libre el hueco de la escalera.
+3) Zombis (ia.js): un zombi nunca ataca a otro zombi ni a ti si ya eres zombi (filtro extra + se ignora daño de zombis si eres zombi). No se pudo reproducir en pruebas de un solo móvil; si pasa en red, avisar con qué modo y mapa.
+4) Rachas (apoyo.js): al usar una se gasta todo el avance; hay que volver a ganar bajas seguidas para otra (antes quedaban acumuladas y siempre disponibles).
+5) Mira (lobby.js): sale a mitad de la animación de apuntar (antes se veía primero el punto rojo del arma).
+6) Helicóptero/avión (vehhud.js): los botones de altura llevan rótulo "Despegar / subir" y "Bajar".
+7) En vehículo solo se ven botones del vehículo (se ocultan cambiar arma, barra de armas, granada, botiquín, órdenes y voz de escuadra).
+8) Zoom (miras.js): en sniper, 6x y 4x el mundo de fuera del visor va en negro (solo se amplía lo de la lente) y salen botones + / − con el aumento (×0.6 a ×3.2) mientras apuntas.
+9) Números flotantes (danos.js): al golpear a un enemigo sale su daño: BLANCO = vida, AMARILLO = chaleco; más grande en tiro a la cabeza; los golpes seguidos se suman.
+
+ENTREGA 142 — MÁS RACHAS
+- Ahora hay 8 rachas y llevas 3 a la vez (las que elijas). Se elige en: Inventario > Rachas, o Mochila > Apoyo > "Elegir qué rachas llevo".
+- Se desbloquean por nivel (el nivel más alto de tus soldados) o se compran antes con Mole en esa misma pantalla.
+- Nuevas: Dron de reconocimiento (nv 3, 300), Paquete de suministros (nv 4, 400), Escudo extra (nv 5, 500), Dron kamikaze pilotable (nv 7, 900), Misil grande (nv 9, 1500).
+- Dron kamikaze: lo diriges con la vista, la palanca acelera/frena/mueve de lado, DISPARAR detona; tu cuerpo queda quieto 25 s como máximo.
+- Archivo nuevo: rachas.js. Zombis más lentos y mira de francotirador con zoom solo dentro de la lente (entrega 141).
+
+ENTREGA 143 — VEHÍCULOS, MIRA Y MARCADOR
+- escalaveh.js: vehículos a escala real frente al soldado (jeep/humvee/camión x1.3, tanque x1.2, blindado x1.25, helicóptero x1.8, avión x2). Cambian modelo, choque, asientos y cámara. Barcos sin cambios.
+- vehbtn.js: en vehículos de TIERRA aparecen los botones ACELERAR (verde) y FRENAR (rojo, y marcha atrás si sigues); la palanca solo gira. Aire y barcos igual que antes.
+- miras.js: punto rojo en el centro de las miras sniper, x6 y x4.
+- hitfb.js: el marcador de impacto ahora también sale al apuntar (antes salía solo sin apuntar).
+
+ENTREGA 144 — ARTE NUEVO DE BOTONES (Gemini)
+- Nuevo botones2.js + 24 imágenes en fotos/ (btn_acelerar, btn_frenar, btn_racha_art|air|hum|dron|sum|esc|kam|mis, btn_asiento, btn_torreta, btn_subir, btn_bajar, btn_bomba, btn_pausa, btn_chat, btn_voz, btn_sonido, btn_mapa, joy_base, joy_perilla, marcador, minimapa).
+- Con imagen nueva: rachas (HUD y listas), acelerar/frenar, asiento, torreta, subir/bajar, bomba, pausa, chat, micrófono, altavoz, palanca, marcador superior (azul | reloj | rojo) y marco del minimapa.
+- btn_mapa.png queda guardado pero sin usar (no hay un botón de mapa en pantalla todavía).
+- Para quitar todo: borrar la línea de botones2.js en index.html.
+
+ENTREGA 145 — PANEL DEL VEHÍCULO
+- El panel del vehículo (nombre, vida, velocidad, armas) ahora queda DEBAJO del minimapa (botones2.js, regla body.jugando.envehiculo #info).
+
+ENTREGA 146 — MARCO NUEVO DEL PANEL DEL VEHÍCULO (Gemini): fotos/panel_vehiculo.png aplicado en botones2.js.
+
+ENTREGA 147 — Recorte corregido de fotos/marcador.png y fotos/panel_vehiculo.png (antes quedaban restos grises en los bordes; ahora se recortan por el borde dorado).
+
+ENTREGA 148 — Botones SALIR del vehículo (puerta) y DISPARAR dentro del vehículo con arte nuevo (fotos/btn_salir.png, fotos/btn_disparar_veh.png), en botones2.js.
+
+ENTREGA 149 — MANOS MÁS REDONDEADAS
+- datos.js: nuevos tipos de forma 'e' (elipsoide) y 'q' (esfera); la palma, los dedos, el pulgar y el puño del guante ya no son cajas; antebrazo, manga y muñeca con 12 lados en vez de 7.
+- escaleras.js: las manos al trepar (palma, dedos, pulgar) también redondeadas.
+- Para volver atrás: restaurar la forma 'b' en las líneas de la mano de arm() en datos.js.
+
+ENTREGA 150 — EXTRAS DE OLEADAS (mansión, modo zombis)
+- Caja de munición (400 pts, sala principal): repone munición del arma, granadas y botiquines.
+- Barricada reforzada (1000 pts, sala principal): las ventanas de la sala quedan con 5 tablas y los zombis tardan el triple en romperlas (se avisa a los demás jugadores).
+- Jefe cada 5 oleadas: zombi gigante (x1.7), 12 veces más vida, 25 % más lento, pega x2.2. Al morir da 1000 pts y 2 regalos.
+- Archivos: oleadas.js, mansion.js, ia.js.
+- Los jugadores que se unen por wifi ven el aviso "¡JEFE!"; el tamaño gigante solo lo ve seguro el anfitrión (por probar con 2 teléfonos).
+
+ENTREGA 151 — MODO DOMINACIÓN (nuevo)
+- Una sola zona activa que cambia de sitio cada 60 s (salta entre las posiciones A, B y C; aviso 6 s antes; al moverse queda sin dueño). El equipo que la domina suma 2 puntos cada 2 s. Aparece en el menú de modos como DOMINACIÓN.
+- Archivo nuevo dominacion.js; en modos.js, ia.js, motor.js, ui2.js y otros se reutiliza la lógica del Rey de la colina con la función HILL().
+- El anfitrión mueve la zona y avisa a los demás con el mensaje 'domz'.
+
+ENTREGA 152 — MEDICIÓN DE LA IA EN "MEDIR RENDIMIENTO"
+- diagnostico.js: el informe ahora desglosa el tiempo de JS por imagen en: preparar el dibujo, IA de soldados, reglas de partida, vehículos y resto, y dice qué % del JS es la IA.
+- En la PC (8 soldados, isla): JS 7,9 ms por imagen; preparar el dibujo 4,3 ms; IA 0,3 ms (4 %). La IA NO es el cuello de botella; lo es preparar el dibujo (objetos y llamadas de dibujo).

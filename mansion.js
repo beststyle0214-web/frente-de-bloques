@@ -87,6 +87,8 @@ window.MANSION_BUILD=function(ox,oz){
   {k:'perk',x:X(18),z:Z(8),id:'recarga',cost:1500,room:'comedor',n:'Recarga rápida'},
   {k:'perk',x:X(-8),z:Z(14),id:'dano',cost:3000,room:'sala',n:'Daño extra'},
   {k:'torreta',x:X(-14),z:Z(14.5),cost:1500,room:'sala',n:'Torreta automática'},
+  {k:'municion',x:X(-11),z:Z(14.5),cost:400,room:'sala',n:'Caja de munición'},
+  {k:'barricada',x:X(-17.5),z:Z(14.5),cost:1000,room:'sala',n:'Barricada reforzada'},
   // piso 2
   {k:'arma',x:X(-14),z:Z(-15.5),y:FL[0],w:'LP Halcón',cost:1500,room:'piso2'},
   {k:'caja',x:X(8),z:Z(-13),y:FL[0],cost:950,room:'piso2'},
@@ -119,7 +121,7 @@ window.MANSION_BUILD=function(ox,oz){
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:true}));s.scale.set(2.2,.82,1);s.position.set(x,yy+1.9,z);s.renderOrder=9;scene.add(s);return s};
  for(const it of M.items){const nm=it.k==='arma'?it.w:it.k==='caja'?'Caja misteriosa':it.k==='pap'?'Mejora de armas':it.n;
   it.sign=sign(nm,it.x,it.z,it.k==='pap'?'#c070ff':it.k==='perk'?'#6ae0ff':'#ffd34a',it.cost+' pts',it.y||0);
-  const col=it.k==='caja'?0x8a5a22:it.k==='pap'?0x7a2fc0:it.k==='perk'?0x2a9ac0:0x444444;
+  const col=it.k==='caja'?0x8a5a22:it.k==='municion'?0x3a5a2a:it.k==='barricada'?0x6a4a22:it.k==='pap'?0x7a2fc0:it.k==='perk'?0x2a9ac0:0x444444;
   const b=box(it.k==='arma'?1.6:1.1,it.k==='arma'?.5:1.1,it.k==='arma'?.2:.8,col,it.x,(it.y||0)+(it.k==='arma'?1.3:.55),it.z);it.mesh=b;
   if(it.k!=='arma')walls.push({m:b,x:it.x,z:it.z,w:.55,d:.4,y0:it.y||0,h:(it.y||0)+1.1})}
  for(const d of M.doors){const cv=document.createElement('canvas');cv.width=256;cv.height=96;const g=cv.getContext('2d');g.fillStyle='#000a';g.fillRect(0,0,256,96);g.fillStyle='#ffd34a';g.font='bold 28px sans-serif';g.textAlign='center';g.fillText('Puerta · '+d.name,128,40);g.fillStyle='#fff';g.fillText(d.cost+' pts',128,76);

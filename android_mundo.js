@@ -26,7 +26,9 @@
  function index(){
   grid.clear();visible.clear();
   for(const g of FB_NAT_OBJECTS){
-   if(!g||!g.position)continue;
+   // Al cambiar/regenerar el mapa, elimina del registro los grupos que ya no pertenecen a la escena.
+   if(!g||!g.parent){FB_NAT_OBJECTS.delete(g);continue}
+   if(!g.position)continue;
    const cx=Math.floor(g.position.x/CELL),cz=Math.floor(g.position.z/CELL),k=key(cx,cz);
    if(!grid.has(k))grid.set(k,[]);
    grid.get(k).push(g);

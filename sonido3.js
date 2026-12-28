@@ -12,7 +12,12 @@
   if(typeof aBusy!=='undefined'&&aBusy.length&&Math.max(...aBusy)>ac.currentTime+30)aBusy=[];
   if(aMaster&&aMaster.gain.value<.3&&!(window.SORDO>performance.now()))aMaster.gain.value=.6;
   if(window.SORDO===0&&aMaster&&aMaster.gain.value<.5)aMaster.gain.setTargetAtTime(.6,ac.currentTime,.2)}catch(e){}},1000);
- ['pageshow','resume','online','orientationchange'].forEach(e=>addEventListener(e,()=>{try{if(ac&&ac.state!=='running')ac.resume().catch(()=>{})}catch(x){}},{passive:true}));
+ function reanudaAudio(){try{if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{})}catch(e){}}
+ ['pageshow','resume','online','orientationchange'].forEach(e=>addEventListener(e,reanudaAudio,{passive:true}));
+ // Android/WebView puede suspender WebAudio al cambiar de app o tras un periodo sin entrada.
+ // Reintentar desde un gesto real del jugador permite recuperar el audio respetando autoplay.
+ ['pointerdown','touchstart','keydown'].forEach(e=>document.addEventListener(e,reanudaAudio,{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)reanudaAudio()});
  try{const g0=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
   if(g0)navigator.mediaDevices.getUserMedia=function(c){try{if(c&&c.audio&&typeof c.audio==='object'&&c.audio.noiseSuppression===false&&c.audio.autoGainControl===false)c.audio.echoCancellation=false}catch(e){}return g0(c)}}catch(e){}
 })();

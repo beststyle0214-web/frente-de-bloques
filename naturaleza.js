@@ -3,11 +3,13 @@
 // hierba/flores/pinos/arbustos con bayas en suelo de hierba). Si el suelo no es el correcto, no se coloca.
 window.NATUR=function(){
  const T=THREE,rnd=Math.random;
+ // Registro compartido para que el perfil Android gestione la distancia de vegetación sin alterar el editor.
+ const FB_NAT_OBJECTS=window.FB_NAT_OBJECTS||(window.FB_NAT_OBJECTS=new Set());
  // tipo de suelo del editor en (x,z): 0 arena,1 hierba,2 tierra,3 nieve,4 gris,5 asfalto,6 arena,7 mar,8 arcilla,9 hierba oscura; la isla grande es de arena
  const suelo=(x,z)=>{if(!CM)return 0;const N=CM.half*2,i=Math.floor((x+WH)/2),j=Math.floor((z+WH)/2);if(i<0||j<0||i>=N||j>=N)return -1;return CM.g?(CM.g[j*N+i]||0):0};
  const verde=g=>g===1||g===9,seco=g=>g===0||g===2||g===6||g===8,firme=g=>g!==4&&g!==5&&g!==7&&g!==-1;
  // pone un modelo (se rellena cuando el .json terminó de cargar)
- function modelo(nombre,opc,x,z,r){const g=new T.Group();g.position.set(x,0,z);scene.add(g);let ok=false;
+ function modelo(nombre,opc,x,z,r){const g=new T.Group();g.position.set(x,0,z);g.userData.fbVegetacion=true;FB_NAT_OBJECTS.add(g);scene.add(g);let ok=false;
   const poner=()=>{if(ok)return true;const m=window.GLBM&&GLBM.make(nombre,opc);if(!m)return false;ok=true;m.rotation.y=opc.rot!==undefined?opc.rot:(r?Math.PI/2:rnd()*6.28);g.add(m);return true};
   if(!poner()){
   let n=0,timer=0,dead=false;

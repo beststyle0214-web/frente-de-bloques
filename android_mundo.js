@@ -67,7 +67,7 @@
   for(const g of next){
    const d=Math.hypot(g.position.x-eye.x,g.position.z-eye.z);
    if(d<max)show(g);
-   else if(!g.userData.fbCullHidden)hide(g);
+   // En la franja max–restore se conserva el estado previo para evitar parpadeo.
   }
   visible.clear();for(const g of next)visible.add(g);
  }

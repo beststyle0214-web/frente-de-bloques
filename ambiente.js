@@ -63,6 +63,7 @@ function propDamage(i,d,by,dir){if(!isHost){send({t:'prop',i,d,by,v:dir});return
 function propsBlast(c,R,by){for(let i=0;i<props.length;i++){const p=props[i];if(p.gone>0)continue;const d=p.m.position.clone().sub(c),l=d.length();if(l>R+1)continue;const f=(1-l/(R+1))*14*PK[p.k].push;d.y=0;d.normalize();p.v.addScaledVector(d,f);p.v.y+=f*.55+1;p.by=by;if(p.k==='barril'||p.k==='tanque')p.hp-=120*(1-l/(R+1))}}
 function propRay(o,dir,max){let best=null;for(let i=0;i<props.length;i++){const p=props[i];if(p.gone>0)continue;const to=p.m.position.clone().sub(o);if(p.k==='tanque')to.y+=1.9;const t=to.dot(dir);if(t<0||t>max+(p.k==='tanque'?4:0))continue;if(to.addScaledVector(dir,-t).length()<PK[p.k].r*(p.k==='tanque'?.9:1.05)&&(!best||t<best.d))best={i,d:t}}return best}
 const lastAt=new Map();
+const moverPos=new T.Vector3(),moverVehicle=new T.Vector3();
 let pcull=0;function updateProps(dt){if((pcull-=dt)<0){pcull=.4;const R2=(typeof lowEnd!=='undefined'&&lowEnd?45:75)**2;for(const p of props)if(!(p.gone>0))p.m.visible=(p.m.position.x-pos.x)**2+(p.m.position.z-pos.z)**2<R2}if(!isHost)return;const movers=everyone().filter(a=>!a.down&&!seatOf(a.id));for(const v of vehs)if(v.hp>0&&Math.abs(v.s)>1)movers.push({p:new T.Vector3(v.x,v.y,v.z),R:VTYPES[v.type].w/2+.4,k:Math.abs(v.s),id:v.seats[0]});
  for(let i=0;i<props.length;i++){const p=props[i],K=PK[p.k],q=p.m.position;if(p.gone>0){p.gone-=dt;if(p.gone<=0){q.copy(p.home);if(p.wall){p.wall.w=p.wall.w0;p.wall.d=p.wall.d0}p.v.set(0,0,0);p.hp=K.hp;p.m.visible=true}continue}
   for(const a of movers){const dx=q.x-a.p.x,dz=q.z-a.p.z,l=Math.hypot(dx,dz),R=K.r+(a.R||.4);if(l<R&&Math.abs(q.y-a.p.y-.6)<1.4){const f=(a.k?a.k*.9:3.2)*K.push;p.v.x+=dx/(l||1)*f*dt*9;p.v.z+=dz/(l||1)*f*dt*9;if(a.k){p.v.y=Math.max(p.v.y,a.k*.25);if(p.k==='barril'&&a.k>7){p.hp-=40;p.by=a.id}}}}
@@ -81,11 +82,18 @@ function updateAmbient(dt){clock+=dt;updatePrecip(dt);skyFollow(dt);if(isHost&&p
  const P=sand.P;sand.m.material.opacity=Math.min(.9,storm*1.1);sand.m.visible=storm>.02;if(sand.m.visible){sand.m.position.copy(cam.position);for(let i=0;i<P.length;i+=3){P[i]+=(15+(i%7))*dt;P[i+1]+=Math.sin(clock*3+i)*dt*.8;if(P[i]>20)P[i]-=40}sand.g.attributes.position.needsUpdate=true}
  if(Math.random()<dt*14)motes.emit(cam.position.x+Math.random()*16-8,cam.position.y+Math.random()*4-1.5,cam.position.z+Math.random()*16-8,.35+Math.random()*.4,(Math.random()-.5)*.15,(Math.random()-.5)*.3,4);
  if(storm>.2&&Math.random()<dt*30*storm)dust.emit(cam.position.x-12+Math.random()*8,Math.random()*2.5,cam.position.z+Math.random()*24-12,9,.2,0,2);
- // polvo al correr, rodar y volar
- const movers=[{id:'yo',p:new T.Vector3(pos.x,py,pos.z)},...[...bots,...others.values()].map(o=>({id:o.id,p:o.m.position})),...vehs.filter(v=>v.hp>0).map(v=>({id:'v'+v.i,p:new T.Vector3(v.x,v.y,v.z),v}))];
- for(const a of movers){const l=lastAt.get(a.id);if(!l){lastAt.set(a.id,{p:a.p.clone(),t:0});continue}const speed=Math.hypot(a.p.x-l.p.x,a.p.z-l.p.z)/(dt||1);l.p.copy(a.p);l.t-=dt;if(l.t>0)continue;
-  if(a.v&&VTYPES[a.v.type].fly===1&&(a.v.seats[0]!==null||a.v.y>.3)&&a.v.y<9){l.t=.05;const an=Math.random()*6.283;dust.emit(a.p.x+Math.cos(an)*2.5,.15,a.p.z+Math.sin(an)*2.5,Math.cos(an)*7,.8,Math.sin(an)*7,.9)}
-  else if(speed>(a.v?3:6.5)&&speed<60&&a.p.y<.2){l.t=a.v?.06:.17;dust.emit(a.p.x+Math.random()-.5,a.p.y+.15,a.p.z+Math.random()-.5,0,.6,0,a.v?1.3:.7)}}
+ // polvo al correr, rodar y volar: reutiliza posiciones y evita listas temporales por fotograma
+ const moverDust=(id,p,v)=>{
+  const l=lastAt.get(id);
+  if(!l){lastAt.set(id,{p:p.clone(),t:0});return}
+  const speed=Math.hypot(p.x-l.p.x,p.z-l.p.z)/(dt||1);l.p.copy(p);l.t-=dt;if(l.t>0)return;
+  if(v&&VTYPES[v.type].fly===1&&(v.seats[0]!==null||v.y>.3)&&v.y<9){l.t=.05;const an=Math.random()*6.283;dust.emit(p.x+Math.cos(an)*2.5,.15,p.z+Math.sin(an)*2.5,Math.cos(an)*7,.8,Math.sin(an)*7,.9)}
+  else if(speed>(v?3:6.5)&&speed<60&&p.y<.2){l.t=v?.06:.17;dust.emit(p.x+Math.random()-.5,p.y+.15,p.z+Math.random()-.5,0,.6,0,v?1.3:.7)}
+ };
+ moverDust('yo',moverPos.set(pos.x,py,pos.z),null);
+ for(const o of bots)if(o.m)moverDust(o.id,o.m.position,null);
+ for(const o of others.values())if(o.m)moverDust(o.id,o.m.position,null);
+ for(const v of vehs)if(v.hp>0)moverDust('v'+v.i,moverVehicle.set(v.x,v.y,v.z),v);
  // remolinos de polvo
  devil.t-=dt;if(devil.t<=0){devil={t:22+Math.random()*25,x:Math.random()*200-100,z:Math.random()*200-100,life:11}}if(devil.life>0){devil.life-=dt;devil.x+=dt*2.4;devil.z+=Math.sin(clock)*dt*2;for(let k=0;k<2;k++){const h=Math.random()*5,an=clock*9+h*2+k*3,r=.4+h*.28;dust.emit(devil.x+Math.cos(an)*r,h,devil.z+Math.sin(an)*r,-Math.sin(an)*4,1.2,Math.cos(an)*4,.45)}}
  for(const w of weeds){const q=w.m.position;w.v.x+=((2.2+storm*9)-w.v.x)*dt;w.v.z+=Math.sin(clock*.7+q.x*.1)*dt*1.5;w.hop-=dt;if(w.hop<=0){w.hop=.7+Math.random()*2;w.v.y=1.5+Math.random()*(2+storm*4)}if(bounce(q,w.v,.33,dt,.5)&&Math.abs(w.v.x)<1){w.v.y=4;w.v.z+=Math.random()*6-3}w.m.rotation.z-=w.v.x*dt*2.5;w.m.rotation.x+=w.v.z*dt*2.5;if(q.x>WH-4||Math.abs(q.z)>WH-4||q.y<-3){q.set(-WH+5,1,Math.random()*2*(WH-10)-WH+10);w.v.set(2,0,0)}}

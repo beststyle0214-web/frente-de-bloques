@@ -44,8 +44,9 @@
  const qs=new T.Quaternion();
  const cerca=(m)=>{const p=m.position;let best=1e9;
   if(typeof down!=='undefined'&&!down&&!(typeof isZ==='function'&&isZ(team)))best=Math.hypot(pos.x-p.x,pos.z-p.z);
-  const check=o=>{if(o.down||!o.m||o.m===m||(typeof isZ==='function'&&isZ(o.t)))return;const d=Math.hypot(o.m.position.x-p.x,o.m.position.z-p.z);if(d<best)best=d};
-  for(const o of bots)check(o);for(const o of others.values())check(o);return best};
+  for(const o of bots){if(o.down||!o.m||o.m===m||(typeof isZ==='function'&&isZ(o.t)))continue;const d=Math.hypot(o.m.position.x-p.x,o.m.position.z-p.z);if(d<best)best=d}
+  for(const o of others.values()){if(o.down||!o.m||o.m===m||(typeof isZ==='function'&&isZ(o.t)))continue;const d=Math.hypot(o.m.position.x-p.x,o.m.position.z-p.z);if(d<best)best=d}
+  return best};
  const an0=animate;animate=function(m,dt){const r=an0.apply(this,arguments);try{const u=m.userData,h=u.zr3;if(h&&h.userData&&h.userData.zr&&dt){
    const z=h.userData.zr;if(u.rig)u.rig.visible=false;
    {const dd=Math.hypot(m.position.x-pos.x,m.position.z-pos.z);z.skip=(z.skip||0)+1;if(dd>55&&z.skip%4)return r;if(dd>28&&z.skip%2)return r}   // lejos: se anima menos seguido

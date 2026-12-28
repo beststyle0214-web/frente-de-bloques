@@ -65,6 +65,8 @@ function propsBlast(c,R,by){for(let i=0;i<props.length;i++){const p=props[i];if(
 function propRay(o,dir,max){let best=null;for(let i=0;i<props.length;i++){const p=props[i];if(p.gone>0)continue;const to=p.m.position.clone().sub(o);if(p.k==='tanque')to.y+=1.9;const t=to.dot(dir);if(t<0||t>max+(p.k==='tanque'?4:0))continue;if(to.addScaledVector(dir,-t).length()<PK[p.k].r*(p.k==='tanque'?.9:1.05)&&(!best||t<best.d))best={i,d:t}}return best}
 const lastAt=new Map();
 const moverPos=new T.Vector3(),moverVehicle=new T.Vector3();
+const propMovers=[],propPlayer=new T.Vector3(),propVehiclePositions=new WeakMap();let propMoverCount=0;
+function addPropMover(id,p,R=0,k=0){let a=propMovers[propMoverCount];if(!a)a=propMovers[propMoverCount]={};a.id=id;a.p=p;a.R=R;a.k=k;propMoverCount++}
 function moverDust(id,p,v,dt){
  const l=lastAt.get(id);
  if(!l){lastAt.set(id,{p:p.clone(),t:0});return}
@@ -72,9 +74,14 @@ function moverDust(id,p,v,dt){
  if(v&&VTYPES[v.type].fly===1&&(v.seats[0]!==null||v.y>.3)&&v.y<9){l.t=.05;const an=Math.random()*6.283;dust.emit(p.x+Math.cos(an)*2.5,.15,p.z+Math.sin(an)*2.5,Math.cos(an)*7,.8,Math.sin(an)*7,.9)}
  else if(speed>(v?3:6.5)&&speed<60&&p.y<.2){l.t=v ? .06 : .17;dust.emit(p.x+Math.random()-.5,p.y+.15,p.z+Math.random()-.5,0,.6,0,v?1.3:.7)}
 }
-let pcull=0;function updateProps(dt){if((pcull-=dt)<0){pcull=.4;const R2=(typeof lowEnd!=='undefined'&&lowEnd?45:75)**2;for(const p of props)if(!(p.gone>0))p.m.visible=(p.m.position.x-pos.x)**2+(p.m.position.z-pos.z)**2<R2}if(!isHost)return;const movers=everyone().filter(a=>!a.down&&!seatOf(a.id));for(const v of vehs)if(v.hp>0&&Math.abs(v.s)>1)movers.push({p:new T.Vector3(v.x,v.y,v.z),R:VTYPES[v.type].w/2+.4,k:Math.abs(v.s),id:v.seats[0]});
+let pcull=0;function updateProps(dt){if((pcull-=dt)<0){pcull=.4;const R2=(typeof lowEnd!=='undefined'&&lowEnd?45:75)**2;for(const p of props)if(!(p.gone>0))p.m.visible=(p.m.position.x-pos.x)**2+(p.m.position.z-pos.z)**2<R2}if(!isHost)return;
+ propMoverCount=0;
+ for(const b of bots)if(!b.down&&!seatOf(b.id)&&b.m)addPropMover(b.id,b.m.position);
+ for(const o of others.values())if(!o.down&&!seatOf(o.id)&&o.m)addPropMover(o.id,o.m.position);
+ if(!down&&!seatOf(id))addPropMover(id,propPlayer.set(pos.x+Math.cos(yaw)*leanA*.45,py,pos.z-Math.sin(yaw)*leanA*.45));
+ for(const v of vehs)if(v.hp>0&&Math.abs(v.s)>1){let p=propVehiclePositions.get(v);if(!p){p=new T.Vector3();propVehiclePositions.set(v,p)}p.set(v.x,v.y,v.z);addPropMover(v.seats[0],p,VTYPES[v.type].w/2+.4,Math.abs(v.s))}
  for(let i=0;i<props.length;i++){const p=props[i],K=PK[p.k],q=p.m.position;if(p.gone>0){p.gone-=dt;if(p.gone<=0){q.copy(p.home);if(p.wall){p.wall.w=p.wall.w0;p.wall.d=p.wall.d0}p.v.set(0,0,0);p.hp=K.hp;p.m.visible=true}continue}
-  for(const a of movers){const dx=q.x-a.p.x,dz=q.z-a.p.z,l=Math.hypot(dx,dz),R=K.r+(a.R||.4);if(l<R&&Math.abs(q.y-a.p.y-.6)<1.4){const f=(a.k?a.k*.9:3.2)*K.push;p.v.x+=dx/(l||1)*f*dt*9;p.v.z+=dz/(l||1)*f*dt*9;if(a.k){p.v.y=Math.max(p.v.y,a.k*.25);if(p.k==='barril'&&a.k>7){p.hp-=40;p.by=a.id}}}}
+  for(let j=0;j<propMoverCount;j++){const a=propMovers[j],dx=q.x-a.p.x,dz=q.z-a.p.z,l=Math.hypot(dx,dz),R=K.r+(a.R||.4);if(l<R&&Math.abs(q.y-a.p.y-.6)<1.4){const f=(a.k?a.k*.9:3.2)*K.push;p.v.x+=dx/(l||1)*f*dt*9;p.v.z+=dz/(l||1)*f*dt*9;if(a.k){p.v.y=Math.max(p.v.y,a.k*.25);if(p.k==='barril'&&a.k>7){p.hp-=40;p.by=a.id}}}}
   const sp=p.v.length();if(sp>14)p.v.multiplyScalar(14/sp);if(storm>.5&&p.k==='balon')p.v.x+=storm*3*dt;
   if(!K.fix&&(sp>.05||q.y>floor(q.x,q.z,q.y-K.r,.1,K.r*.5)+K.r+.02)){bounce(q,p.v,K.r,dt,p.k==='balon'?.75:.3);p.m.rotation.x+=p.v.z*dt*(p.k==='caja'?.5:2);p.m.rotation.z-=p.v.x*dt*(p.k==='caja'?.5:2);if(p.k!=='balon'&&p.v.length()<.4){p.m.rotation.x*=1-dt*8;p.m.rotation.z*=1-dt*8}}
   if(p.hp<=0){p.gone=p.k==='tanque'?90:40;p.m.visible=false;if(p.wall){p.wall.w=0;p.wall.d=0}const c=q.clone();if(p.k==='tanque')c.y+=1.8;const own={id:p.by,t:-1},kk=p.k==='tanque'?'obus':'barril';debris(c,0x7a2a1c,p.k==='tanque'?16:8);explosion(c,kk,own,true,p.k==='tanque');send({t:'boom',k:kk,x:c.x,y:c.y,z:c.z})}}}

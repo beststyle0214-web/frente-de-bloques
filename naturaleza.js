@@ -9,7 +9,12 @@ window.NATUR=function(){
  // pone un modelo (se rellena cuando el .json terminó de cargar)
  function modelo(nombre,opc,x,z,r){const g=new T.Group();g.position.set(x,0,z);scene.add(g);let ok=false;
   const poner=()=>{if(ok)return true;const m=window.GLBM&&GLBM.make(nombre,opc);if(!m)return false;ok=true;m.rotation.y=opc.rot!==undefined?opc.rot:(r?Math.PI/2:rnd()*6.28);g.add(m);return true};
-  if(!poner()){let n=0;const t=setInterval(()=>{if(poner()||++n>200)clearInterval(t)},300)}return g}
+  if(!poner()){
+  let n=0,timer=0,dead=false;
+  const retry=()=>{if(dead||document.hidden)return;if(poner()||++n>200){dead=true;removeEventListener('visibilitychange',resume);return}timer=setTimeout(retry,300)};
+  const resume=()=>{if(document.hidden){if(timer)clearTimeout(timer);timer=0}else if(!dead&&!timer)retry()};
+  addEventListener('visibilitychange',resume);if(!document.hidden)retry();
+ }return g}
  const pick=a=>a[(rnd()*a.length)|0];
  const PALMAS=['Palmera_0','Palmera.001_0','Palmera.002_0','Palmera.003_0'],CACTUS=['Cactus_0','Cactus.004_0','Cactus.006_0','Cactus.007_0'],PINOS=['default8_','default9_','default10_','default11_'];
  const sobre=(k,label,fn)=>{const a=ASSETS[k];const old=a&&a.make;ASSETS[k]={label:label||(a&&a.label)||k,make:(x,z,r=0,...m)=>fn(x,z,r,suelo(x,z),old,...m)}};

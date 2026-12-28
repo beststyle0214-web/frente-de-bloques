@@ -4,7 +4,7 @@
 //  Para volver a lo anterior basta quitar la línea de botones2.js en index.html.
 (function(){
  const B=(sel,f)=>sel+'{background:url(fotos/'+f+'.png) center/100% 100% no-repeat!important;border:none!important;box-shadow:none!important;border-radius:50%!important}'
-  +sel+' svg,'+sel+' .gicon,'+sel+' img{opacity:0!important}'+sel+':active,'+sel+'.on{filter:brightness(1.3) drop-shadow(0 0 6px #f2c94c)}';
+  +sel+' svg,'+sel+' .gicon,'+sel+' img{opacity:0!important}'+sel+':active,'+sel+'.on{opacity:.8}';
  let css='';
  // pausa, chat, micrófono, altavoz
  css+=B('#pausa','btn_pausa')+B('#chatbtn','btn_chat')+B('#microfono','btn_voz')+B('#altavoz','btn_sonido');
@@ -16,8 +16,8 @@
  css+='#joy{background:url(fotos/joy_base.png) center/100% 100% no-repeat!important;border:none!important}'
   +'#pomo{background:url(fotos/joy_perilla.png) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 3px 8px #0008!important;left:28%!important;top:28%!important;width:44%!important;height:44%!important}';
  // rachas del HUD: botones redondos con la imagen de cada racha; apagadas hasta que están listas
- css+='#hd .sk{transform:none!important;border:none!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:50%;height:calc(var(--r)*60)!important;filter:grayscale(.85) brightness(.55)}'
-  +'#hd .sk.ok{filter:drop-shadow(0 0 8px #ffd36a) brightness(1.1)}'
+ css+='#hd .sk{transform:none!important;border:none!important;background-color:transparent!important;background-size:100% 100%!important;background-repeat:no-repeat!important;box-shadow:none!important;border-radius:50%;height:calc(var(--r)*60)!important;opacity:.45}'
+  +'#hd .sk.ok{opacity:1;box-shadow:0 0 8px 2px #ffd36a!important}'
   +'#hd .sk svg{display:none!important}#hd .sk em{transform:none!important;right:50%;bottom:6%;margin-right:calc(var(--r)*-10);background:#000c;border-radius:8px;padding:0 5px;color:#fff;font-size:calc(var(--r)*15)}#hd .sk em:empty{display:none}';
  // acelerar y frenar
  css+='#vacel{background:url(fotos/btn_acelerar.png) center/100% 100% no-repeat!important;border:none!important;font-size:0!important}#vfren{background:url(fotos/btn_frenar.png) center/100% 100% no-repeat!important;border:none!important;font-size:0!important}#vacel.on,#vfren.on{filter:brightness(1.35)!important}';

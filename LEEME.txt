@@ -1245,3 +1245,13 @@ ENTREGA 151 — MODO DOMINACIÓN (nuevo)
 ENTREGA 152 — MEDICIÓN DE LA IA EN "MEDIR RENDIMIENTO"
 - diagnostico.js: el informe ahora desglosa el tiempo de JS por imagen en: preparar el dibujo, IA de soldados, reglas de partida, vehículos y resto, y dice qué % del JS es la IA.
 - En la PC (8 soldados, isla): JS 7,9 ms por imagen; preparar el dibujo 4,3 ms; IA 0,3 ms (4 %). La IA NO es el cuello de botella; lo es preparar el dibujo (objetos y llamadas de dibujo).
+
+ENTREGA 153 - MENOS CARGA DE PROCESADOR (IA y botones)
+- ia.js: los zombis ya no recalculan la lista de enemigos entre los 45 soldados;
+  usan una lista de humanos vivos hecha una vez por imagen.
+- Los zombis lejos de todo jugador (70 m / 120 m) miran 3x / 6x menos veces.
+- Las puertas se revisan cada 0,15 s en vez de cada imagen.
+- botones2.js: quitados los filtros de CSS (grayscale, brightness, drop-shadow)
+  de los botones de rachas y pulsaciones; ahora usan transparencia y sombra simple.
+- Probado en PC: zombis, conquista sin errores. Falta: medir en tu telefono con
+  "Medir rendimiento" (antes: IA 15 ms con 44 zombis, interfaz +46 %).

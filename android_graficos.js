@@ -5,11 +5,11 @@
  const A=window.FB_ANDROID_GFX,T=window.THREE,R=window.ren;
  if(!A||!T||!R||!R.shadowMap)return;
  const tier=A.tier(),limits={alto:1536,medio:1024,entrada:768};
- const sun=window.sun;
- if(sun&&sun.shadow&&sun.shadow.mapSize){
+ const sunRef=typeof sun!=='undefined'?sun:null;
+ if(sunRef&&sunRef.shadow&&sunRef.shadow.mapSize){
   const n=limits[tier]||1024;
-  sun.shadow.mapSize.set(n,n);
-  sun.shadow.needsUpdate=true;
+  sunRef.shadow.mapSize.set(n,n);
+  sunRef.shadow.needsUpdate=true;
  }
  // Conserva la decisión del jugador sobre activar/desactivar sombras.
  // Solo establece filtrado PCF suave si el renderer ya tiene sombras habilitadas.

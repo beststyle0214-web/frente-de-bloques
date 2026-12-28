@@ -130,16 +130,25 @@ function leader(){if(!CQ())return;return [...bots,...others.values()].find(o=>o.
 function revived(){if(typeof firing!=='undefined')firing=false;down=0;hp=50;$('caido').style.display='none';$('caido').classList.remove('arrastre');prone=false;duck=true;toggle('tirar',false);toggle('agacha',true);if(gi!==mainW&&guns[mainW]){clip[gi]=ammo;gi=mainW;ammo=clip[gi];reload=0;setViewGun()}}
 const ray=new T.Raycaster();
 let ac=null,aim=false,duck=false,run=false,eyeH=1.65,stepT=0;
-const SPARK_MAX=160,fx=[],sparkGeo=new T.BoxGeometry(.08,.08,.08);
-for(let i=0;i<SPARK_MAX;i++){const m=new T.Mesh(sparkGeo,new T.MeshLambertMaterial({color:0xffffff}));m.visible=false;scene.add(m);fx.push({m,life:0,v:new T.Vector3()})}
+const SPARK_MAX=160,fx=[],sparkGeo=new T.BoxGeometry(.08,.08,.08),sparkInstanced=typeof T.InstancedMesh==='function';
+const sparkMesh=sparkInstanced?new T.InstancedMesh(sparkGeo,new T.MeshLambertMaterial({color:0xffffff}),SPARK_MAX):null,sparkDummy=new T.Object3D();
+if(sparkInstanced){
+ sparkMesh.frustumCulled=false;
+ if(sparkMesh.instanceMatrix.setUsage&&T.DynamicDrawUsage!==undefined)sparkMesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ sparkDummy.scale.setScalar(0);sparkDummy.updateMatrix();
+ for(let i=0;i<SPARK_MAX;i++){sparkMesh.setMatrixAt(i,sparkDummy.matrix);fx.push({life:0,v:new T.Vector3(),p:new T.Vector3()})}
+ sparkMesh.instanceMatrix.needsUpdate=true;scene.add(sparkMesh);
+}else{
+ for(let i=0;i<SPARK_MAX;i++){const m=new T.Mesh(sparkGeo,new T.MeshLambertMaterial({color:0xffffff}));m.visible=false;scene.add(m);fx.push({m,life:0,v:new T.Vector3()})}
+}
 let sparkAt=0,sparkStamp=0;
 function sound(dur,freq,vol,pan=0){vol*=S.opt.vol;if(!ac||vol<.005)return;const n=Math.floor(ac.sampleRate*dur),buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n)**3;
  const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=buf;fl.type='lowpass';fl.frequency.value=freq;g.gain.value=vol;s.connect(fl).connect(g);
  if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;g.connect(p).connect(ac.destination)}else g.connect(ac.destination);s.start()}
 function farSound(p,dur,freq,vol){const dx=p.x-pos.x,dz=p.z-pos.z,l=Math.hypot(dx,dz)||1;sound(dur,freq/(1+l/25),vol/(1+l/8),(dx*Math.cos(yaw)-dz*Math.sin(yaw))/l)}
-function spark(p,c,n=6){for(let i=0;i<n;i++){sparkAt=(sparkAt+1)%SPARK_MAX;const f=fx[sparkAt];if(!f||!f.m||!f.v)continue;f.life=.35;f.v.set(Math.random()-.5,Math.random(),Math.random()-.5).multiplyScalar(4);f.m.position.copy(p);f.m.material.color.setHex(c);f.m.scale.setScalar(1);f.m.visible=true}}
+function spark(p,c,n=6){for(let i=0;i<n;i++){sparkAt=(sparkAt+1)%SPARK_MAX;const f=fx[sparkAt];if(!f||!f.v||(!sparkInstanced&&!f.m))continue;f.life=.35;f.v.set(Math.random()-.5,Math.random(),Math.random()-.5).multiplyScalar(4);if(sparkInstanced){f.p.copy(p);sparkMesh.setColorAt(sparkAt,new T.Color(c));sparkDummy.position.copy(p);sparkDummy.scale.setScalar(1);sparkDummy.updateMatrix();sparkMesh.setMatrixAt(sparkAt,sparkDummy.matrix);sparkMesh.instanceMatrix.needsUpdate=true}else{f.m.position.copy(p);f.m.material.color.setHex(c);f.m.scale.setScalar(1);f.m.visible=true}}}
 const sparkRender=ren.render.bind(ren);
-ren.render=function(s,c){if(s===scene&&c===cam){const now=performance.now(),dt=sparkStamp?Math.min(.05,(now-sparkStamp)/1000):0;sparkStamp=now;if(dt)for(const f of fx){if(f.life<=0)continue;f.life-=dt;if(f.life<=0){f.life=0;f.m.visible=false;continue}f.v.y-=9*dt;f.m.position.addScaledVector(f.v,dt);f.m.scale.setScalar(.55+.45*f.life/.35)}}return sparkRender(s,c)};
+ren.render=function(s,c){if(s===scene&&c===cam){const now=performance.now(),dt=sparkStamp?Math.min(.05,(now-sparkStamp)/1000):0;sparkStamp=now;if(dt){let changed=false;for(let i=0;i<fx.length;i++){const f=fx[i];if(f.life<=0)continue;f.life-=dt;if(f.life<=0){f.life=0;if(sparkInstanced){sparkDummy.scale.setScalar(0);sparkDummy.updateMatrix();sparkMesh.setMatrixAt(i,sparkDummy.matrix);changed=true}else f.m.visible=false;continue}f.v.y-=9*dt;if(sparkInstanced){f.p.addScaledVector(f.v,dt);sparkDummy.position.copy(f.p);sparkDummy.scale.setScalar(.55+.45*f.life/.35);sparkDummy.updateMatrix();sparkMesh.setMatrixAt(i,sparkDummy.matrix);changed=true}else{f.m.position.addScaledVector(f.v,dt);f.m.scale.setScalar(.55+.45*f.life/.35)}}if(changed)sparkMesh.instanceMatrix.needsUpdate=true}}return sparkRender(s,c)};
 const flash=new T.Mesh(new T.BoxGeometry(.1,.1,.1),new T.MeshBasicMaterial({color:0xffd34d}));flash.visible=false;gunMesh.add(flash);
 function toggle(i,v){$(i).classList.toggle('on',v)}
 function setAim(v){aim=v;toggle('apuntar',v);if(v&&run)setRunOff()}

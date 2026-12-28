@@ -4,9 +4,7 @@
 (function(){
  'use strict';
  const R=window.ren,T=window.THREE;
- // El editor 3D usa una cámara de vuelo y necesita inspeccionar el mapa completo.
- // No aplicar recorte de juego mientras el usuario coloca o edita objetos.
- if(typeof EDIT3D!=='undefined'&&EDIT3D)return;
+ // El editor se protege dentro de update(), incluso si se abre al iniciar la aplicación.
  if(!R||!T||!window.FB_ANDROID_GFX||!window.FB_NAT_OBJECTS)return;
  const A=window.FB_ANDROID_GFX,baseDistance={entrada:132,medio:154,alto:172}[A.tier()]||154;
  const CELL=24,grid=new Map(),visible=new Set();

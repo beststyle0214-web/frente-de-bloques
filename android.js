@@ -6,9 +6,13 @@
  if(!window.THREE||!window.ren||!ren.setPixelRatio||!ren.setSize)return;
  const mobile=('ontouchstart' in window)||/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||'');
  if(!mobile)return;
- const mem=Number(navigator.deviceMemory)||2;
- const cores=Number(navigator.hardwareConcurrency)||4;
- let tier=mem>=8&&cores>=8?'alto':mem>=4&&cores>=6?'medio':'entrada';
+ const rawMem=Number(navigator.deviceMemory),memKnown=Number.isFinite(rawMem)&&rawMem>0;
+ const mem=memKnown?rawMem:0,cores=Number(navigator.hardwareConcurrency)||4;
+ const maxTexture=Number(ren.capabilities.maxTextureSize)||0;
+ // WebView puede ocultar deviceMemory por privacidad: en ese caso se estima
+ // con núcleos y límite real de textura para no clasificar todos como entrada.
+ let tier=memKnown?(mem>=8&&cores>=8?'alto':mem>=4&&cores>=6?'medio':'entrada')
+  :(cores>=8&&maxTexture>=8192?'alto':cores>=6&&maxTexture>=4096?'medio':'entrada');
  // El límite de píxeles evita renderizar a DPR nativo extremo en pantallas pequeñas.
  const caps={alto:{dpr:1.5,pixels:2300000},medio:{dpr:1.25,pixels:1650000},entrada:{dpr:1,pixels:1050000}};
  const cap=caps[tier];let applied=-1,lastW=0,lastH=0;

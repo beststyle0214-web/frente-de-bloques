@@ -84,7 +84,7 @@ const gunMesh=new T.Group();gunMesh.position.set(.2,-.2,-.5);cam.add(gunMesh);sc
 const sun=new T.DirectionalLight(0xffe2b8,.65);sun.position.set(45,60,25);scene.add(sun);
 scene.add(sun.target);Object.assign(sun.shadow.camera,{left:-75,right:75,top:75,bottom:-75,near:1,far:240});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;
 function sunFollow(){if(!ren.shadowMap.enabled)return;const x=Math.round(pos.x/8)*8,z=Math.round(pos.z/8)*8;sun.target.position.set(x,0,z);sun.position.set(x+45,60,z+25);sun.target.updateMatrixWorld()}
-function shadows(on){ren.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.isMesh&&o.material===MAT){o.castShadow=o.receiveShadow=on}});MAT.needsUpdate=true}
+function shadows(on){ren.shadowMap.enabled=on;sun.castShadow=on;scene.traverse(o=>{if(o.isMesh&&o.material===MAT){o.castShadow=on&&o.userData.dc!==2;o.receiveShadow=on}});MAT.needsUpdate=true}
 function setViewGun(){if(view){gunMesh.remove(view);view.geometry&&view.geometry.dispose()}view=gunModel(gi,gi===mainW?myLoad:{},true);gunMesh.add(view);flash.position.set(0,.018,view.userData.muzzle-.04);gunMesh.rotation.set(0,0,0)}
 let id=0,team=0,online=false,hp=100,gi=0,ammo=30,cool=0,reload=0,yaw=0,pitch=0,vy=0,py=0,playing=false,firing=false;
 const pos=new T.Vector3(),score=[0,0],others=new Map(),bots=[];

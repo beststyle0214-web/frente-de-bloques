@@ -3,7 +3,7 @@
 (function(){
 const T=THREE,C={},TX={};
 const LISTA=['paracaidas','airdrop','cofre','mochila1','mochila2','royale_mini','ropa','naturaleza','lancha','oasis'];
-function textura(n,f){const k=n+'/'+f;if(TX[k])return TX[k];const im=new Image();const t=new T.Texture(im);t.flipY=false;t.anisotropy=2;im.onload=()=>{t.needsUpdate=true};im.src='/modelos/glb/'+n+'/'+f;return TX[k]=t}
+function textura(n,f){const k=n+'/'+f;if(TX[k])return TX[k];const im=new Image();const t=new T.Texture(im);t.flipY=false;let cap=2;try{const A=window.FB_ANDROID_GFX,tier=A&&A.tier?A.tier():'medio';cap=({entrada:1,medio:2,alto:4}[tier]||2);if(window.ren&&ren.capabilities)cap=Math.min(cap,ren.capabilities.getMaxAnisotropy())}catch(e){}t.anisotropy=cap;im.onload=()=>{t.needsUpdate=true};im.src='/modelos/glb/'+n+'/'+f;return TX[k]=t}
 function construye(n,d){const mats=d.m.map(m=>{const o={color:new T.Color(m.c[0],m.c[1],m.c[2])};if(m.t){o.map=textura(n,m.t);o.color=new T.Color(1,1,1)}if(m.vc){o.vertexColors=true;o.color=new T.Color(1,1,1)}return new T.MeshLambertMaterial({...o,side:T.DoubleSide})});
  const geos=d.p.map(p=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p.v,3));g.setAttribute('normal',new T.Float32BufferAttribute(p.n,3));if(p.u)g.setAttribute('uv',new T.Float32BufferAttribute(p.u,2));if(p.c)g.setAttribute('color',new T.Uint8BufferAttribute(p.c,3,true));g.setIndex(p.i);g.computeBoundingSphere();return g});
  C[n]={d,mats,geos}}

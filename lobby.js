@@ -16,16 +16,16 @@ function setStage(key,list){if(key===stageKey)return;clearStage();stageKey=key;s
 function aimStage(far,high,side,fov){lamp.intensity=.8;const wide=innerWidth>innerHeight;cam.position.set(SX+side,high,SZ-(wide?far:far*1.7));cam.rotation.set(-.04,Math.PI,0);if(cam.fov!==fov){cam.fov=fov;cam.updateProjectionMatrix()}cam.updateMatrixWorld()}
 function labels(yy){[...$('nombres').children].forEach((d,i)=>{const m=stage[i];if(!m)return;const v=m.position.clone().setY(m.position.y+yy).project(cam);d.style.left=(v.x+1)*50+'%';d.style.top=(1-v.y)*50+'%'})}
 function renderStage(t){gunMesh.visible=false;
- if(phase==='fin'&&result){const top=result.top;setStage('fin'+JSON.stringify(top.map(e=>e.id)),top.map((e,i)=>({x:[0,1.35,-1.35][i],dz:i?.45:0,t:e.t,w:e.w,k:e.cls,v:e.v,z:mode==='zombis'&&e.t===1,label:[['1.º','2.º','3.º'][i]+'  '+e.n,e.k+' bajas · '+e.pts+' puntos',i===0],turn:[0,-.3,.3][i]})));aimStage(4.1,1.3,0,46);for(const m of stage)m.rotation.y=m.userData.turn+.25;labels(.85)}
- else if(phase==='sala'){const l=[{id,name:myName,k:cls,w:loadout(next).w,a:loadout(next).a,t:team},...[...people].map(([i,p])=>({id:i,name:p.name,k:p.k??1,w:p.w??0,a:{},t:p.team}))].slice(0,5),xs=[0,1.1,-1.1,2.2,-2.2];
-  setStage('sala'+JSON.stringify(l.map(p=>[p.id,p.name,p.k,p.w,p.t])),l.map((p,i)=>({x:xs[i],dz:i?.4:0,t:p.t,w:p.w,a:p.a,k:p.k,v:p.id,label:[p.name,classes[p.k]?.n||'']})));aimStage(4.6,1.25,0,46);stage.forEach((m,i)=>m.rotation.y=.35-xs[i]*.12);labels(2.2)}
- else{const lo=loadout(next),tm=S.team==='1'?1:0;setStage('menu'+tm+next+lo.w+JSON.stringify(lo.a),[{x:0,t:tm,w:lo.w,a:lo.a,k:next,v:1}]);const wide=innerWidth>innerHeight;aimStage(3.15,wide?1.15:1.4,wide?0:0,46);stage[0].rotation.y=.5+Math.sin(t/2600)*.45}
+ if(phase==='fin'&&result){const top=result.top;setStage('fin'+JSON.stringify(top.map(e=>e.id)),top.map((e,i)=>({x:[0,1.35,-1.35][i],dz:i?.45:0,t:e.t,w:e.w,k:e.cls,v:e.v,z:mode==='zombis'&&e.t===1,label:[['1.º','2.º','3.º'][i]+'  '+e.n,e.k+' bajas · '+e.pts+' puntos',i===0],turn:[0,-.3,.3][i]})));aimStage(4.6,.5,0,46);for(const m of stage)m.rotation.y=m.userData.turn+.25;labels(.85)}
+ else if(phase==='sala'){const lo=loadout(next),tm=S.team==='1'?1:0,fr=[...people].slice(0,3),xs=[1.15,2.3,-1.15];
+  setStage('menu'+tm+next+lo.w+JSON.stringify(lo.a)+'|'+JSON.stringify(fr.map(([i,p])=>[i,p.name,p.k,p.w,p.team])),[{x:0,t:tm,w:lo.w,a:lo.a,k:next,v:1},...fr.map(([i,p],j)=>({x:xs[j],dz:.35,t:p.team,w:p.w??0,a:{},k:p.k??1,v:i,label:[p.name,classes[p.k]?.n||'']}))]);aimStage(2+.55*fr.length,1.3,fr.length>1?-.6:0,46);stage.forEach((m,i)=>{m.rotation.y=i?.15-xs[i-1]*.12:.5+Math.sin(t/2600)*.45;if(!i){m.position.y=Math.sin(t/950)*.012}});labels(2.0)}
+ else{const lo=loadout(next),tm=S.team==='1'?1:0;setStage('menu'+tm+next+lo.w+JSON.stringify(lo.a),[{x:0,t:tm,w:lo.w,a:lo.a,k:next,v:1}]);const wide=innerWidth>innerHeight;aimStage(2,wide?1.3:1.3,0,46);stage[0].rotation.y=.5+Math.sin(t/2600)*.45;stage[0].position.y=Math.sin(t/950)*.012;stage[0].scale.set(1,1+Math.sin(t/950)*.008,1)}
  ren.render(scene,cam)}
 // ----- fases -----
 function setPhase(p){if(p===phase)return;const was=phase;phase=p;playing=p==='juego';firing=holding=false;clearStage();
- document.body.classList.toggle('jugando',p==='juego');document.body.classList.toggle('ensala',p==='sala');$('menu').style.display=p==='menu'?'block':'none';$('sala').style.display=p==='sala'?'block':'none';$('fin').style.display=p==='fin'?'block':'none';$('caido').style.display='none';$('lente').style.display='none';
+ document.body.classList.toggle('jugando',p==='juego');document.body.classList.toggle('ensala',p==='sala');$('menu').style.display=p==='menu'||p==='sala'?'block':'none';$('sala').style.display='none';/* ENTREGA 173: la sala wifi ya no es otra pantalla: se ve en el lobby */$('fin').style.display=p==='fin'?'block':'none';$('caido').style.display='none';$('lente').style.display='none';
  if(p==='juego'){resetPersonal();result=null;canReach=null;if(was!=='juego')loading('Entrando en '+MODES[mode].n,[()=>{clearField();hidePts.length=0},()=>{buildFields();canReach=reachable();relocate()},()=>shootMap()],()=>prematch(),'partida');begin()}
- if(p==='sala'&&was!=='sala'&&was!==undefined)loading('Entrando a la sala',[()=>{}],null,'sala');
+ 
  if(p==='menu'&&(was==='juego'||was==='sala'||was==='fin'))loading('Regresando',[()=>{}],null,'lobby');
  if(p==='fin'){document.body.style.filter='';reward();const t=CQ()?'Gana el equipo '+(result.w?'ROJO':'AZUL'):mode==='zombis'?(result.w?'Ganan los ZOMBIS':'Ganan los SUPERVIVIENTES'):'Gana '+result.name;$('ganador').textContent=(lastReward?.won?'¡VICTORIA! · ':'')+t;
   $('premio').textContent=lastReward?`+${lastReward.xp} XP · +${lastReward.mole} Mole · ${match.k} bajas · ${match.hs} a la cabeza`:'';$('otra').style.display=isHost?'inline-block':'none';$('asala').style.display=isHost&&online?'inline-block':'none';$('espera2').style.display=isHost?'none':'block'}
@@ -43,9 +43,9 @@ function connect(){setPhase('sala');es=new EventSource('/eventos');es.onmessage=
  if(m.t==='hola'){id=m.id;online=true;team=pref===''?(id+1)%2:+pref;if(!myName||myName==='Recluta')myName='Jugador '+id;people.clear();for(const o of others.values())dropSoldier(o.m);others.clear();roster();return}
  if(m.t==='dirige'){isHost=m.id===id;roster()}
  if(m.t==='salio'){const o=others.get(m.id);if(o){dropSoldier(o.m);others.delete(m.id)}people.delete(m.id);closeVoice(m.id);clearDevices(m.id);roster()}
- if(m.t==='jugador'){const isNew=!people.has(m.id);people.set(m.id,{name:String(m.n).slice(0,12),team:m.team,k:m.k,w:m.w});if(isNew){chatLine('Sala',String(m.n).slice(0,12)+' se unió');roster()}}
+ if(m.t==='jugador'){const isNew=!people.has(m.id);people.set(m.id,{name:String(m.n).slice(0,12),team:m.team,k:m.k,w:m.w,listo:(people.get(m.id)||{}).listo|0});if(isNew){chatLine('Sala',String(m.n).slice(0,12)+' se unió');roster()}}
  if(m.t==='chat'){const n=String(m.n).slice(0,12),x=String(m.x).slice(0,120);chatLine(n,x);if(playing)say(n+': '+x)}
- if(m.t==='voz')voiceMessage(m);
+ if(m.t==='voz')voiceMessage(m);if(m.t==='listo'){const o=people.get(m.id);if(o&&o.listo!==(m.v?1:0)){o.listo=m.v?1:0;roster()}}
  if(m.t==='mundo'&&!isHost)applyWorld(m);
  if(m.t==='nueva'&&!isHost){clearDevices();if(phase==='juego'){clearField();resetPersonal();begin()}}
  if(m.t==='aviso')say(m.x);if(m.t==='infectado'&&m.to===id)becomeZombie();
@@ -113,7 +113,7 @@ function start(wifi){myName=S.name;pref=S.team;const A=window.AudioContext||wind
  if(wifi&&location.protocol!=='file:')connect();else{online=false;isHost=true;id=0;newMatch()}}
 $('practica').onclick=()=>start(false);$('jugar').onclick=()=>start(true);$('bmodo').onclick=$('ajustes').onclick=modePanel;$('btienda').onclick=shop;
 $('bsoldado').onclick=()=>{pick((next+1)%classes.length);soldierButton()};
-$('empezar').onclick=()=>{if(isHost)newMatch()};$('otra').onclick=()=>{if(isHost)newMatch()};$('asala').onclick=()=>{if(!isHost)return;[...bots].forEach(removeBot);setPhase('sala');send(world())};
+$('empezar').onclick=()=>{if(isHost&&!(window.faltaListo&&faltaListo()))newMatch()};$('otra').onclick=()=>{if(isHost)newMatch()};$('asala').onclick=()=>{if(!isHost)return;[...bots].forEach(removeBot);setPhase('sala');send(world())};
 $('salirsala').onclick=$('salir').onclick=()=>{save();location.reload()};
 $('chat').onsubmit=e=>{e.preventDefault();const x=$('mensaje').value.trim();if(!x)return;$('mensaje').value='';chatLine(myName,x);send({t:'chat',n:myName,x})};$('voz').onclick=toggleVoice;
 // ----- bucle principal -----

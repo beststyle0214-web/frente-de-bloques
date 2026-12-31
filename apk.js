@@ -37,7 +37,7 @@ function ventana(html){let d=document.getElementById('apkSala');if(!d){d=documen
 function cerrar(){const d=document.getElementById('apkSala');if(d)d.remove()}
 function limpiaIP(t){t=String(t||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^[0-9a-zA-Z.\-]+(:\d+)?$/.test(t))return null;return t.includes(':')?t:t+':'+PUERTO}
 function menuSala(){
-  const d=ventana('<h2>Jugar con amigos (sin internet)</h2><p>Todos deben estar en el mismo wifi, o conectados al «punto de acceso» (hotspot) del teléfono de uno de ustedes.</p><button class="v" id="aCrear">CREAR SALA (yo soy el anfitrión)</button><h3 style="margin:10px 0 4px;font-size:16px">Salas cercanas</h3><div id="aLista"><p>Buscando salas en tu wifi…</p></div><p>Si no aparece, escribe la dirección que le sale al anfitrión:</p><input id="aIp" inputmode="decimal" placeholder="Ej: 192.168.1.20" value="'+(LS('fb_apk_ip')||'')+'"><button id="aUnir">UNIRME A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
+  const d=ventana('<h2>Unirme a una sala</h2><p>Todos deben estar en el mismo wifi, o conectados al «punto de acceso» (hotspot) del teléfono de uno de ustedes.</p><h3 style="margin:10px 0 4px;font-size:16px">Salas cercanas</h3><div id="aLista"><p>Buscando salas en tu wifi…</p></div><p>Si no aparece, escribe la dirección que le sale al anfitrión:</p><input id="aIp" inputmode="decimal" placeholder="Ej: 192.168.1.20" value="'+(LS('fb_apk_ip')||'')+'"><button id="aUnir">UNIRME A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
   // búsqueda automática: se actualiza cada 2 s mientras esta ventana esté abierta
   const lista=d.querySelector('#aLista');let vivo=true;
   const pinta=salas=>{if(!document.body.contains(lista))return;lista.innerHTML=salas.length?'':'<p>No hay salas todavía. Pídele a tu amigo que toque CREAR SALA.</p>';
@@ -48,14 +48,16 @@ function menuSala(){
   busca();
   d.querySelector('#aNo').onclick=()=>{vivo=false;try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}cerrar()};
   d.querySelector('#aUnir').onclick=()=>{const a=limpiaIP(d.querySelector('#aIp').value);if(!a){d.querySelector('#aIp').style.borderColor='#f55';return}LS('fb_apk_ip',d.querySelector('#aIp').value.trim());NETBASE='http://'+a;cerrar();entrar()};
-  d.querySelector('#aCrear').onclick=()=>{vivo=false;try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}crear()};
+  
 }
 function crear(){
   if(!Relay){ventana('<h2>No se pudo crear la sala</h2><p>Esta versión de la app no trae el módulo de sala.</p><button class="g" id="aNo">Cerrar</button>').querySelector('#aNo').onclick=cerrar;return}
   Relay.iniciar({nombre:(window.S&&S.name)||'Sala'}).then(r=>{
-    NETBASE='http://127.0.0.1:'+PUERTO;const ips=(r&&r.ips)||[];
-    const d=ventana('<h2>Sala creada</h2><p>Dile a tus amigos que toquen JUGAR → «Unirme» y escriban esta dirección:</p>'+(ips.length?ips.map(i=>'<div class="ip">'+i+'</div>').join(''):'<p><b>No encuentro tu wifi.</b> Conéctate a un wifi o activa el punto de acceso (hotspot) y vuelve a intentarlo.</p>')+'<p>Si usas tu hotspot, tus amigos se conectan primero a ese wifi.</p><button class="v" id="aEntra">ENTRAR A LA SALA</button><button class="g" id="aNo">Cancelar</button>');
-    d.querySelector('#aNo').onclick=()=>{Relay.parar();cerrar()};d.querySelector('#aEntra').onclick=()=>{cerrar();entrar()};
+    NETBASE='http://127.0.0.1:'+PUERTO;const ips=((r&&r.ips)||[]).map(x=>String(x).replace(/^https?:\/\//,''));
+    // ENTREGA 173: ya no hay ventana intermedia; la sala se crea y entras directo al lobby. La dirección se ve en la tarjeta ESCUADRA WIFI.
+    window.WIFI_IPS=ips.join('  ·  ');
+    if(!ips.length&&typeof alertBox==='function')alertBox('No encuentro tu wifi. Conéctate a un wifi o activa el punto de acceso (hotspot) y vuelve a intentarlo.');
+    entrar();
   }).catch(e=>{const d=ventana('<h2>No se pudo crear la sala</h2><p>'+(e&&e.message||e)+'</p><p>Puede que el puerto esté ocupado: cierra la app por completo y ábrela otra vez.</p><button class="g" id="aNo">Cerrar</button>');d.querySelector('#aNo').onclick=cerrar});
 }
 let conectarOrig=null;
@@ -67,5 +69,16 @@ hook();
 const msg=t=>String(t).replace('Abre el juego desde la dirección que muestra Termux.','No se pudo conectar. Revisa que estén en el mismo wifi y que la dirección esté bien escrita.');
 if(typeof alertBox==='function'){const oa=alertBox;alertBox=function(t){return oa.apply(this,[msg(t)].concat([].slice.call(arguments,1)))}}
 if(typeof tap==='function'&&typeof quick==='function'){tap('invitar',()=>{const c=quick('Invitar amigos');el('p','',online?'Tus amigos tocan JUGAR → «Unirme a la sala» y escriben la dirección de la sala (la ves al crearla).':'Estás jugando sin sala. Vuelve al menú, toca JUGAR y elige CREAR SALA.',c);el('p','','Jugadores conectados: '+(online?people.size+1:1),c)})}
-window.APKTEST={menuSala,crear};
+// ENTREGA 175: salas cercanas directo en la tarjeta del lobby (se buscan solas cada 2 s mientras estás en el menú y no en una sala)
+window.SALAS_CERCANAS=[];
+(function(){let vivo=false;
+ const ciclo=()=>{const ph=typeof phase!=='undefined'?phase:'menu';
+  if(ph==='sala'){vivo=false;try{Relay&&Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}return}
+  if(ph!=='menu'||document.getElementById('apkSala')||!Relay||!Relay.buscar){setTimeout(ciclo,2000);return}
+  Relay.buscar().then(r=>{const l=(r&&r.salas)||[];if(JSON.stringify(l)!==JSON.stringify(window.SALAS_CERCANAS))window.SALAS_CERCANAS=l}).catch(()=>{}).then(()=>setTimeout(ciclo,2000))};
+ window.apkBuscar=()=>{if(vivo)return;vivo=true;ciclo()};
+ window.apkUnirA=(ip,puerto)=>{try{Relay.dejarDeBuscar&&Relay.dejarDeBuscar()}catch(e){}NETBASE='http://'+ip+':'+(puerto||PUERTO);entrar()};
+ setTimeout(window.apkBuscar,1500);
+})();
+window.apkCrear=crear;window.apkUnir=menuSala;window.APKTEST={menuSala,crear};
 })();

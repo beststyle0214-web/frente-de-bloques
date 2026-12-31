@@ -28,7 +28,7 @@ function plan(cycle){
  return A?[{t:'x',v:200},{t:'c',v:2},{t:'m',v:200},{t:'o',lo:200,hi:700},{t:'x',v:350},{t:'m',v:400},{t:'o',lo:800,hi:2500,c:3,big:1}]
          :[{t:'m',v:120},{t:'x',v:250},{t:'c',v:2},{t:'m',v:250},{t:'o',lo:200,hi:800},{t:'c',v:3},{t:'m',v:600,c:3,big:1}]}
 function txt(r,pick){let a=[];if(r.t==='m')a.push(r.v+' moles');if(r.t==='x')a.push(r.v+' XP');if(r.t==='c')a.push(r.v+(r.v>1?' cajas':' caja'));if(r.t==='o')a.push(pick?pick[2]:'Objeto raro');if(r.c&&r.t!=='c')a.push(r.c+' cajas');return a.join(' + ')}
-const icon=r=>r.t==='m'?MOL:r.t==='x'?(typeof ico==='function'?ico('trofeo'):''):r.t==='c'?(typeof ico==='function'?ico('carg'):''):(typeof ico==='function'?ico('chaleco'):'');
+const icon=r=>r.t==='m'?MOL:r.t==='x'?(typeof ico==='function'?ico('trofeo'):''):r.t==='c'?'<img class="ic2" src="fotos/ic_lotes.png" alt="" style="width:min(9vh,42px);height:min(9vh,42px)">':(typeof ico==='function'?ico('chaleco'):'');
 const can=()=>S.rew.last!==today();
 function draw(msg){
  const day=S.rew.n%7,cycle=Math.floor(S.rew.n/7),P=plan(cycle);

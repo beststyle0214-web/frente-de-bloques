@@ -45,7 +45,7 @@ function updateMatch(dt){tleft-=dt;fillT-=dt;if(fillT<=0){fillT=1;fillBots()}
 function finish(){if(!playing||!isHost)return;const all=everyone();for(const a of all){const e=entry(a.id);if(mode==='zombis'&&a.t===0)e.pts+=500}
  const list=[...board.values()].sort((a,b)=>b.pts-a.pts||b.k-a.k||a.d-b.d);
  let w;if(CQ())w=score[0]>=score[1]?0:1;else if(mode==='zombis')w=all.some(a=>a.t===0)?0:1;else w=[...list].sort((a,b)=>b.k-a.k||b.pts-a.pts)[0]?.id;
- result={w,top:list.slice(0,3).map(e=>({...e})),all:list.map(e=>e.id),name:list.find(e=>e.id===w)?.n||''};winner=w;setPhase('fin');send(world())}
+ result={w,top:list.slice(0,3).map(e=>({...e})),all:list.map(e=>e.id),name:list.find(e=>e.id===w)?.n||'',rows:list.map(e=>({id:e.id,n:e.n,t:e.t,cls:e.cls,k:e.k,d:e.d,hs:e.hs,pts:Math.round(e.pts),a:e.a|0,dmg:Math.round(e.dmg||0)}))};winner=w;setPhase('fin');send(world())}
 function reward(){if(lastReward||!result)return;S.cards=(S.cards||0)+1;const won=DM()?((window.ROYALE&&window.ROYALE.isD())?window.ROYALE.sq(result.w)===window.ROYALE.sq(id):result.w===id):result.w===team,rank=result.top.findIndex(e=>e.id===id);
  const mole=15+match.k*2+(won?45:10)+(rank>=0&&result.top[rank].pts>0?[50,35,20][rank]:0),xp=won?300:150;S.coins+=mole;S.stats.matches++;if(won)S.stats.wins++;gain(xp);
  lastReward={mole,xp:match.xp,won};S.history.unshift({f:new Date().toLocaleDateString('es'),m:mode,k:match.k,hs:match.hs,xp:match.xp,mole,g:won?1:0});S.history.length=Math.min(30,S.history.length);save()}

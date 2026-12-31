@@ -196,7 +196,7 @@ ren.domElement.style.position='relative';ren.domElement.style.zIndex=0;
 const st=document.createElement('style');st.textContent='#fondoMenu{pointer-events:none}';document.head.appendChild(st);
 const rr=ren.render.bind(ren);
 ren.render=function(sc,ca){
- const m=!(typeof EDIT3D!=='undefined'&&EDIT3D)&&sc===scene&&typeof phase!=='undefined'&&phase==='menu';
+ const m=!(typeof EDIT3D!=='undefined'&&EDIT3D)&&sc===scene&&typeof phase!=='undefined'&&(phase==='menu'||phase==='sala');
  f.style.display=m?'block':'none';
  if(!m){return rr(sc,ca)}
  const bg=scene.background,fg=scene.fog,hid=[];scene.background=null;scene.fog=null;
@@ -329,17 +329,17 @@ function openCode(){
 const CH=['Normal','Rojo','Negro','Dorado','Verde militar'],CHC=[null,0xd04030,0x35383c,0xe6b93a,0x6a7a44];
 const ITEMS=[
  ...CH.slice(1).map((n,k)=>({id:'chute'+(k+1),n:'Paracaídas '+n.toLowerCase(),p:20,type:'chute',v:k+1})),
- {id:'box5',n:'Pack de 5 cajas de botín',p:40,type:'box',v:5,rep:1},{id:'card3',n:'3 tarjetas de XP',p:25,type:'card',v:3,rep:1},{id:'mol',n:'1000 moles',p:10,type:'mol',v:1000,rep:1}];
+ {id:'box5',n:'Pack de 5 cajas de botín',p:40,type:'box',v:5,rep:1},{id:'card3',n:'3 tarjetas de XP',p:25,type:'card',v:3,rep:1},{id:'mol',n:'1000 moles',p:10,type:'mol',v:1000,rep:1},{id:'datos',n:'Tarjeta de datos',p:50,type:'datos',v:1,rep:1}];
 window.drawPremium=function(g,redraw){
- const f=document.createElement('div');f.className='fch';f.innerHTML='<b>Tus fichas: '+(S.fichas||0)+'</b><small>Las fichas se compran con Transfermóvil. Elige un paquete:</small>';g.appendChild(f);
+ const f=document.createElement('div');f.className='fch';f.innerHTML='<b>Tus diamantes: '+(S.fichas||0)+'</b><small>Los diamantes se compran con Transfermóvil. Elige un paquete:</small>';g.appendChild(f);
  const mk=(t,fn,cls)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='height:34px;padding:0 12px;font-weight:700;border-radius:3px;border:1px solid #e0b040;background:#2a2008;color:#ffe27a';if(cls)b.style.background='#3a2e0c';b.onclick=fn;return b};
  const pk=(CFG&&CFG.paquetes)||[{f:50,p:250},{f:120,p:550},{f:300,p:1300},{f:700,p:2800}];
- pk.forEach(x=>f.appendChild(mk(x.f+' fichas · '+x.p+' '+((CFG&&CFG.moneda)||'CUP'),()=>openPay(x))));
+ pk.forEach(x=>f.appendChild(mk(x.f+' diamantes · '+x.p+' '+((CFG&&CFG.moneda)||'CUP'),()=>openPay(x))));
  f.appendChild(mk('Ya tengo un código',openCode,1));
  ITEMS.forEach(it=>{const own=!it.rep&&S.owned[it.id],using=it.type==='chute'&&S.cos.chuteC===it.v,k=document.createElement('div');k.className='tk r4';
-  k.innerHTML=`<span class="tg">Premium</span><div class="im" style="font-size:34px">${it.type==='chute'?'🪂':it.type==='box'?'📦':it.type==='card'?'🃏':'Ⓜ'}</div><div class="nm">${it.n}</div><div class="pr">${own?'<b style="font-size:11px;color:#aab6c3">TUYO</b>':'<i style="background:radial-gradient(#fff2b0,#e0a020)">F</i><b>'+it.p+'</b>'}<button></button></div>`;
+  k.innerHTML=`<span class="tg">Premium</span><div class="im" style="font-size:34px">${it.type==='chute'?'🪂':it.type==='box'?'📦':it.type==='card'?'🃏':it.type==='datos'?'<img class="ic2" src="fotos/ic_m_medalla.png" style="width:40px;height:40px">':'Ⓜ'}</div><div class="nm">${it.n}${it.type==='datos'?' ×'+(S.cdatos||0):''}</div><div class="pr">${own?'<b style="font-size:11px;color:#aab6c3">TUYO</b>':'<i class="gm">F</i><b>'+it.p+'</b>'}<button></button></div>`;
   const b=k.querySelector('button');b.textContent=using?'EN USO':own?'USAR':'COMPRAR';b.className=using?'us':own?'on':(S.fichas||0)<it.p?'no':'';
-  b.onclick=()=>{if(!own){if((S.fichas||0)<it.p){say('No te alcanzan las fichas');return}S.fichas-=it.p;if(it.type==='box')S.boxes=(S.boxes||0)+it.v;else if(it.type==='card')S.cards=(S.cards||0)+it.v;else if(it.type==='mol')S.coins+=it.v;else S.owned[it.id]=1}
+  b.onclick=()=>{if(!own){if((S.fichas||0)<it.p){say('No te alcanzan los diamantes');return}S.fichas-=it.p;if(it.type==='box')S.boxes=(S.boxes||0)+it.v;else if(it.type==='card')S.cards=(S.cards||0)+it.v;else if(it.type==='mol')S.coins+=it.v;else if(it.type==='datos')S.cdatos=(S.cdatos||0)+1;else S.owned[it.id]=1}
    if(it.type==='chute')S.cos.chuteC=using?0:it.v;save();try{wallet()}catch(_){}redraw()};
   g.appendChild(k)})};
 // color del paracaídas

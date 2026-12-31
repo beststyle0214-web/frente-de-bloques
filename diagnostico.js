@@ -43,7 +43,7 @@
   const b0=R[0],f=x=>x.toFixed(1),L=[];
   L.push('INFORME DE RENDIMIENTO — Frente de Bloques');
   L.push('Pantalla '+innerWidth+'x'+innerHeight+' · píxel ratio juego '+pr0.toFixed(2)+' · calidad Q'+q0+' · núcleos '+(navigator.hardwareConcurrency||'?')+' · memoria '+(navigator.deviceMemory||'?')+' GB');
-  L.push('GPU: '+gl);L.push('Mapa/modo: '+(typeof CM!=='undefined'&&CM&&CM.n||'?')+' / '+mode+' · soldados '+bots.length);
+  L.push('GPU: '+gl);{const U=window.UNIR;L.push('Unir objetos: '+(U?U.candidatos+' candidatos, '+U.fijos+' fijos -> '+U.mallasNuevas+' mallas nuevas ('+U.ms+' ms)':'no se ejecutó (apagado o sin candidatos)'))}L.push('Mapa/modo: '+(typeof CM!=='undefined'&&CM&&(CM.name||CM.id)||'mapa por defecto')+' / '+mode+' · soldados '+bots.length);
   L.push('Objetos en escena '+n+' ('+nv+' visibles, '+mesh+' mallas) · dibujos por imagen '+calls+' · triángulos '+tris);L.push('');
   L.push('Situación                          FPS   ms/img  JS ms  dibujo ms  peor 5%');
   R.forEach(r=>L.push(r.n.padEnd(34).slice(0,34)+' '+f(r.fps).padStart(5)+'  '+f(r.per).padStart(6)+'  '+f(r.jsAvg).padStart(5)+'  '+f(r.rdAvg).padStart(8)+'  '+f(r.p95).padStart(7)));

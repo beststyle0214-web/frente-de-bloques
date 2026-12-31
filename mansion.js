@@ -16,7 +16,7 @@ window.MANSION_BUILD=function(ox,oz){
      nx:ax==='z'?(g.out):0,nz:ax==='x'?(g.out):0};M.wins.push(w);
      w.out={x:w.x+w.nx*2.2,z:w.z+w.nz*2.2};w.in={x:w.x-w.nx*1.6,z:w.z-w.nz*1.6};
      // colisionador (se quita cuando no quedan tablones)
-     const c={m:null,x:w.x,z:w.z,w:(ax==='x'?g.w:T)/2,d:(ax==='x'?T:g.w)/2,y0:0,h:3.4};w.col=c;walls.push(c);
+     const c={m:null,x:w.x,z:w.z,w:(ax==='x'?g.w:T)/2,d:(ax==='x'?T:g.w)/2,y0:0,h:3.4,vent:1};w.col=c;   /* ENTREGA 167: vent=1 → bloquea el paso de personas pero NO las balas (wallDist lo salta) */walls.push(c);
      for(let k=0;k<5;k++){const pl=box(ax==='x'?g.w:.1,.16,ax==='x'?.1:g.w,0x9a6a3a,w.x+(ax==='z'?w.nx*.12:0),.95+k*.27,w.z+(ax==='x'?w.nz*.12:0));w.planks.push(pl)}}
    else if(g.k==='p'){const d={i:M.doors.length,x:X(cx),z:Z(cz),y:yb,ax,room:g.room,cost:g.cost,open:false,name:g.name};
      const o=ax==='x'?wall(d.x,d.z,g.w,2.4+yb,T,CD,undefined,undefined,yb):wall(d.x,d.z,T,2.4+yb,g.w,CD,undefined,undefined,yb);d.o=o;M.doors.push(d)}

@@ -1255,3 +1255,285 @@ ENTREGA 153 - MENOS CARGA DE PROCESADOR (IA y botones)
   de los botones de rachas y pulsaciones; ahora usan transparencia y sombra simple.
 - Probado en PC: zombis, conquista sin errores. Falta: medir en tu telefono con
   "Medir rendimiento" (antes: IA 15 ms con 44 zombis, interfaz +46 %).
+
+ENTREGA 154 - INFORME MÁS CLARO
+- El informe de "Medir rendimiento" ahora dice el nombre del mapa y cuántos objetos
+  unió "Unir objetos" (candidatos, fijos, mallas nuevas). Así se ve si el decorado
+  de tu mapa se está uniendo o no.
+- Revisado en PC (bosque, ciudad, alcatraz, mansión, mapa por defecto): el decorado
+  ya queda en 55-120 dibujos por imagen. Lo que queda sin unir es dinámico
+  (tablones de ventanas, objetos de tienda, zombis, armas) y no se debe unir.
+
+ENTREGA 155 - ARMAMENTO: ADITAMENTOS, ARMA 3D, MENÚ
+- La pantalla "Carga" ahora se llama "ARMAMENTO" (pestaña del menú y título).
+- Al tocar un aditamento (mira, boca del cañón, etc.) solo sale ESE aditamento:
+  ya no aparecen la lista de armas, las categorías ni los otros aditamentos.
+  Si tocas la imagen del arma, sí sale todo para cambiar de arma.
+- Arma en 3D (visor3d.js, archivo nuevo): arrastra con el dedo para girarla en todas
+  direcciones, pellizca para acercar, doble toque para volver a la vista de lado.
+  Se ve con los aditamentos puestos.
+- Arreglo del fallo de pistolas: tras ver la secundaria, tocar un aditamento abría
+  de nuevo la lista de pistolas (la categoría se quedaba en "pistola"). Corregido.
+- Menú principal: las pestañas ya no se montan sobre la tarjeta del perfil.
+- Armería: las barras de estadísticas (Cadencia/Movilidad/Control) ya no quedan
+  tapadas por los cuadros de abajo.
+
+ENTREGA 156 - MENÚ PRINCIPAL: BOTÓN BATALLA GRANDE
+- El botón BATALLA ahora es más grande y está abajo a la derecha (donde cae el pulgar).
+  Dentro lleva escrito el modo y el mapa (ej. "CONQUISTA · ISLA DORADA").
+- El reto actual pasó a la izquierda, junto a él.
+- En pantallas pequeñas las pestañas de arriba se encogen para no taparse con los botones.
+
+ENTREGA 157 - MENÚ PRINCIPAL: MODO Y MAPA EN UNA SOLA TARJETA
+- Antes eran dos cajas casi iguales. Ahora hay una sola tarjeta: arriba el modo (con
+  bots, minutos, día/noche y su botón CAMBIAR) y abajo, en una franja, el mapa con su
+  propio CAMBIAR. Cada CAMBIAR abre lo suyo (modo o selector de mapas).
+- La columna de la izquierda queda más corta y el soldado se ve mejor.
+
+ENTREGA 158 - MENÚ PRINCIPAL: MENOS PESTAÑAS
+- Las pestañas de arriba pasan de 7 a 6: MULTIJUGADOR, ZOMBIS, ARMAMENTO, SOLDADO,
+  TIENDA y "MÁS ▾". Al tocar MÁS sale una lista con INVENTARIO y EVENTOS.
+  Se cierra al tocar fuera o al volver a tocar MÁS.
+
+ENTREGA 159 - MENÚ PRINCIPAL: ARMA EQUIPADA JUNTO AL SOLDADO
+- Tarjeta nueva a la derecha del soldado: foto del arma equipada, su nombre, categoría,
+  nivel del arma y la secundaria. Al tocarla abre Armamento. Se actualiza sola si
+  cambias de arma o sube de nivel. (datos.js: window.WCATS con los nombres de categorías.)
+
+ENTREGA 160 - MENÚ PRINCIPAL: PUNTITOS ROJOS DE AVISO
+- ARMAMENTO muestra un punto rojo cuando sube el nivel de tu arma o de tu soldado
+  (hay aditamentos nuevos). Se quita al abrir Armamento.
+- TIENDA muestra un punto rojo cuando has ganado 300 o más monedas desde la última vez
+  que entraste. Se quita al abrir la Tienda.
+- La primera vez no sale ningún punto (se guarda el estado actual). S.seenArm y S.seenShop
+  guardan lo último visto.
+
+ENTREGA 161 - MENÚ PRINCIPAL: RETO CON RECOMPENSA VISIBLE
+- La tarjeta del reto muestra arriba a la derecha lo que da (ej. "RECOMPENSA +120 M + CAJA").
+- Cuando lo completas cambia a "¡LISTO! TOCA PARA RECLAMAR" y la tarjeta brilla en dorado.
+  Una vez reclamado dice "RECLAMADO".
+
+ENTREGA 162 - MENÚ CON VIDA (versión completa)
+- Archivo nuevo menuvida.js. Fondo animado: la imagen se acerca y aleja despacio, 5 nubes de
+  humo cruzan, los incendios brillan y parpadean y 16 chispas suben.
+- El soldado del menú "respira" (sube y baja un poco) además de girar.
+- Son capas de CSS que usa la tarjeta gráfica (casi no gastan procesador) y viven dentro del
+  fondo del menú: se detienen solas al empezar la partida.
+- Se apaga si el teléfono tiene "reducir movimiento" activado, o con S.opt.sinVidaMenu.
+- Pendiente: botón en Ajustes para apagarlo si te molesta o gasta batería.
+
+ENTREGA 163 - TRANSICIONES SUAVES
+- Archivo nuevo transiciones.js. Tienda, Armería, Soldado, Inventario, Mapas, Misiones, Sala
+  y Resultados aparecen con un desvanecido corto (0,22 s).
+- Dentro de Armamento, al pasar de equipamiento a mejora de armas, el contenido entra con
+  desvanecido y un pequeño deslizamiento. Al elegir una opción NO parpadea.
+- Las pestañas, BATALLA y los botones del menú se "hunden" un poco al tocarlos.
+- El menú MÁS aparece con suavidad.
+- Solo CSS. Se apaga con "reducir movimiento" del teléfono o S.opt.sinVidaMenu.
+
+ENTREGA 164 - MENÚ PRINCIPAL REORGANIZADO Y REDONDEADO
+- Arriba: ajustes y regalo como dos círculos en la esquina izquierda; pestañas en una cápsula
+  centrada (la activa en píldora dorada); perfil y monedas en píldoras a la derecha.
+- Columna izquierda: arma equipada y reto actual. Columna derecha: modo y mapa, escuadra wifi y
+  BATALLA abajo a la derecha (donde cae el pulgar), en forma de cápsula.
+- Mismos márgenes (12 px) y mismo espacio entre tarjetas (8 px). Tarjetas con esquinas de 18 px,
+  fichas y botones CAMBIAR en píldora, botones y pestañas más pequeños.
+- Archivo nuevo menu3.js (estilos) y ui2.js reordenado (mismos botones y funciones de antes).
+- Probado: ajustes, regalo, perfil, mapa y arma abren lo suyo; en pantalla pequeña también cabe.
+
+ENTREGA 165 - ARMA EQUIPADA Y RETO ESCONDIDOS
+- La tarjeta del arma equipada y la del reto actual (con su recompensa) ya no se ven siempre.
+  Salen deslizándose desde la izquierda al TOCAR AL SOLDADO del menú principal, y se esconden
+  al tocarlo otra vez.
+- Abajo a la izquierda hay una píldora pequeña "Toca al soldado: arma y reto" que también las
+  muestra; si el reto está listo para reclamar, esa píldora lleva un punto rojo.
+- Se mantienen abiertas aunque el menú se redibuje (cambio de monedas, etc.).
+
+ENTREGA 166 - ARTE DE GEMINI EN EL MENÚ PRINCIPAL
+- 7 imágenes nuevas en fotos/: ui_batalla, ui_pildora, ui_pildora_oro, ui_tarjeta, ui_circulo,
+  ui_engrane, ui_regalo (fondo quitado, bordes limpios).
+- BATALLA usa la cápsula verde; las pestañas, el perfil, las monedas, la píldora de aviso y los
+  CAMBIAR usan la píldora de acero; la pestaña activa usa la píldora dorada.
+- Las tarjetas (arma equipada, reto, modo y mapa, escuadra) usan el marco de acero y bronce cortado
+  en 9 partes, así las esquinas no se deforman al estirarlo.
+- Ajustes y regalo: círculo de acero con el engranaje y la caja de regalo dentro.
+- Archivo nuevo menu4.js (solo CSS). En pantallas muy bajas se esconden los títulos pequeños.
+
+ENTREGA 167 - LAS BALAS PASAN POR LAS VENTANAS DE LA MANSIÓN
+- Antes el colisionador de cada ventana (que impide que el jugador la cruce) también paraba las
+  balas, como una ventana invisible: el último zombi detrás de la ventana no se podía matar.
+- Ahora ese colisionador lleva la marca vent:1 (mansion.js) y la función wallDist de motor.js
+  la salta: los disparos, explosiones y la visión de los bots pasan por la ventana, pero el
+  jugador sigue sin poder saltarla.
+- Probado en PC: con las 5 tablas puestas, un rayo atraviesa las 4 primeras ventanas mientras el
+  colisionador sigue en la lista de paredes.
+
+=== ENTREGA 168 - CAPSULAS EN 3 PARTES (extremos redondos sin deformar) ===
+- Las pildoras (barra de pestañas, perfil, monedas, "Toca al soldado", CAMBIAR) y el boton BATALLA
+  ahora se cortan en 3 partes: los dos extremos redondos NO se estiran, solo el centro se alarga.
+- Archivo: menu4.js (ayudante cap()). Si algo se ve mal, mandar captura.
+
+=== ENTREGA 169 - MONEDAS CON ARTE PROPIO ===
+- Moneda normal (dorada con M): fotos/ui_moneda.png. Moneda premium (gema azul, antes "F"/fichas): fotos/ui_gema.png.
+- Se ven en el menu principal (junto al perfil) y en la Tienda y demas cabeceras/precios. Reemplazan las letras M y F.
+- Archivos: menu4.js (estilos), ui2.js (la gema nueva en el menu y la clase "gm" en la Tienda).
+
+=== ENTREGA 170 - BOTON + JUNTO A LOS DIAMANTES ===
+- Boton verde "+" al lado de los diamantes (menu principal y Tienda). Abre la Tienda directo en PREMIUM:
+  recarga de diamantes (Transfermovil) y lotes de monedas M, cajas y objetos premium.
+- Los textos "fichas" ahora dicen "diamantes" (Tienda y compra). El mensaje de WhatsApp de pago no se cambio.
+- Archivos: ui2.js (boton y abrirRecarga), arreglos2.js (textos y gema en precios), menu4.js (estilo .gmas).
+
+=== ENTREGA 171 - ARTE DE GEMINI EN ARMAMENTO Y TIENDA (primera parte de las 8 piezas) ===
+- Piezas nuevas en fotos/: ui_fondo.jpg, ui_barra.png, ui_btn_verde/oro/gris.png, ui_cat.png, ui_cat_on.png, ui_casilla.png.
+- menu5.js (nuevo, solo CSS): barra de titulo, categorias, botones verde/dorado/gris, tarjetas y casillas en Armamento y Tienda;
+  fondo de acero y barra tambien listos para Inventario, Mapa, Misiones, Sala y pantalla final (falta revisarlos uno por uno).
+- Pendiente: Soldado, Inventario, Mapa, Ajustes, Misiones, Sala wifi, pantalla final.
+
+=== ENTREGA 172 - FONDOS DE HANGAR E ICONOS DE GEMINI ===
+- Lobby: 3 fondos (fotos/fondo_lobby_a/b/c.jpg: hangar, armeria, sala de mando); sale uno al azar cada vez que entras al menu.
+  Se quitaron el humo/fuego/brasas del fondo viejo. El soldado se ve de la cintura para arriba (camara en lobby.js, aimStage(2,1.3,...)).
+- Iconos (fotos/ic_*.png): flecha atras, categorias de la Tienda, 9 categorias de armas, aditamentos (mira, silenciador, agarre, cargador, culata), granada, C4, chaleco.
+  Se cambian solos porque menu6.js reemplaza la funcion ico(); si un icono no tiene dibujo nuevo, sale el de antes.
+- Archivos: menu6.js (nuevo), lobby.js (camara), ui3.js (granada y C4).
+- Pendiente de icono nuevo: laser, municion, camo, regla, agarre, trofeo y los de Soldado/Inventario/Ajustes.
+
+=== ENTREGA 173 - SALA WIFI Y LOBBY UNIDOS ===
+- Ya no hay pantalla aparte de sala: al crear o unirte a una sala sigues en el lobby (fondo de hangar). La sala vieja (#sala) queda oculta, solo sirve por dentro.
+- Tarjeta ESCUADRA WIFI: sin sala -> CREAR SALA y UNIRSE (APK) o SALA WIFI (Termux/navegador). Con sala -> escuadra X/5, nombres de amigos,
+  boton SALIR, AJUSTES (solo el anfitrion) y la direccion IP para que se unan (APK).
+- Los soldados de los amigos aparecen junto al tuyo, de cintura para arriba, con su nombre.
+- BATALLA: sin sala = practica con bots; anfitrion = INICIAR; invitado = ESPERANDO (gris). Los invitados no pueden cambiar modo ni mapa.
+- "Sala personalizada / lista de partidas" ahora es solo AJUSTES DE PARTIDA (bots, dificultad, dia, municion, dano). Se quito su lista, su mapa y su modo duplicados.
+- APK: CREAR SALA ya no abre ventanas intermedias; crea la sala y entra al lobby. UNIRSE abre la lista de salas cercanas / IP.
+- Archivos: lobby.js, ui2.js, ui4.js, apk.js, arreglos2.js, menu6.js. NO probado en APK real (solo en computadora con 2 navegadores).
+- Pendiente: chat de texto y de voz dentro del lobby (estaban en la pantalla de sala vieja).
+
+=== ENTREGA 174 - CHAT, VOZ Y "ESTOY LISTO" EN EL LOBBY ===
+- Chat de texto y boton de voz abajo a la izquierda del lobby cuando estas en una sala (se movio de la sala vieja).
+- Invitado: el boton grande dice ESTOY LISTO / LISTO. Si cambia su equipo estando listo, se desmarca solo.
+- Anfitrion: INICIAR esta en gris con "FALTAN X POR ESTAR LISTOS" hasta que todos los invitados esten listos. Sin invitados inicia normal.
+- En la tarjeta de escuadra, el aro verde = listo. Al volver de la partida a la sala todos quedan "no listos".
+- Archivos: menu6.js, ui2.js, lobby.js (mensaje 'listo' en la red).
+
+=== ENTREGA 175 - SALAS CERCANAS EN LA TARJETA E ICONOS DE CHAT, MICROFONO Y SONIDO ===
+- APK: la tarjeta ESCUADRA WIFI muestra "SALAS CERCANAS" (se buscan solas cada 2 s). Tocas la sala y entras. "POR IP" abre la ventana manual. (apk.js, ui2.js)
+- Lobby: abajo de cada jugador hay iconos (menu7.js). Tu bandeja: CHAT (se abre/esconde, con numerito de mensajes sin leer), MICROFONO, SONIDO.
+  - Sonido: No escuchar a nadie / Escuchar a todos / Solo a quien yo elija.
+  - Microfono: Silenciado para todos / Que me escuchen todos / Solo los que yo elija.
+  - Bandeja de cada amigo: icono de microfono (si te escucha) y de sonido (si lo escuchas). Al tocarlos pasa a "elegir" y marcas a quien si.
+  - Por defecto: microfono silenciado y sonido en nadie; el permiso del microfono se pide la primera vez que activas uno.
+- Se quito el chat grande y el boton "Activar voz" del lobby; "Toca al soldado: arma y reto" se oculta dentro de la sala.
+- Probado en computadora con 2 navegadores y microfono falso: conexion de voz ok, el sonido se silencia/activa por jugador. NO probado en telefonos reales.
+- La voz solo funciona si la pagina es segura (https/localhost); en la APK depende de que Android deje usar el microfono.
+
+=== ENTREGA 176 - CADA JUGADOR VE SOLO SUS BOTONES ===
+- Chat, microfono y sonido: cada uno ve solo su propia bandeja (debajo de su soldado). Ya no salen iconos bajo los demas jugadores.
+- "Solo a quien yo elija": dentro del menu del microfono / sonido aparece la lista de jugadores para marcar (a quien escuchas / quien te escucha).
+- Archivo: menu7.js. Probado en computadora con 2 navegadores.
+
+=== ENTREGA 177 - ARTE EN INVENTARIO/SOLDADO, MAPA, AJUSTES, MISIONES Y PANTALLA FINAL ===
+- menu8.js (nuevo, solo CSS) con las mismas piezas de Gemini: barra de titulo, categorias, tarjetas, botones oro/verde/gris y fondo de acero.
+- Inventario (incluye la pestaña Soldado), Mapas, Opciones, Misiones (barra y categorias) y pantalla de victoria/derrota (botones y fondo).
+- Pantalla final: probada solo que carga sin errores; no la he visto en una partida terminada.
+
+=== ENTREGA 178 - MAS ICONOS DE GEMINI (INVENTARIO, OPCIONES, ARMAMENTO) ===
+- Hoja 4: 20 iconos en las categorias del Inventario. Hoja 5: municion, camuflaje, canon, agarre, trofeo y las categorias de Opciones (graficos, audio, sensibilidad, controles, juego, cuenta). La medalla (ic_m_medalla.png) queda guardada sin usar.
+- Archivos: menu6.js (mapa de iconos), menu8.js (iconos en Inventario y Opciones), ui3.js (laser y municion usan icono nuevo). Imagenes fotos/ic_i_*.png y ic_m_*.png.
+- El mosquetón de "Accesorios" tiene el hueco negro (el fondo se llenó al recortar).
+
+=== ENTREGA 179 - ARTE EN RECOMPENSAS DIARIAS ===
+- Ventana de recompensas diarias: marco de tarjeta, barra de titulo, casillas por dia (hoy brilla dorado, dia 7 naranja), moneda M nueva, caja de botin con el icono de lotes, botones CERRAR (gris) y RECLAMAR (oro).
+- La pantalla de victoria/derrota usa el mismo #rew pero no se cambio su diseño.
+- Archivos: menu8.js, ui6.js.
+
+=== ENTREGA 180 - ARTE EN "PREPARATE" Y EN VICTORIA/DERROTA ===
+- Pantalla Prepárate (#previa): fondo de acero, barra de cuenta atras, pildora de perfil, tarjetas de clase, casillas de equipo, boton verde "Listo, empezar ya" y gris "Reglas del modo".
+- Victoria/derrota (#vic): fondo con la ilustracion de victoria o derrota, marcador en barra, podio con tarjetas (el 1.º brilla), pildoras de modo y XP, botones gris y dorado.
+- Archivo: menu8.js. Derrota: mismo codigo con fondo_derrota.jpg (:has), no vista en pantalla.
+
+ENTREGA 181 - Arte del Perfil
+- Barra de título con el marco de metal, tarjetas de estadísticas con marco e icono propio, casilla del nombre con borde dorado.
+- Todo en menu8.js (solo diseño; no toca el juego).
+
+ENTREGA 182 - Arte del menú MÁS
+- El desplegable (Inventario / Eventos) tiene marco de acero, iconos propios y separadores dorados. Solo diseño (menu8.js).
+
+ENTREGA 183 - Arte de "Estás herido" y pausa
+- Pantalla de caído: título en barra de metal, contador en píldora, clases gris/dorado, "Reaparecer en base" verde y "con líder" dorado.
+- La pausa ya usa el panel de Opciones (con el arte de la entrega 177), no necesitó cambios. Solo diseño (menu8.js).
+
+ENTREGA 184 - Pantalla de carga
+- La pantalla de carga (logo + puntos) ahora tiene de fondo el hangar oscurecido con viñeta, y puntos dorados con brillo. Solo diseño (menu8.js).
+
+ENTREGA 185 - Panel de Modo y Ajustes de partida
+- "Modo de juego" ya tenía el arte (entrega 177). "Ajustes de partida": fondo de acero, caja con marco, título dorado, campos y casillas con borde de metal. Solo diseño (menu8.js).
+
+ENTREGA 186 - Misiones y Eventos por dentro
+- Misiones: actividad diaria y cada misión con marco de acero, botones IR dorados, premios en casillas, RECLAMAR TODO verde (gris si no hay).
+- Eventos: fondo de acero, barra de título, pestañas gris/dorado, tarjetas con marco y título dorado, botón de reclamar dorado, niveles de temporada como casillas. Solo diseño (menu8.js).
+
+ENTREGA 187 - Crea tu mapa y Editor de HUD
+- Crea tu mapa: fondo de acero, botones con marco (verde el seleccionado), título del panel dorado. Los iconos de la barra siguen siendo los actuales (blancos del proyecto).
+- Editor de HUD: panel con marco de acero y botones con marco (Hecho dorado, Cancelar rojizo). Solo diseño (menu8.js).
+
+ENTREGA 188 - Avisos sobre la partida
+- Bajas (kill feed) con barra oscura y borde dorado (la de XP en dorado), mensaje central ("Capturaste la zona A") en píldora de metal, y caja de chat con marco de acero. Solo diseño (menu8.js).
+
+ENTREGA 189 - Iconos de Gemini en Crea tu mapa
+- La barra del editor (Mapas, Formas, Pincel, Suelo, Río, Camino, Trinchera, Objetos, Casas, Marcas, Vehículos, Ajustes, Deshacer, Guardar, Jugar, Editar en 3D, Salir) y las acciones Borrar, Mover y Copiar usan los 20 iconos nuevos (fotos/ic_e_*.png). Solo diseño (menu8.js).
+
+ENTREGA 190 - Insignias de clase de Gemini
+- Las 6 insignias (Líder, Asalto, Médico, Apoyo, Ingeniero, Explorador) reemplazan los retratos en Prepárate y salen en los botones de clase de la pantalla "Estás herido" (fotos/ic_c_*.png). Solo diseño (menu8.js).
+
+ENTREGA 191 - Iconos de modos de Gemini
+- Los 8 medallones (Conquista, Todos contra todos, Dominación/Rey de la colina, Francotiradores, Equipos, Bandera, Zombis, Battle Royale) reemplazan los iconos de modo en el menú y en "Modo de juego" (fotos/ic_mo_*.png). Oleadas no tiene icono propio todavía. Solo diseño (menu8.js).
+
+ENTREGA 192 - Rarezas de Gemini
+- Cada tarjeta de la Tienda muestra una gema de rareza (común gris, poco común verde, extraño azul, épico morado, legendario dorado) en la esquina (fotos/ic_ra_*.png). Solo diseño (menu8.js).
+
+ENTREGA 193 - Fondo de inicio y carga
+- La pantalla de inicio/carga usa el nuevo hangar con jeep (fotos/fondo_inicio.jpg), con viñeta oscura, el logo al centro y puntos dorados. Solo diseño (menu8.js).
+
+ENTREGA 194 - Cajas de Gemini
+- Tienda > Lotes/Cajas: caja grande al lado (común si no tienes, táctica si tienes, abierta con luz dorada al abrir una). Misiones: cajas común, táctica y especial en la actividad diaria y en los premios "1x Caja de botín" (fotos/ic_ca_*.png). Solo diseño (menu8.js).
+
+ENTREGA 195 - Medallón de Oleadas
+- Zombis en el mapa de la mansión (Oleadas) muestra su propio medallón (fotos/ic_mo_oleadas.png) en el botón de modo del menú. Solo diseño (menu8.js).
+
+ENTREGA 196 - Primer ingreso (nombre y nacionalidad) y tarjeta de cambio de datos
+- La primera vez que abres el juego sale una pantalla para escribir tu nombre (3 a 12 letras) y elegir tu nacionalidad con la bandera (249 países, buscador, Cuba primero). Hasta llenarla no se puede jugar. (registro.js; banderas en fotos/flag_xx.png)
+- Después el nombre y la nacionalidad ya no se pueden escribir en el Perfil: ahí salen en solo lectura con la bandera y el botón "Cambiar datos".
+- Para cambiarlos hace falta una "Tarjeta de datos": se compra en Tienda > Premium por 50 diamantes. Al guardar el cambio se gasta una.
+- La bandera también sale junto a tu nombre en el menú.
+- Las personas que ya tenían partida guardada también verán la pantalla una vez (para elegir país).
+
+ENTREGA 197 - Podio 3D con copas y pantalla de estadísticas
+- Pantalla de victoria/derrota: ahora los 3 mejores salen como soldados 3D con su copa (oro, plata, bronce) debajo, nombre, bajas y puntos. El fondo es el escenario de la partida. Un solo botón "CONTINUAR".
+- Luego sale la pantalla de ESTADÍSTICAS con 2 pestañas:
+  EQUIPOS: tabla por equipo con puntos, bajas, muertes, K/D, daño, cabezazos y asistencias (tu fila resaltada, estrella al mejor de cada equipo).
+  MI ARMA: tu arma más usada de la partida, disparos, bajas, nivel y XP del arma (avisa si subió de nivel) y los desbloqueos nuevos (aditamentos y pinturas) al subir de nivel.
+- Abajo de las estadísticas están Volver a la sala, Lobby y CONTINUAR (anfitrión).
+- Se cuenta el daño y las asistencias (golpe en los últimos 8 s a quien otro remata). En partidas con amigos, cada teléfono avisa al anfitrión del daño que recibe.
+- Las copas usan fotos/ic_cu_oro/plata/bronce.png (pendiente de la imagen de Gemini: mientras tanto sale el trofeo normal con color).
+- Archivos nuevos: estadisticas.js, registro.js. Cambios en modos.js (resultado con tabla), ui4.js, lobby.js (cámara del podio).
+
+ENTREGA 198 - Copas reales en el podio
+- Se cortaron las copas de oro, plata y bronce de la hoja de Gemini: fotos/ic_cu_oro.png, ic_cu_plata.png, ic_cu_bronce.png.
+- estadisticas.js ya las usaba por ese nombre; ahora salen debajo de cada soldado del podio (el trofeo pintado queda solo de respaldo).
+- Probado en PC: podio de victoria con las tres copas. Falta ver el de derrota.
+
+ENTREGA 199 - Materiales PBR (armas y mapa cercano) - primera versión
+- Archivo nuevo: pbr.js (registrado en index.html y servidor.js, después de textura.js). armas3d.js ahora usa el material de armas de pbr.js (WMAT); si pbr.js no carga, usa el de siempre.
+- ARMAS: acero (gris oscuro) con brillo y reflejo del cielo, madera y plástico más mate, rayitas finas de relieve. También accesorios y camuflajes. El reflejo del cielo se hace con código, sin imágenes nuevas.
+- MAPA: los trozos del mapa a menos de unos 44 m cambian a material PBR con relieve y rugosidad generados al cargar a partir de las 16 texturas libres del juego (ladrillo, pasto, arena...). El relieve se desvanece con la distancia para que no se note el cambio. Lo lejano queda igual que antes.
+- Ajustes > Gráficos: nueva opción "Materiales PBR (brillo y relieve en armas y cerca)". Si el juego va lento y sale "Rendimiento bajo", el relieve del mapa se apaga solo (las armas no).
+- Probado en PC: sin errores de shader, relieve visible en ladrillos, armas y miniaturas de la armería bien (con camuflaje), apagar/encender funciona, zombis y conquista sin errores.
+- NO probado: velocidad real en tu teléfono (en mi PC no hay GPU), soldados, vehículos, objetos del editor (siguen con material simple: falta la segunda parte).
+
+ENTREGA 200 - PBR en soldados, vehículos y objetos (segunda parte)
+- pbr.js: las mallas con material simple que están a menos de unos 28 m de la cámara pasan a una versión PBR (brillo suave, rugosidad y rayitas de relieve) y vuelven al alejarse. Soldados: mate con poco metal; vehículos: más brillo y algo de metal; objetos (cajas, barriles, etc.): término medio.
+- La versión PBR comparte el mismo color que la original, así que destellos de daño y tintes del juego siguen funcionando. Máximo 6 cambios por vuelta para no dar tirones.
+- Se apaga con la misma opción de Ajustes > Gráficos y con el modo ahorro (Rendimiento bajo).
+- Probado en PC: podio con soldados (mismo color, algo más de brillo), 12 mallas cercanas en partida y 43 en el podio, todo vuelve a normal al apagar, zombis y conquista sin errores.
+- NO probado: velocidad en teléfono, primer tirón al compilar cada variante de shader, y cómo se ven los vehículos de cerca.

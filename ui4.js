@@ -54,7 +54,7 @@ function opt(k,d){return S.opt[k]===undefined?d:S.opt[k]}
 function drawS(){
  const mimg=(document.querySelector('#bmodo img')||{}).src||'',mn=(document.querySelector('#bmodo span b')||{}).textContent||'Mapa';
  const dif=opt('botdif',1);
- sl.innerHTML=`<div class="cab"><button class="atr" id="sAt">${I('izq')}</button><h2>SALA PERSONALIZADA / LISTA DE PARTIDAS</h2><div class="perf">${S.name||'Recluta'}<small>Nivel ${level()}</small></div></div>
+ sl.innerHTML=`<div class="cab"><button class="atr" id="sAt">${I('izq')}</button><h2>AJUSTES DE PARTIDA</h2><div class="perf">${S.name||'Recluta'}<small>Nivel ${level()}</small></div></div>
  <div class="cu"><div class="bx"><h3>Configuración de partida</h3><div class="cf">
   <div><small style="color:#aab6c3">Nombre de sala</small><input type="text" id="sNom" maxlength="20" value="${(S.room||'Sala de '+(S.name||'Recluta')).replace(/"/g,'')}"></div>
   <label>Rellenar con robots / bots <span data-t="fill">${CK(fillOn)}</span></label>
@@ -64,14 +64,7 @@ function drawS(){
   <label>Charla de bots <span data-t="charla">${CK(opt('charla',1)>0)}</span></label>
   <div><small style="color:#aab6c3">Multiplicador de daño: <b id="sMv">${S.opt.dmgmul}</b></small><input type="range" id="sMul" min="0.5" max="3" step="0.5" value="${S.opt.dmgmul}"></div>
  </div></div>
- <div class="bx"><h3>Lista de coincidencias</h3><div class="lc"><div class="hd"><span>NOMBRE DE SALA</span><span>MODO</span><span>MAPA</span><span>ESTADO</span><span></span></div>
-  <div class="fi s"><span>${(S.room||'Sala de '+(S.name||'Recluta'))}<br><small class="ok">Sala WiFi (esta red)</small></span><span>${MODES[mode].n}</span><span>${mn}</span><span class="ok">Lobby</span><button id="sWifi">UNIRSE</button></div>
-  <div class="fi"><span>Práctica local<br><small class="am">Sin red, solo tú y bots</small></span><span>${MODES[mode].n}</span><span>${mn}</span><span class="ok">Listo</span><button id="sPra">JUGAR</button></div></div>
-  <div class="ip" id="sIp" style="${ipOpen?'display:flex':''}"><input id="sIpv" inputmode="decimal" placeholder="IP del anfitrión, ej. 192.168.1.20" value="${S.lastIp||''}"><button id="sIpb">CONECTAR</button></div>
-  <div class="pie2"><button id="sIpt">IP MANUAL / CONECTAR</button><button id="sAct">ACTUALIZAR LISTA</button></div></div>
- <div class="rt"><div class="bx" style="flex:1"><h3>Mapas y acción</h3><div class="mp2 clk" id="sMapa"><img src="${mimg}" alt=""><div class="t"><small>MAPA</small><b>${mn}</b></div></div></div>
-  <div class="bx" style="padding:6px 8px;cursor:pointer" id="sModo"><small style="color:#aab6c3;font-size:10px;letter-spacing:1px">MODO DE JUEGO</small><b style="font-size:clamp(13px,3vh,18px)">${MODES[mode].n.toUpperCase()}</b></div>
-  <div class="acc2"><button class="go" id="sCrear">CREAR JUEGO</button><button id="sEq">EQUIPAMIENTO / ARMERÍA</button></div></div></div>`;
+</div>`;
  $$('sDia').value=timeChoice();
  $$('sAt').onclick=()=>{sl.style.display='none'};
  $$('sNom').onchange=e=>{S.room=e.target.value.slice(0,20);save()};
@@ -79,10 +72,6 @@ function drawS(){
  $$('sDif').oninput=e=>{S.opt.botdif=+e.target.value;save()};
  $$('sMul').oninput=e=>{S.opt.dmgmul=+e.target.value;$$('sMv').textContent=e.target.value;save()};
  $$('sDia').onchange=e=>{S.times[mode]=e.target.value;save()};
- $$('sWifi').onclick=()=>{sl.style.display='none';$$('jugar').click()};$$('sPra').onclick=()=>{sl.style.display='none';$$('practica').click()};$$('sCrear').onclick=$$('sWifi').onclick;
- $$('sIpt').onclick=()=>{ipOpen=!ipOpen;$$('sIp').style.display=ipOpen?'flex':'none'};
- $$('sIpb').onclick=()=>{const v=$$('sIpv').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!v)return;S.lastIp=v;save();const host=/:\d+$/.test(v)?v:v+':8080';location.href='http://'+host};
- $$('sAct').onclick=drawS;$$('sMapa').onclick=()=>$$('bmodo').click();$$('sModo').onclick=()=>modePanel();$$('sEq').onclick=()=>{sl.style.display='none';$$('barmeria').click()};
 }
 window.openSala=()=>{sl.style.display='block';drawS()};
 {const b=$$('jugar');if(b){b.onclick=null}}
@@ -101,5 +90,5 @@ function drawV(){
  <div class="bj"><div class="xp">XP <b>+${lastReward?lastReward.xp:0}</b> · <i style="font-style:normal">M +${lastReward?lastReward.mole:0}</i></div><button id="vAs">Volver a la sala</button><button id="vLo">Lobby</button><button class="go" id="vGo">${isHost?'CONTINUAR':'ESPERANDO…'}</button></div>`;
  $$('vAs').onclick=()=>$$('asala').click();$$('vLo').onclick=()=>$$('salir').click();$$('vGo').onclick=()=>{if(isHost)$$('otra').click()};
 }
-setInterval(()=>{const fin=phase==='fin'&&result&&lastReward;if(fin){const k=JSON.stringify(result.top.map(e=>e.id))+result.w+isHost;if(k!==vk||vic.style.display!=='block'){vk=k;try{drawV()}catch(e){console.log('vic',e)}vic.style.display='block'}}else if(vic.style.display!=='none'){vic.style.display='none';vk=''}},300);
+setInterval(()=>{const fin=phase==='fin'&&result&&lastReward&&!window.STATS_ON;if(fin){const k=JSON.stringify(result.top.map(e=>e.id))+result.w+isHost;if(k!==vk||vic.style.display!=='block'){vk=k;try{drawV()}catch(e){console.log('vic',e)}vic.style.display='block'}}else if(vic.style.display!=='none'){vic.style.display='none';vk=''}},300);
 })();

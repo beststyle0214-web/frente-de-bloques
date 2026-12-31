@@ -114,7 +114,7 @@ function ceiling(x,z,y){let c=99;const i0=Math.floor((x-.3)/GC),i1=Math.floor((x
  for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)for(const w of cellAt(i,j))if(w.y0>=y+.4&&w.y0<c&&Math.abs(x-w.x)<w.w+.3&&Math.abs(z-w.z)<w.d+.3)c=w.y0;return c}
 // distancia hasta la primera pared en una línea (o Infinity): recorre solo las celdas que cruza el rayo
 function wallDist(o,d,max){let best=Infinity;const ix=1/(d.x||1e-9),iy=1/(d.y||1e-9),iz=1/(d.z||1e-9);const st=++stampN;
- const test=w=>{if(w._s===st)return;w._s=st;let a=(w.x-w.w-o.x)*ix,b=(w.x+w.w-o.x)*ix,lo=Math.min(a,b),hi=Math.max(a,b);if(hi<0||lo>max||lo>best)return;
+ const test=w=>{if(w._s===st)return;w._s=st;if(w.vent)return;/* ENTREGA 167: ventanas: las balas pasan */let a=(w.x-w.w-o.x)*ix,b=(w.x+w.w-o.x)*ix,lo=Math.min(a,b),hi=Math.max(a,b);if(hi<0||lo>max||lo>best)return;
   a=(w.y0-o.y)*iy;b=(w.h-o.y)*iy;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));if(lo>hi)return;
   a=(w.z-w.d-o.z)*iz;b=(w.z+w.d-o.z)*iz;lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b));if(lo>hi||hi<0)return;if(lo<best&&lo<=max)best=Math.max(0,lo)};
  let i=Math.floor(o.x/GC),j=Math.floor(o.z/GC);const sx=d.x>0?1:-1,sz=d.z>0?1:-1,tdx=Math.abs(GC/(d.x||1e-9)),tdz=Math.abs(GC/(d.z||1e-9));
